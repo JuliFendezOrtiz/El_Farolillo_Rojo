@@ -5,7 +5,7 @@ import { join } from "node:path";
 const root = new URL("../", import.meta.url).pathname;
 test("home reads the local catalogue and uses local article routes", () => {
   const app = readFileSync(join(root, "app.js"), "utf8");
-  assert.match(app, /fetch\("content\/posts\.json"/);
+  assert.match(app, /fetch\(sitePath\("content\/posts\.json"/);
   assert.match(app, /sitePath\("noticias\//);
   assert.doesNotMatch(app, /wp-json\/wp\/v2/);
 });
