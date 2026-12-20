@@ -4,22 +4,29 @@ on:
   schedule:
     - cron: "0 * * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - "feature/5-native-wordpress-articles"
+    paths-ignore:
+      - "content/**"
+      - "assets/posts/**"
+      - "noticias/**"
 
 permissions:
   contents: write
 
 concurrency:
-  group: wordpress-native-content
+  group: wordpress-native-content-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out the selected branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
           fetch-depth: 0
 
       - name: Check local Madrid time
@@ -36,25 +43,41 @@ jobs:
           fi
 
       - name: Set up Python
-        if: steps.schedule.outputs.run == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.schedule.outputs.run == 'true' || github.event_name != 'schedule'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      - name: Install test dependencies
+        if: steps.schedule.outputs.run == 'true' || github.event_name != 'schedule'
+        run: python -m pip install --upgrade pip
+
+      - name: Validate importer and static-page checks
+        if: steps.schedule.outputs.run == 'true' || github.event_name != 'schedule'
+        run: |
+          python -m py_compile scripts/import_wordpress.py scripts/validate_native_content.py
+          python -m unittest discover -s tests -v
+          node --test tests/native-content.test.js
+
       - name: Import latest WordPress posts and local images
-        if: steps.schedule.outputs.run == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.schedule.outputs.run == 'true' || github.event_name != 'schedule'
         run: python scripts/import_wordpress.py
 
+      - name: Validate real synchronized content
+        if: steps.schedule.outputs.run == 'true' || github.event_name != 'schedule'
+        run: python scripts/validate_native_content.py
+
       - name: Commit only when content changed
-        if: steps.schedule.outputs.run == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.schedule.outputs.run == 'true' || github.event_name != 'schedule'
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
         run: |
-          if [ -n "$(git status --porcelain content)" ]; then
+          if [ -n "$(git status --porcelain content assets/posts noticias)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add content
-            git add assets/posts
+            git add content assets/posts noticias
             git commit -m "Sync latest WordPress articles"
-            git push origin main
+            git push origin "HEAD:$TARGET_BRANCH"
           else
             echo "No content changes; skipping commit."
           fi
