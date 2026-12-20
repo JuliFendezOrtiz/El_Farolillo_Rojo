@@ -167,7 +167,9 @@ def main():
             image_count += 1
         content = replace_media_urls(raw_content, mapping)
         content = localize_internal_links(content, permalink_to_slug)
+        content = content.replace('="/assets/', '="../../assets/').replace("='/assets/", "='../../assets/")
         featured = mapping.get(checked_url(featured_remote), "") if featured_remote else ""
+        featured = featured.replace("/assets/", "../../assets/")
         terms = post.get("_embedded", {}).get("wp:term", [])
         categories = [term for group in terms for term in group if term.get("taxonomy") == "category"]
         record = {

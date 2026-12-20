@@ -9,10 +9,11 @@ const dateLabel = value => {
 const titleOf = post => post.title || "Noticia";
 const excerptOf = post => stripHTML(post.excerpt || "").replace(/\s+/g," ").slice(0,230);
 const categoryOf = post => post.categories?.[0]?.name || "Actualidad";
-const articleUrl = post => "/noticias/" + encodeURIComponent(post.slug) + "/";
+const sitePath = path => "./" + String(path).replace(/^\/+/, "");
+const articleUrl = post => sitePath("noticias/" + encodeURIComponent(post.slug) + "/");
 function articleCard(post) {
   return '<article class="article-card"><a href="'+escapeHTML(articleUrl(post))+'">'+
-    (post.featured_image?'<img class="article-image" src="'+escapeHTML(post.featured_image)+'" alt="" loading="lazy" decoding="async">':'<div class="article-image"></div>')+
+    (post.featured_image?'<img class="article-image" src="'+escapeHTML(sitePath(post.featured_image))+'" alt="" loading="lazy" decoding="async">':'<div class="article-image"></div>')+
     '<div class="article-copy"><span class="category">'+escapeHTML(categoryOf(post))+'</span><h3>'+escapeHTML(titleOf(post))+'</h3><p>'+
     escapeHTML(excerptOf(post))+'</p><div class="article-meta small"><span>'+escapeHTML(dateLabel(post.date))+'</span><span>Leer más ↗</span></div></div></a></article>';
 }
@@ -22,7 +23,7 @@ function renderTicker(posts) {
 }
 function renderFeatured(post) {
   $("#featured-article").innerHTML='<a class="featured-link" href="'+escapeHTML(articleUrl(post))+'">'+
-    (post.featured_image?'<img class="featured-image" src="'+escapeHTML(post.featured_image)+'" alt="" fetchpriority="high">':'<div class="featured-image"></div>')+
+    (post.featured_image?'<img class="featured-image" src="'+escapeHTML(sitePath(post.featured_image))+'" alt="" fetchpriority="high">':'<div class="featured-image"></div>')+
     '<div class="featured-copy"><span class="category">'+escapeHTML(categoryOf(post))+' / DESTACADO</span><h1>'+
     escapeHTML(titleOf(post))+'</h1><p>'+escapeHTML(excerptOf(post))+'</p><div class="article-meta"><span>'+escapeHTML(dateLabel(post.date))+
     '</span><span>Leer artículo ↗</span></div></div></a>';
@@ -30,7 +31,7 @@ function renderFeatured(post) {
 async function loadArticles() {
   const button=$("#load-more"), status=$("#articles-status");
   try {
-    const response=await fetch("content/posts.json",{cache:"no-store"});
+    const response=await fetch(sitePath("content/posts.json"),{cache:"no-store"});
     if(!response.ok) throw new Error("No se pudo leer el catálogo local.");
     const posts=await response.json();
     if(!Array.isArray(posts)||!posts.length) throw new Error("No hay artículos importados todavía.");
