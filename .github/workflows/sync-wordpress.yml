@@ -57,7 +57,7 @@ jobs:
         run: |
           python -m py_compile scripts/import_wordpress.py scripts/validate_native_content.py
           python -m unittest discover -s tests -v
-          node --test tests/native-content.test.js
+          node --test tests/native-content.test.mjs
 
       - name: Import latest WordPress posts and local images
         if: steps.schedule.outputs.run == 'true' || github.event_name != 'schedule'

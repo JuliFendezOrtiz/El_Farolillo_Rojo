@@ -11,14 +11,14 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
-WP = "https://elfarillorojo.com"
+WP = "https://elfarolillorojo.com"
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "posts"
 ASSETS = ROOT / "assets" / "posts"
 CATALOG = ROOT / "content" / "posts.json"
 TEMPLATE = ROOT / "templates" / "article.html"
 MAX_IMAGE_BYTES = 12 * 1024 * 1024
-ALLOWED_HOSTS = {"elfarillorojo.com", "www.elfarillorojo.com"}
+ALLOWED_HOSTS = {"elfarolillorojo.com", "www.elfarolillorojo.com"}
 
 def get_json(url):
     last = None
@@ -98,23 +98,15 @@ def replace_media_urls(content, mapping):
 
 def localize_internal_links(content, permalink_to_slug):
     def replace(match):
-        raw = html.unescape(match.group(2))
-        parsed = urllib.parse.urlparse(raw)
+        prefix, raw, suffix = match.groups()
+        parsed = urllib.parse.urlparse(html.unescape(raw))
         if parsed.hostname not in ALLOWED_HOSTS:
             return match.group(0)
-        slug = permalink_to_slug.get(raw.rstrip("/")) or permalink_to_slug.get((parsed.scheme + "://" + parsed.netloc + parsed.path).rstrip("/"))
-        if slug:
-            return match.group(1) + "/noticias/" + urllib.parse.quote(slug) + "/"
-        # Do not leave article-reading links pointing back to the CMS.
-        return match.group(1) + "/"
-    return re.sub(r'(\bhref=["\'])(https://[^"\']+)(["\'])', lambda m: replace_href(m), content, flags=re.I)
-
-def replace_href(match):
-    prefix, raw, suffix = match.groups()
-    parsed = urllib.parse.urlparse(html.unescape(raw))
-    if parsed.hostname not in ALLOWED_HOSTS:
-        return match.group(0)
-    return prefix + "/" + suffix
+        canonical = (parsed.scheme + "://" + parsed.netloc + parsed.path).rstrip("/")
+        slug = permalink_to_slug.get(html.unescape(raw).rstrip("/")) or permalink_to_slug.get(canonical)
+        destination = "/noticias/" + urllib.parse.quote(slug) + "/" if slug else "/"
+        return prefix + destination + suffix
+    return re.sub(r'(\bhref=["\'])(https://[^"\']+)(["\'])', replace, content, flags=re.I)
 
 def render_article(template, record):
     title = html.escape(re.sub(r"<[^>]+>", "", record["title"]))
