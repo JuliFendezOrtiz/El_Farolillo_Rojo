@@ -1,25 +1,87 @@
-// Fuentes dinámicas: WordPress REST API (entradas) y RSS público de YouTube.
-const CONFIG = {
-  // Cambiar por el dominio definitivo del WordPress editorial.
-  WP_API_URL: "https://www.elfarolillorojo.com",
-  // Sustituir por el ID real del canal, que comienza normalmente por UC.
-  YOUTUBE_CHANNEL_ID: "UC_CHANNEL_ID_PENDIENTE"
-};
+// La web lee un JSON estático actualizado automáticamente por GitHub Actions.
+// Así no necesita llamadas externas desde el navegador ni dependencias JavaScript.
 const $ = (selector) => document.querySelector(selector);
 const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const stripHTML = (value = "") => { const node=document.createElement("div"); node.innerHTML=value; return (node.textContent||"").trim(); };
-const plainText = (value="",limit=190) => { const s=stripHTML(value).replace(/\s+/g," ").trim(); return s.length>limit?s.slice(0,limit).trimEnd()+"…":s; };
-const dateLabel = (value) => { if(!value)return ""; const d=new Date(value); return Number.isNaN(d.getTime())?"":new Intl.DateTimeFormat("es-ES",{day:"2-digit",month:"short",year:"numeric"}).format(d); };
-const titleOf = (p) => stripHTML(p.title?.rendered||"Noticia");
-const excerptOf = (p) => plainText(p.excerpt?.rendered||p.content?.rendered||"");
-const imageOf = (p) => { const m=p._embedded?.["wp:featuredmedia"]?.[0]; return m?.media_details?.sizes?.large?.source_url||m?.source_url||""; };
-const categoryOf = (p) => (p._embedded?.["wp:term"]?.flat()||[]).find(t=>t.taxonomy==="category")?.name||"Actualidad";
-function renderTicker(posts){const s=posts.slice(0,5).map(p=>'<span class="ticker-item">'+escapeHTML(titleOf(p))+'</span>').join("");$("#ticker-track").innerHTML=s?s+s:'<span class="ticker-placeholder">No hay noticias recientes disponibles.</span>';}
-function renderFeatured(p){const img=imageOf(p);$("#featured-article").innerHTML='<a class="featured-link" href="'+escapeHTML(p.link||"#")+'" target="_blank" rel="noopener noreferrer">'+(img?'<img class="featured-image" src="'+escapeHTML(img)+'" alt="" fetchpriority="high">':'<div class="featured-image"></div>')+'<div class="featured-copy"><span class="category">'+escapeHTML(categoryOf(p))+' / DESTACADO</span><h1>'+escapeHTML(titleOf(p))+'</h1><p>'+escapeHTML(excerptOf(p))+'</p><div class="article-meta"><span>'+escapeHTML(dateLabel(p.date))+'</span><span>Leer artículo ↗</span></div></div></a>';}
-function renderArticles(posts){const rest=posts.slice(1);$("#articles-grid").innerHTML=rest.length?rest.map(p=>{const img=imageOf(p);return '<article class="article-card"><a href="'+escapeHTML(p.link||"#")+'" target="_blank" rel="noopener noreferrer">'+(img?'<img class="article-image" src="'+escapeHTML(img)+'" alt="" loading="lazy" decoding="async">':'<div class="article-image"></div>')+'<div class="article-copy"><span class="category">'+escapeHTML(categoryOf(p))+'</span><h3>'+escapeHTML(titleOf(p))+'</h3><p>'+escapeHTML(excerptOf(p))+'</p><div class="article-meta small"><span>'+escapeHTML(dateLabel(p.date))+'</span><span>Leer más ↗</span></div></div></a></article>';}).join(""):'<p class="empty-message">Todavía no hay más artículos publicados.</p>';}
-async function loadArticles(){try{const url=CONFIG.WP_API_URL+"/wp-json/wp/v2/posts?per_page=13&orderby=date&order=desc&_embed=1";const r=await fetch(url,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error("WordPress HTTP "+r.status);const posts=await r.json();if(!Array.isArray(posts)||!posts.length)throw new Error("No hay publicaciones");renderTicker(posts);renderFeatured(posts[0]);renderArticles(posts);}catch(e){console.warn("Noticias no disponibles:",e);$("#ticker-track").innerHTML='<span class="ticker-placeholder">La actualidad estará disponible al conectar el CMS.</span>';$("#featured-article").innerHTML='<div class="empty-message">Conecta el WordPress editorial para mostrar aquí el último artículo destacado.</div>';$("#articles-grid").innerHTML='<div class="empty-message">Los artículos aparecerán automáticamente al conectar la fuente de publicación.</div>';$("#articles-status").textContent="Fuente de noticias pendiente de configuración.";}}
-function renderVideos(items){const list=items.slice(0,4);$("#youtube-videos").innerHTML=list.length?list.map(v=>'<a class="video-card" href="https://www.youtube.com/watch?v='+encodeURIComponent(v.id)+'" target="_blank" rel="noopener noreferrer"><span class="video-play"><img class="video-thumb" src="https://i.ytimg.com/vi/'+encodeURIComponent(v.id)+'/mqdefault.jpg" alt="" loading="lazy"></span><span class="video-copy"><h3>'+escapeHTML(v.title)+'</h3><span>'+escapeHTML(dateLabel(v.published))+' · YouTube</span></span></a>').join(""):'<p class="empty-message">No hay vídeos recientes disponibles.</p>';}
-async function loadVideos(){if(CONFIG.YOUTUBE_CHANNEL_ID==="UC_CHANNEL_ID_PENDIENTE"){$("#youtube-videos").innerHTML='<p class="empty-message">Feed del canal pendiente de conectar. El canal está enlazado desde el botón inferior.</p>';return;}try{const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+encodeURIComponent(CONFIG.YOUTUBE_CHANNEL_ID);const r=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(feed));if(!r.ok)throw new Error("Feed no disponible");const xml=new DOMParser().parseFromString(await r.text(),"text/xml");const videos=[...xml.querySelectorAll("entry")].map(e=>({id:e.getElementsByTagNameNS("*","videoId")[0]?.textContent||"",title:e.querySelector("title")?.textContent||"Vídeo",published:e.querySelector("published")?.textContent||""})).filter(v=>v.id);renderVideos(videos);}catch(e){console.warn("Vídeos no disponibles:",e);$("#youtube-videos").innerHTML='<p class="empty-message">Consulta los últimos vídeos en nuestro canal de YouTube.</p>';}}
-const toggle=$(".menu-toggle");toggle.addEventListener("click",()=>{const nav=$("#main-nav"),open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));toggle.setAttribute("aria-label",open?"Abrir menú":"Cerrar menú");nav.classList.toggle("open",!open);});
-$("#main-nav").addEventListener("click",e=>{if(e.target.closest("a")){$("#main-nav").classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Abrir menú");}});
-$("#year").textContent=new Date().getFullYear();loadArticles();loadVideos();
+const dateLabel = (value) => {
+  if (!value) return "";
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? "" : new Intl.DateTimeFormat("es-ES", {day:"2-digit", month:"short", year:"numeric"}).format(d);
+};
+function renderTicker(posts) {
+  const headlines = posts.slice(0, 5).map(p => '<a class="ticker-item" href="' + escapeHTML(p.url || "#") + '">' + escapeHTML(p.title) + '</a>').join("");
+  $("#ticker-track").innerHTML = headlines ? headlines + headlines : '<span class="ticker-placeholder">No hay noticias recientes disponibles.</span>';
+}
+function renderFeatured(post) {
+  const image = post.image ? '<img class="featured-image" src="' + escapeHTML(post.image) + '" alt="" fetchpriority="high">' : '<div class="featured-image"></div>';
+  $("#featured-article").innerHTML = '<a class="featured-link" href="' + escapeHTML(post.url || "#") + '">' + image +
+    '<div class="featured-copy"><span class="category">' + escapeHTML(post.category || "Actualidad") + ' / DESTACADO</span>' +
+    '<h1>' + escapeHTML(post.title) + '</h1><p>' + escapeHTML(post.excerpt || "") + '</p>' +
+    '<div class="article-meta"><span>' + escapeHTML(dateLabel(post.date)) + '</span><span>Leer artículo ↗</span></div></div></a>';
+}
+function renderArticles(posts) {
+  const articles = posts.slice(1);
+  $("#articles-grid").innerHTML = articles.length ? articles.map(post => {
+    const image = post.image ? '<img class="article-image" src="' + escapeHTML(post.image) + '" alt="" loading="lazy" decoding="async">' : '<div class="article-image"></div>';
+    return '<article class="article-card"><a href="' + escapeHTML(post.url || "#") + '">' + image +
+      '<div class="article-copy"><span class="category">' + escapeHTML(post.category || "Actualidad") + '</span>' +
+      '<h3>' + escapeHTML(post.title) + '</h3><p>' + escapeHTML(post.excerpt || "") + '</p>' +
+      '<div class="article-meta small"><span>' + escapeHTML(dateLabel(post.date)) + '</span><span>Leer más ↗</span></div></div></a></article>';
+  }).join("") : '<p class="empty-message">Todavía no hay más artículos publicados.</p>';
+}
+function renderVideos(videos, configured) {
+  const list = videos.slice(0, 4);
+  if (!list.length) {
+    $("#youtube-videos").innerHTML = configured
+      ? '<p class="empty-message">No hay vídeos largos recientes disponibles.</p>'
+      : '<p class="empty-message">El feed de vídeos se activará al configurar la clave de YouTube en GitHub.</p>';
+    return;
+  }
+  $("#youtube-videos").innerHTML = list.map(video => {
+    const thumbnail = video.thumbnail ? '<img class="video-thumb" src="' + escapeHTML(video.thumbnail) + '" alt="" loading="lazy">' : '<span class="video-thumb"></span>';
+    return '<a class="video-card" href="' + escapeHTML(video.url) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="video-play">' + thumbnail + '</span><span class="video-copy"><h3>' + escapeHTML(video.title) +
+      '</h3><span>' + escapeHTML(dateLabel(video.publishedAt)) + ' · ' + escapeHTML(video.durationLabel || "YouTube") + '</span></span></a>';
+  }).join("");
+}
+async function loadContent() {
+  try {
+    const response = await fetch("data/content.json", {cache:"no-cache"});
+    if (!response.ok) throw new Error("No se pudo leer el contenido publicado");
+    const content = await response.json();
+    const posts = Array.isArray(content.posts) ? content.posts : [];
+    if (posts.length) {
+      renderTicker(posts);
+      renderFeatured(posts[0]);
+      renderArticles(posts);
+    } else {
+      $("#ticker-track").innerHTML = '<span class="ticker-placeholder">La actualidad estará disponible tras la primera sincronización.</span>';
+      $("#featured-article").innerHTML = '<div class="empty-message">La portada mostrará aquí la última noticia publicada.</div>';
+      $("#articles-grid").innerHTML = '<div class="empty-message">Los artículos aparecerán automáticamente al sincronizar el periódico.</div>';
+    }
+    renderVideos(Array.isArray(content.videos) ? content.videos : [], Boolean(content.youtube_configured));
+    if (content.updated_at) $("#content-updated").textContent = "Actualizado " + dateLabel(content.updated_at);
+  } catch (error) {
+    console.warn("No se pudo cargar el contenido:", error);
+    $("#ticker-track").innerHTML = '<span class="ticker-placeholder">No se pudo actualizar la actualidad.</span>';
+    $("#featured-article").innerHTML = '<div class="empty-message">No se ha podido cargar el artículo destacado.</div>';
+    $("#articles-grid").innerHTML = '<div class="empty-message">No se han podido cargar los artículos.</div>';
+    $("#youtube-videos").innerHTML = '<p class="empty-message">No se han podido cargar los vídeos.</p>';
+  }
+}
+const menuToggle = $(".menu-toggle");
+menuToggle.addEventListener("click", () => {
+  const nav = $("#main-nav");
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+  nav.classList.toggle("open", !isOpen);
+});
+$("#main-nav").addEventListener("click", event => {
+  if (event.target.closest("a")) {
+    $("#main-nav").classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menú");
+  }
+});
+$("#year").textContent = new Date().getFullYear();
+loadContent();
