@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#d9232e"/><path d="M12 47 25 13h8l13 34H35l-2-7H24l-2 7z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>El Farolillo Rojo</title><rect width="64" height="64" rx="12" fill="#ffffff"/>
+<path d="M26 8 51 56H39l-5-11H20l-5 11H3L26 8Zm-1 27h5l-3-7-2 7Z" fill="#d9232e"/>
+<path d="M42 8h10v48H42z" fill="#151515"/>
+<path d="M8 60h48" stroke="#d9232e" stroke-width="4"/>
+</svg>
