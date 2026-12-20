@@ -3,47 +3,36 @@
 Periódico digital de actualidad y contenidos de ciclismo.
 
 ## Estructura
-- \`index.html\`: portada y estructura semántica.
-- \`styles.css\`: diseño responsive.
-- \`app.js\`: carga artículos desde WordPress y vídeos largos desde YouTube.
-- \`assets/\`: marca y favicon SVG.
-- \`tienda/\`: página inicial de la tienda.
+- `index.html`: portada y estructura semántica.
+- `styles.css` y `article.css`: diseño responsive de portada y páginas de noticia.
+- `app.js`: noticias leídas desde el catálogo local `content/posts.json`; solo el bloque de YouTube mantiene conexión con su API.
+- `scripts/import_wordpress.py`: importación de los tres artículos más recientes desde WordPress y descarga de imágenes a `assets/posts/`.
+- `.github/workflows/sync-wordpress.yml`: ejecución horaria con filtro de horario local Madrid.
+- `content/posts/`: una copia JSON completa por artículo.
+- `content/posts.json`: catálogo local usado por portada.
 
-## Noticias de WordPress
-La portada consume directamente la API REST pública del WordPress editorial:
-\`https://elfarolillorojo.com/wp-json/wp/v2/posts\`.
+## Arquitectura de noticias
+El navegador no consulta WordPress para mostrar noticias. La Action recupera los tres posts más recientes de la API REST del CMS, descarga los recursos multimedia validados y almacena el contenido completo bajo `content/posts/`. Las imágenes se copian bajo `assets/posts/<id>/` y las URL de imagen del HTML se reescriben a rutas locales.
 
-Se muestran la publicación más reciente como destacada, los cinco titulares más recientes en el ticker y el resto de artículos en la cuadrícula. La cuadrícula incluye paginación progresiva con «Cargar más noticias», para recorrer el archivo sin descargarlo entero al entrar.
+Los artículos se presentan con páginas estáticas generadas a partir de `templates/article.html` por el importador, bajo `noticias/<slug>/index.html`. La navegación de la web apunta a esas rutas propias; el enlace original del CMS se conserva como dato editorial, no como destino de lectura.
 
-Si la web se publica en un dominio distinto al WordPress y el navegador bloquea la petición, añade el dominio definitivo a los orígenes permitidos de WordPress mediante el filtro \`rest_allowed_cors_origins\` o un plugin de CORS. No se debe desactivar CORS globalmente.
+Cada post se identifica por el ID estable de WordPress. Una edición reemplaza su copia local, nunca genera un segundo artículo. Los artículos históricos que dejan de estar entre los tres últimos no se borran.
 
-Ejemplo para añadir al \`functions.php\` del tema hijo (sustituye el dominio):
-\`\`\`php
-add_filter('rest_allowed_cors_origins', function ($origins) {
-    $origins[] = 'https://TU-DOMINIO-DE-LA-WEB';
-    return $origins;
-});
-\`\`\`
+## Programación
+El workflow se despierta cada hora en UTC y solo inicia la importación cuando el reloj local `Europe/Madrid` marca las 09:00, 12:00, 14:00 o 18:00. Esto evita fijar manualmente UTC+1/UTC+2 y mantiene las horas locales durante el horario de verano e invierno. También puede lanzarse manualmente desde Actions.
 
-## Vídeos largos de YouTube
-El bloque lateral consulta YouTube Data API v3, identifica el canal por el handle \`@el_farolillo_rojo\` y muestra los cuatro vídeos más recientes de más de 180 segundos (excluye Shorts). La lista queda cacheada una hora en el navegador.
+## Ejecución y pruebas
+Requisitos: Python 3.12 y Node.js 20+ para las pruebas de contrato.
 
-Para activarlo:
-1. Crea una API key en Google Cloud y habilita YouTube Data API v3.
-2. En Google Cloud restringe la clave a YouTube Data API v3 y a los dominios HTTP de la web (cuando se conozca el dominio final).
-3. Copia la clave en \`CONFIG.YOUTUBE_API_KEY\` al principio de \`app.js\`.
+- Importación manual: `python scripts/import_wordpress.py`
+- Pruebas: `npm test`
 
-La clave será visible en el JavaScript público, por lo que es imprescindible aplicar las restricciones anteriores. No uses una clave sin restricciones.
+El importador aplica reintentos, valida el host y el MIME de las imágenes, limita cada descarga a 12 MiB, escribe archivos mediante reemplazo atómico y solo actualiza los archivos que han cambiado.
+
+La Action necesita permiso `contents: write` para poder guardar los artículos en `main`. No requiere una clave WordPress para contenido público. Si la API pública pasa a requerir autenticación, se deberá configurar un secreto en GitHub y añadirlo como cabecera en el importador; nunca se debe escribir en el código fuente.
+
+## YouTube
+El bloque lateral sigue consultando YouTube Data API v3, identifica el canal por `@el_farolillo_rojo` y muestra los cuatro vídeos más recientes de más de 180 segundos (excluye Shorts). Para activarlo, crea y restringe una API key en Google Cloud y configúrala en `CONFIG.YOUTUBE_API_KEY` al principio de `app.js`. La clave será pública en el JavaScript, por lo que debe limitarse a YouTube Data API v3 y al dominio de la web.
 
 ## Publicación
-Es una web estática sin framework, proceso de build ni dependencias JavaScript. Se puede publicar desde GitHub Pages o cualquier alojamiento estático.
-
-Para GitHub Pages: Settings → Pages → Build and deployment → Deploy from a branch → main → /(root).
-
-## Rendimiento
-- HTML, CSS y JavaScript nativos.
-- Sin framework, gestor de paquetes ni bundle.
-- Imágenes de noticias con carga diferida; la imagen principal se prioriza.
-- La portada carga 24 noticias por petición y permite continuar bajo demanda.
-- Datos procedentes de las API oficiales de WordPress y YouTube.
-- Diseño responsive y soporte para \`prefers-reduced-motion\`.
+Web estática sin framework. Para GitHub Pages: Settings → Pages → Build and deployment → Deploy from a branch → main → /(root).
