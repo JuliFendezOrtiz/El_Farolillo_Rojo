@@ -11,6 +11,7 @@ from typing import Any
 
 CHANNEL_VIDEOS_URL = "https://www.youtube.com/@el_farolillo_rojo/videos"
 OUTPUT = Path("content/youtube-videos.json")
+DEBUG_HTML = Path("youtube-videos-page.html")
 MAX_VIDEOS = 15
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -163,6 +164,9 @@ def extract_videos(html: str) -> list[dict[str, str]]:
 
 def sync() -> list[dict[str, str]]:
     html = fetch_page()
+    # Preserve the exact response used by the parser for GitHub Actions debugging.
+    DEBUG_HTML.write_text(html, encoding="utf-8")
+    print(f"HTML de depuración guardado: {DEBUG_HTML} ({len(html):,} caracteres).")
     videos = extract_videos(html)
     print(
         f"Página /videos: {len(html):,} caracteres; "
