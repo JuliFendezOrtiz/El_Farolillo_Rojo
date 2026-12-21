@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Sync the channel's long-form YouTube watch URLs into a static JSON catalogue.
+"""Sync up to 15 long-form YouTube videos into a static JSON catalogue.
 
-The public channel RSS feed is used directly. Only standard /watch URLs are
-included; Shorts URLs are excluded. No API key or YouTube Data API quota needed.
+The RSS feed is preferred for fresh metadata. The public channel /videos page
+is also scanned because the RSS feed only exposes a small recent window and
+Shorts can occupy most of that window. Only standard /watch videos are kept.
 """
 from __future__ import annotations
 
@@ -11,11 +12,14 @@ import re
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import Any
 
 HANDLE = "@el_farolillo_rojo"
 CHANNEL_URL = "https://youtube.com/@el_farolillo_rojo?si=FEa5LUnDubAn7LpE"
+CHANNEL_VIDEOS_URL = f"https://www.youtube.com/{HANDLE}/videos"
 RSS_TEMPLATE = "https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
 OUTPUT = Path("content/youtube-videos.json")
+MAX_VIDEOS = 15
 NS = {
     "atom": "http://www.w3.org/2005/Atom",
     "media": "http://search.yahoo.com/mrss/",
@@ -51,22 +55,112 @@ def resolve_channel_id(page: bytes) -> str:
     )
 
 
-def sync() -> list[dict[str, str]]:
-    channel_id = resolve_channel_id(get(CHANNEL_URL))
+def extract_json_object(text: str, start: int) -> dict[str, Any] | None:
+    """Decode one balanced JSON object, respecting braces inside strings."""
+    opening = text.find("{", start)
+    if opening < 0:
+        return None
+    depth = 0
+    in_string = False
+    escaped = False
+    for index in range(opening, len(text)):
+        char = text[index]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == "\\":
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+            elif char == "\\":
+            depth += 1
+            elif char == "\\":
+            depth -= 1
+            if depth == 0:
+                try:
+                    value = json.loads(text[opening:index + 1])
+                    return value if isinstance(value, dict) else None
+                except json.JSONDecodeError:
+                    return None
+    return None
+
+
+def text_value(value: Any) -> str:
+    if isinstance(value, dict):
+        if isinstance(value.get("simpleText"), str):
+            return value["simpleText"]
+        runs = value.get("runs")
+        if isinstance(runs, list):
+            return "".join(run.get("text", "") for run in runs if isinstance(run, dict))
+    return ""
+
+
+def collect_video_renderers(value: Any, found: list[dict[str, Any]]) -> None:
+    if isinstance(value, dict):
+        renderer = value.get("videoRenderer")
+        if isinstance(renderer, dict):
+            found.append(renderer)
+        for child in value.values():
+            collect_video_renderers(child, found)
+    elif isinstance(value, list):
+        for child in value:
+            collect_video_renderers(child, found)
+
+
+def channel_page_videos() -> list[dict[str, str]]:
+    """Read standard videoRenderer entries from the channel's Videos tab.
+
+    Shorts use a different renderer, so they are not collected here.
+    """
+    page = get(CHANNEL_VIDEOS_URL).decode("utf-8", errors="ignore")
+    match = re.search(r"ytInitialData\s*=", page)
+    if not match:
+        raise RuntimeError("No se encontró ytInitialData en la pestaña /videos del canal.")
+    data = extract_json_object(page, match.end())
+    if not data:
+        raise RuntimeError("No se pudo interpretar ytInitialData de la pestaña /videos.")
+
+    renderers: list[dict[str, Any]] = []
+    collect_video_renderers(data, renderers)
+    videos: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for renderer in renderers:
+        video_id = renderer.get("videoId", "")
+        if not isinstance(video_id, str) or not re.fullmatch(r"[\w-]{11}", video_id):
+            continue
+        if video_id in seen:
+            continue
+        seen.add(video_id)
+        title = text_value(renderer.get("title")) or "Vídeo de YouTube"
+        published = text_value(renderer.get("publishedTimeText"))
+        thumbnails = renderer.get("thumbnail", {}).get("thumbnails", [])
+        thumbnail = thumbnails[-1].get("url", "") if thumbnails else ""
+        if not thumbnail:
+            thumbnail = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+        videos.append({
+            "id": video_id,
+            "title": title,
+            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "published": published,
+            "thumbnail": thumbnail,
+        })
+    return videos
+
+
+def rss_videos(channel_id: str) -> list[dict[str, str]]:
     root = ET.fromstring(get(RSS_TEMPLATE.format(channel_id=channel_id)))
     videos: list[dict[str, str]] = []
-
     for entry in root.findall("atom:entry", NS):
         video_id = entry.findtext("yt:videoId", default="", namespaces=NS)
         link = entry.find("atom:link[@rel='alternate']", NS)
         video_url = link.attrib.get("href", "") if link is not None else ""
-
-        # Keep standard YouTube watch pages and discard /shorts/ URLs.
         if not video_id or not video_url.startswith("https://www.youtube.com/watch"):
             if video_id:
                 print(f"Vídeo omitido por URL no larga ({video_id}): {video_url or 'sin URL'}")
             continue
-
         title = entry.findtext("atom:title", default="Vídeo de YouTube", namespaces=NS)
         published = entry.findtext("atom:published", default="", namespaces=NS)
         group = entry.find("media:group", NS)
@@ -77,7 +171,6 @@ def sync() -> list[dict[str, str]]:
                 thumbnail = thumb.attrib.get("url", "")
         if not thumbnail:
             thumbnail = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
-
         videos.append({
             "id": video_id,
             "title": title,
@@ -85,13 +178,49 @@ def sync() -> list[dict[str, str]]:
             "published": published,
             "thumbnail": thumbnail,
         })
+    return videos
+
+
+def sync() -> list[dict[str, str]]:
+    channel_id = resolve_channel_id(get(CHANNEL_URL))
+    videos: list[dict[str, str]] = []
+    seen: set[str] = set()
+
+    # RSS entries carry precise publication timestamps, so keep them first.
+    for source_name, source in (
+        ("RSS", lambda: rss_videos(channel_id)),
+        ("pestaña /videos", channel_page_videos),
+    ):
+        try:
+            candidates = source()
+            added = 0
+            for video in candidates:
+                video_id = video["id"]
+                video_url = video["url"]
+                if video_id in seen or not video_url.startswith("https://www.youtube.com/watch"):
+                    continue
+                seen.add(video_id)
+                videos.append(video)
+                added += 1
+                if len(videos) >= MAX_VIDEOS:
+                    break
+            print(f"{source_name}: {added} vídeos largos añadidos.")
+        except Exception as error:
+            print(f"Aviso: no se pudo consultar {source_name}: {error}")
+
+    if len(videos) < 6:
+        print(
+            f"Aviso: solo se han encontrado {len(videos)} vídeos largos. "
+            "Se guardarán todos los disponibles; no se inventarán entradas."
+        )
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(
-        json.dumps(videos[:15], ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(videos[:MAX_VIDEOS], ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
     )
-    print(f"Sincronizados {min(len(videos), 15)} vídeos largos del canal {channel_id}.")
-    return videos[:15]
+    print(f"Sincronizados {len(videos[:MAX_VIDEOS])} vídeos largos del canal {channel_id}.")
+    return videos[:MAX_VIDEOS]
 
 
 if __name__ == "__main__":
