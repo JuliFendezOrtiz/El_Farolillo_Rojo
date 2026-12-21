@@ -34,7 +34,7 @@ for post in catalog:
     featured_media_id = record.get("featured_media_id")
     if featured_media_id is not None:
         body_has_featured = re.search(
-            rf'class=["\\'][^"\\']*\\bwp-image-{int(featured_media_id)}\\b',
+            r'class="[^"]*\\bwp-image-' + str(int(featured_media_id)) + r'\\b',
             record.get("content", ""), flags=re.I
         ) is not None
         if body_has_featured:
