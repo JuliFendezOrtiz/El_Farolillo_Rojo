@@ -24,7 +24,10 @@ for post in catalog:
     image_refs = re.findall(r'<(?:img|source)[^>]+(?:src|srcset)="([^"]+)', page, flags=re.I)
     for ref in image_refs:
         first = ref.split(",")[0].strip().split(" ")[0]
-        if first.startswith("/"):
+        if first.startswith("../../"):
+            local = (page_path.parent / first).resolve()
+            assert local.is_file(), f"Missing local image {first} in {page_path}"
+        elif first.startswith("/"):
             assert (ROOT / first.lstrip("/")).is_file(), f"Missing local image {first} in {page_path}"
         assert "elfarillorojo.com/wp-" not in first, f"Remote WordPress image left in {page_path}: {first}"
     assert "https://elfarillorojo.com/" not in page, f"WordPress URL remains in article page {page_path}"
