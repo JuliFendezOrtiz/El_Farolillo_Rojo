@@ -73,9 +73,7 @@ class VideoCardParser(HTMLParser):
         if tag == "a" and "ytLockupMetadataViewModelTitle" in classes:
             self.card["url"] = attrs.get("href", "")
             self.title_depth = self.depth
-            if attrs.get("aria-label") and not self.card["title"]:
-                # The visible text is preferred; this is only a fallback.
-                self.card["title"] = attrs["aria-label"]
+            # The visible title is collected from the anchor text below.
 
         if tag == "h3" and attrs.get("title"):
             self.card["title"] = attrs["title"]
