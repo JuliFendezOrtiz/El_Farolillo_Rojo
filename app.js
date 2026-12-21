@@ -95,7 +95,7 @@ async function loadVideos(){
   }catch(error){console.error("YouTube:",error);$("#youtube-videos").innerHTML='<p class="empty-message">No se han podido cargar los vídeos.</p>';}
 }
 
-const CONFIG={YOUTUBE_HANDLE:"@el_farolillo_rojo",YOUTUBE_API_KEY:""};
+const CONFIG={YOUTUBE_HANDLE:"@el_farolillo_rojo",YOUTUBE_API_KEY:"AIzaSyBse8zv-1Z00eBF7a5-uwJCGKmLau0dtew"};
 const menuToggle=$(".menu-toggle");
 menuToggle.addEventListener("click",()=>{
   const nav=$("#main-nav"),expanded=menuToggle.getAttribute("aria-expanded")==="true";
