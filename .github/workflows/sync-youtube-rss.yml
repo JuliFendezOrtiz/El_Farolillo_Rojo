@@ -31,6 +31,14 @@ jobs:
           python-version: "3.12"
       - name: Extract videos from the public YouTube page
         run: python scripts/sync_youtube_rss.py
+      - name: Upload downloaded YouTube HTML for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-html-debug
+          path: youtube-videos-page.html
+          if-no-files-found: warn
+          retention-days: 3
       - name: Commit JSON when changed
         run: |
           if [ -n "$(git status --porcelain content/youtube-videos.json)" ]; then
