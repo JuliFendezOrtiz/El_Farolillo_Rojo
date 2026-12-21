@@ -51,7 +51,7 @@ async function loadArticles() {
 }
 function renderVideos(items){
   const target=$("#youtube-videos");
-  if(!items.length){target.innerHTML='<p class="empty-message">Todavía no hay vídeos disponibles. <a href="https://www.youtube.com/@el_farillo_rojo" target="_blank" rel="noopener noreferrer">Visita nuestro canal.</a></p>';return;}
+  if(!items.length){target.innerHTML='<p class="empty-message">Todavía no hay vídeos disponibles. <a href="https://www.youtube.com/@el_farolillo_rojo" target="_blank" rel="noopener noreferrer">Visita nuestro canal.</a></p>';return;}
   target.innerHTML=items.slice(0,4).map(video=>'<a class="video-card" href="'+escapeHTML(video.url)+'" target="_blank" rel="noopener noreferrer"><span class="video-play"><img class="video-thumb" src="'+escapeHTML(video.thumbnail)+'" alt="" loading="lazy"></span><span class="video-copy"><h3>'+escapeHTML(video.title)+'</h3><span>'+escapeHTML(dateLabel(video.published))+'</span></span></a>').join("");
 }
 async function loadVideos(){
@@ -64,7 +64,7 @@ async function loadVideos(){
     renderVideos(items);
   }catch(error){
     console.error("YouTube RSS:",error);
-    target.innerHTML='<p class="empty-message">No se han podido actualizar los vídeos. <a href="https://www.youtube.com/@el_farillo_rojo" target="_blank" rel="noopener noreferrer">Ver el canal en YouTube ↗</a></p>';
+    target.innerHTML='<p class="empty-message">No se han podido actualizar los vídeos. <a href="https://www.youtube.com/@el_farolillo_rojo" target="_blank" rel="noopener noreferrer">Ver el canal en YouTube ↗</a></p>';
   }
 }
 
