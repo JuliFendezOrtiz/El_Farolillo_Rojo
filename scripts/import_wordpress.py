@@ -123,6 +123,8 @@ def render_article(template, record):
     page = template
     for key, value in replacements.items():
         page = page.replace(key, value)
+    page = page.replace('="/assets/', '="../../assets/').replace("='/assets/", "='../../assets/")
+    page = re.sub(r'(srcset=["\'])/assets/', r'\1../../assets/', page, flags=re.I)
     return page
 
 def write_atomic(path, data):
@@ -167,9 +169,7 @@ def main():
             image_count += 1
         content = replace_media_urls(raw_content, mapping)
         content = localize_internal_links(content, permalink_to_slug)
-        content = content.replace('="/assets/', '="../../assets/').replace("='/assets/", "='../../assets/")
         featured = mapping.get(checked_url(featured_remote), "") if featured_remote else ""
-        featured = featured.replace("/assets/", "../../assets/")
         terms = post.get("_embedded", {}).get("wp:term", [])
         categories = [term for group in terms for term in group if term.get("taxonomy") == "category"]
         record = {
@@ -177,7 +177,7 @@ def main():
             "excerpt": post.get("excerpt", {}).get("rendered", ""), "date": post.get("date"),
             "modified": post.get("modified"), "author": post.get("_embedded", {}).get("author", [{}])[0].get("name", ""),
             "categories": [{"name": term.get("name", ""), "slug": term.get("slug", "")} for term in categories],
-            "content": content, "featured_image": featured, "source_id": post_id
+            "content": content, "featured_image": mapping.get(checked_url(featured_remote), "") if featured_remote else "", "source_id": post_id
         }
         post_json = json.dumps(record, ensure_ascii=False, indent=2) + "\n"
         write_atomic(CONTENT / f"{slug}.json", post_json)
