@@ -60,7 +60,7 @@ function formatDuration(seconds) {
 async function youtubeRequest(endpoint,params) {
   const url=new URL("https://www.googleapis.com/youtube/v3/"+endpoint);
   Object.entries({...params,key:CONFIG.YOUTUBE_API_KEY}).forEach(([k,v])=>url.searchParams.set(k,v));
-  const response=await fetch(url), data=await response.json();
+  const response=await fetch(url,{cache:"no-store"}), data=await response.json();
   if(!response.ok||data.error) throw new Error(data.error?.message||"YouTube API error");
   return data;
 }
@@ -75,7 +75,7 @@ function renderVideos(videos) {
 }
 async function loadVideos(){
   if(!CONFIG.YOUTUBE_API_KEY){$("#youtube-videos").innerHTML='<p class="empty-message">Falta configurar la clave de YouTube Data API v3 para mostrar automáticamente los últimos vídeos largos.</p>';return;}
-  const cacheKey="efr_youtube_long_videos_v1";
+  const cacheKey="efr_youtube_long_videos_v2";
   try{
     const cached=JSON.parse(localStorage.getItem(cacheKey)||"null");
     if(cached&&Date.now()-cached.savedAt<3600000&&Array.isArray(cached.items)){renderVideos(cached.items);return;}
