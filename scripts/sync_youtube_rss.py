@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HANDLE = "@el_farolillo_rojo"
-CHANNEL_URL = f"https://www.youtube.com/{HANDLE}"
+CHANNEL_URL = "https://youtube.com/@el_farolillo_rojo?si=FEa5LUnDubAn7LpE"
 RSS_TEMPLATE = "https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
 OUTPUT = Path("content/youtube-videos.json")
 NS = {
@@ -34,9 +34,11 @@ def get(url: str) -> bytes:
 def resolve_channel_id(page: bytes) -> str:
     text = page.decode("utf-8", errors="ignore")
     patterns = (
-        r'"channelId"\s*:\s*"(UC[\w-]{22})"',
-        r'<link[^>]+itemprop=["\']url["\'][^>]+content=["\']https://www\.youtube\.com/channel/(UC[\w-]{22})',
-        r'https://www\.youtube\.com/channel/(UC[\w-]{22})',
+        r'"(?:channelId|externalId|browseId)"\s*:\s*"(UC[\w-]{22})"',
+        r'\\"(?:channelId|externalId|browseId)\\"\s*:\s*\\"(UC[\w-]{22})',
+        r'<meta[^>]+itemprop=["\']channelId["\'][^>]+content=["\'](UC[\w-]{22})',
+        r'https?://www\.youtube\.com/channel/(UC[\w-]{22})',
+        r'"channelUrl"\s*:\s*"https://www\.youtube\.com/channel/(UC[\w-]{22})"',
     )
     for pattern in patterns:
         match = re.search(pattern, text)
