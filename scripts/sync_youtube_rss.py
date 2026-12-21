@@ -11,7 +11,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-HANDLE = "@el_farillo_rojo"
+HANDLE = "@el_farolillo_rojo"
 CHANNEL_URL = f"https://www.youtube.com/{HANDLE}"
 RSS_TEMPLATE = "https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
 OUTPUT = Path("content/youtube-videos.json")
