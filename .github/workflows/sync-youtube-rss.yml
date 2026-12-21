@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - "main"
       - "feature/2-youtube-rss-feed"
     paths:
       - "scripts/sync_youtube_rss.py"
