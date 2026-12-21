@@ -1,0 +1,39 @@
+/* Comunidad: estilos aislados para no alterar la portada ni otras páginas. */
+.community-hero{position:relative;overflow:hidden;background:#171717;color:#fff;padding:82px 0 86px}
+.community-hero:after{content:"";position:absolute;inset:0 auto 0 72%;width:1px;background:#ffffff16;transform:skew(-18deg);box-shadow:80px 0 #ffffff0b,160px 0 #ffffff0b,240px 0 #ffffff0b}
+.community-hero-inner{position:relative;z-index:1}
+.community-hero .eyebrow{color:#ff737a}
+.community-hero h1{font:600 clamp(48px,7vw,82px)/.98 var(--display);letter-spacing:-.7px;margin:17px 0 19px;max-width:850px}
+.community-hero h1 em,.community-newsletter h2 em{font-style:normal;color:#ef343e}
+.community-hero p{max-width:610px;color:#c4c4c0;font-size:14px;line-height:1.75;margin:0 0 27px}
+.community-hero .button{max-width:100%;white-space:normal;text-align:left}
+.community-hero-stamp{position:absolute;right:max(6vw,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%) rotate(9deg);border:1px solid #ffffff36;color:#ffffff70;padding:19px 24px;text-align:center;font:600 16px/1.35 var(--display);letter-spacing:2px}
+.community-hero-stamp b{color:#ed343d;font-size:28px}
+.social-section{padding-top:64px;padding-bottom:72px}
+.social-section .section-heading{margin-bottom:28px}
+.social-section .section-heading h2{font-size:38px}
+.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.social-column{min-width:0;background:#fff;border:1px solid var(--line);padding:21px}
+.social-heading{display:flex;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid #eeede8}
+.social-icon{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:#171717;color:#fff;font-size:22px;font-weight:700}
+.instagram-icon{background:linear-gradient(135deg,#7954c8,#d62976 58%,#f6a33a);font-size:30px}
+.social-heading h3{margin:0 0 4px;font:600 23px/1 var(--display)}
+.social-heading a{font-size:11px;color:#777;font-weight:600}
+.social-feed{position:relative;min-height:510px;padding-top:16px}
+.social-feed iframe{width:100%;min-height:480px;border:0;background:#fff}
+.feed-loading{padding:18px 14px;background:#f5f4f0;color:#777;font-size:12px;text-align:center}
+.feed-fallback{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:13px 15px;background:#f5f4f0;font-size:11px;font-weight:800}
+.feed-fallback span{color:var(--red)}
+.social-note{font-size:10px;color:#85847e;line-height:1.6;margin:17px 0 0}
+.community-newsletter{background:#e8e5de;border-top:1px solid #d8d5cd;border-bottom:1px solid #d8d5cd}
+.community-newsletter-inner{min-height:300px;padding:55px 0;display:grid;grid-template-columns:1.5fr 1fr;gap:45px;align-items:center}
+.community-newsletter .eyebrow{color:var(--red)}
+.community-newsletter h2{font:600 clamp(38px,5vw,58px)/1.02 var(--display);margin:12px 0}
+.community-newsletter p{max-width:590px;margin:0;color:#66655f;font-size:13px;line-height:1.75}
+.newsletter-action{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.newsletter-action .button{max-width:100%;white-space:normal}
+.newsletter-seal{width:76px;height:76px;border:1px solid #c9c5bb;border-radius:50%;display:grid;place-content:center;text-align:center;font:600 9px/1.25 var(--display);letter-spacing:1px;color:#777}
+.newsletter-seal b{font-size:19px;color:var(--red)}
+.newsletter-caption{font-size:10px;color:#85847e}
+@media(max-width:900px){.community-hero-stamp{right:7%;opacity:.55}.community-newsletter-inner{gap:25px}.social-column{padding:16px}.social-feed{min-height:460px}}
+@media(max-width:640px){.community-hero{padding:58px 0 61px}.community-hero h1{font-size:51px}.community-hero p{font-size:12px;max-width:94%}.community-hero-stamp{right:18px;top:25px;transform:rotate(9deg) scale(.7);transform-origin:top right;opacity:.32}.community-hero .button{font-size:10px;gap:10px}.social-section{padding-top:42px;padding-bottom:45px}.social-section .section-heading h2{font-size:31px}.social-section .section-mark{display:none}.social-grid{grid-template-columns:1fr;gap:18px}.social-column{padding:15px}.social-heading h3{font-size:21px}.social-feed{min-height:0}.social-feed iframe{min-height:470px}.social-note{font-size:9px}.community-newsletter-inner{grid-template-columns:1fr;gap:25px;padding:40px 0}.community-newsletter h2{font-size:44px}.newsletter-action{gap:11px}}
