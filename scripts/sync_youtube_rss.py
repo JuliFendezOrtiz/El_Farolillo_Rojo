@@ -1,189 +1,152 @@
 #!/usr/bin/env python3
-"""Build a local JSON catalogue from the public YouTube channel Videos page."""
+"""Build the local YouTube video catalogue using the official YouTube Data API v3."""
 from __future__ import annotations
 
 import json
+import os
 import re
+import urllib.error
+import urllib.parse
 import urllib.request
-from html.parser import HTMLParser
+from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
-CHANNEL_VIDEOS_URL = "https://www.youtube.com/@el_farolillo_rojo/videos"
+API_BASE = "https://youtube.googleapis.com/youtube/v3"
+CHANNEL_HANDLE = "@el_farolillo_rojo"
 OUTPUT = Path("content/youtube-videos.json")
-DEBUG_HTML = Path("youtube-videos-page.html")
 MAX_VIDEOS = 15
+# Shorts are not explicitly identified by the Data API. This duration threshold
+# excludes videos up to three minutes as a practical approximation.
+MIN_DURATION_SECONDS = 181
 VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
-VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input",
-             "link", "meta", "param", "source", "track", "wbr"}
 
 
-def fetch_page() -> str:
+def api_get(resource: str, **params: str) -> dict[str, Any]:
+    api_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError(
+            "Falta el secreto YOUTUBE_API_KEY en GitHub Actions "
+            "(Settings > Secrets and variables > Actions)."
+        )
+    query = urllib.parse.urlencode({**params, "key": api_key})
     request = urllib.request.Request(
-        CHANNEL_VIDEOS_URL,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-            ),
-            "Accept-Language": "es-ES,es;q=0.9,en;q=0.7",
-        },
+        f"{API_BASE}/{resource}?{query}",
+        headers={"Accept": "application/json", "User-Agent": "ElFarolilloRojo/1.0"},
     )
-    with urllib.request.urlopen(request, timeout=45) as response:
-        html = response.read().decode("utf-8", errors="replace")
-        if response.status != 200:
-            raise RuntimeError(f"YouTube devolvió HTTP {response.status}")
-        return html
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        detail = error.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"YouTube API devolvió HTTP {error.code}: {detail[:1200]}") from error
+    except (urllib.error.URLError, TimeoutError) as error:
+        raise RuntimeError(f"No se pudo conectar con YouTube API: {error}") from error
+    if not isinstance(payload, dict):
+        raise RuntimeError("Respuesta inesperada de YouTube API.")
+    return payload
 
 
-class VideoCardParser(HTMLParser):
-    """Extract one video record from each ytLockupViewModelHost card."""
-
-    def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
-        self.depth = 0
-        self.card: dict[str, str] | None = None
-        self.title_depth: int | None = None
-        self.badge_depth: int | None = None
-        self.published_depth: int | None = None
-        self.videos: list[dict[str, str]] = []
-
-    @staticmethod
-    def classes(attrs: dict[str, str]) -> set[str]:
-        return set((attrs.get("class") or "").split())
-
-    def handle_starttag(self, tag: str, attrs_list: list[tuple[str, str | None]]) -> None:
-        attrs = {key: value or "" for key, value in attrs_list}
-        classes = self.classes(attrs)
-
-        if self.card is None and tag == "div" and "ytLockupViewModelHost" in classes:
-            self.card = {"id": "", "title": "", "url": "", "thumbnail": "",
-                         "duration": "", "published": ""}
-            for class_name in classes:
-                if class_name.startswith("content-id-"):
-                    self.card["id"] = class_name.removeprefix("content-id-")
-                    break
-            self.depth = 1
-        elif self.card is not None:
-            if tag not in VOID_TAGS:
-                self.depth += 1
-
-        if self.card is None:
-            return
-
-        if tag == "a" and "ytLockupMetadataViewModelTitle" in classes:
-            self.card["url"] = attrs.get("href", "")
-            self.title_depth = self.depth
-            # The visible title is collected from the anchor text below.
-
-        if tag == "h3" and attrs.get("title"):
-            self.card["title"] = attrs["title"]
-
-        if tag == "img":
-            image_url = attrs.get("src") or attrs.get("data-src") or ""
-            if image_url.startswith("https://i.ytimg.com/") and not self.card["thumbnail"]:
-                self.card["thumbnail"] = image_url
-
-        if tag == "span" and "ytBadgeShapeText" in classes:
-            self.badge_depth = self.depth
-            self.card["duration"] = ""
-
-        if tag == "span" and "ytContentMetadataViewModelMetadataTextLastPart" in classes:
-            self.published_depth = self.depth
-            self.card["published"] = ""
-
-    def handle_data(self, data: str) -> None:
-        if self.card is None:
-            return
-        if self.title_depth is not None:
-            self.card["title"] += data
-        if self.badge_depth is not None:
-            self.card["duration"] += data
-        if self.published_depth is not None:
-            self.card["published"] += data
-
-    def handle_endtag(self, tag: str) -> None:
-        if self.card is None:
-            return
-        if tag == "a" and self.title_depth is not None:
-            self.title_depth = None
-        if tag == "span":
-            if self.badge_depth is not None:
-                self.badge_depth = None
-            if self.published_depth is not None:
-                self.published_depth = None
-
-        self.depth -= 1
-        if self.depth <= 0:
-            self.finish_card()
-
-    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        self.handle_starttag(tag, attrs)
-        if tag not in VOID_TAGS:
-            self.handle_endtag(tag)
-
-    def finish_card(self) -> None:
-        if self.card is None:
-            return
-        card = self.card
-        href = card.get("url", "")
-        match = re.search(r"(?:\?|&)v=([A-Za-z0-9_-]{11})(?:&|$)", href)
-        video_id = card.get("id") or (match.group(1) if match else "")
-        title = re.sub(r"\s+", " ", card.get("title", "")).strip()
-        if VIDEO_ID_RE.fullmatch(video_id) and title:
-            card["id"] = video_id
-            card["url"] = f"https://www.youtube.com/watch?v={video_id}"
-            card["thumbnail"] = (
-                card.get("thumbnail")
-                or f"https://i.ytimg.com/vi/{video_id}/hq720.jpg"
-            )
-            for field in ("duration", "published"):
-                card[field] = re.sub(r"\s+", " ", card.get(field, "")).strip()
-            self.videos.append(card)
-        self.card = None
-        self.depth = 0
-        self.title_depth = self.badge_depth = self.published_depth = None
+def iso_duration_seconds(value: str) -> int:
+    match = re.fullmatch(
+        r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", value or ""
+    )
+    if not match:
+        return 0
+    hours, minutes, seconds = (int(part or 0) for part in match.groups())
+    return hours * 3600 + minutes * 60 + seconds
 
 
-def extract_videos(html: str) -> list[dict[str, str]]:
-    parser = VideoCardParser()
-    parser.feed(html)
-    parser.close()
+def channel_uploads_playlist() -> str:
+    data = api_get("channels", part="contentDetails", forHandle=CHANNEL_HANDLE)
+    items = data.get("items") or []
+    if not items:
+        raise RuntimeError(f"No se ha encontrado el canal {CHANNEL_HANDLE}.")
+    playlist_id = (
+        items[0].get("contentDetails", {})
+        .get("relatedPlaylists", {})
+        .get("uploads", "")
+    )
+    if not playlist_id:
+        raise RuntimeError("La API no ha devuelto la playlist de subidas del canal.")
+    return playlist_id
 
-    unique: list[dict[str, str]] = []
-    seen: set[str] = set()
-    for video in parser.videos:
-        if video["id"] in seen:
-            continue
-        seen.add(video["id"])
-        unique.append(video)
-        if len(unique) >= MAX_VIDEOS:
-            break
-    return unique
+
+def fetch_uploads(playlist_id: str) -> list[dict[str, Any]]:
+    data = api_get(
+        "playlistItems",
+        part="snippet,contentDetails",
+        playlistId=playlist_id,
+        maxResults="50",
+    )
+    return data.get("items") or []
+
+
+def fetch_durations(video_ids: list[str]) -> dict[str, int]:
+    if not video_ids:
+        return {}
+    data = api_get("videos", part="contentDetails", id=",".join(video_ids[:50]))
+    return {
+        item.get("id", ""): iso_duration_seconds(
+            item.get("contentDetails", {}).get("duration", "")
+        )
+        for item in data.get("items", [])
+    }
+
+
+def thumbnail_for(snippet: dict[str, Any], video_id: str) -> str:
+    thumbnails = snippet.get("thumbnails") or {}
+    for size in ("maxres", "standard", "high", "medium", "default"):
+        url = (thumbnails.get(size) or {}).get("url")
+        if url:
+            return url
+    return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
 
 
 def sync() -> list[dict[str, str]]:
-    html = fetch_page()
-    # Preserve the exact response used by the parser for GitHub Actions debugging.
-    DEBUG_HTML.write_text(html, encoding="utf-8")
-    print(f"HTML de depuración guardado: {DEBUG_HTML} ({len(html):,} caracteres).")
-    videos = extract_videos(html)
-    print(
-        f"Página /videos: {len(html):,} caracteres; "
-        f"{len(videos)} vídeos únicos extraídos (máximo {MAX_VIDEOS})."
-    )
+    playlist_id = channel_uploads_playlist()
+    uploads = fetch_uploads(playlist_id)
+
+    candidates: list[tuple[str, dict[str, Any]]] = []
+    for item in uploads:
+        snippet = item.get("snippet") or {}
+        video_id = (item.get("contentDetails") or {}).get("videoId")
+        title = (snippet.get("title") or "").strip()
+        if video_id and VIDEO_ID_RE.fullmatch(video_id) and title:
+            candidates.append((video_id, snippet))
+
+    durations = fetch_durations([video_id for video_id, _ in candidates])
+    videos: list[dict[str, str]] = []
+    for video_id, snippet in candidates:
+        duration = durations.get(video_id, 0)
+        if duration < MIN_DURATION_SECONDS:
+            continue
+        videos.append({
+            "id": video_id,
+            "title": snippet.get("title", "").strip(),
+            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "published": snippet.get("publishedAt", ""),
+            "thumbnail": thumbnail_for(snippet, video_id),
+        })
+        if len(videos) >= MAX_VIDEOS:
+            break
+
     if not videos:
         raise RuntimeError(
-            "YouTube no ha devuelto tarjetas reconocibles. "
-            "Se conserva el JSON anterior para no vaciar el feed."
+            "La API respondió, pero no se encontraron vídeos que superen "
+            f"{MIN_DURATION_SECONDS - 1} segundos. Se conserva el JSON anterior."
         )
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(
-        json.dumps(videos, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+    OUTPUT.write_text(json.dumps(videos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"Playlist consultada correctamente: {len(uploads)} elementos recibidos; "
+        f"{len(videos)} vídeos incluidos en {OUTPUT}."
     )
-    print(f"JSON actualizado: {OUTPUT} ({len(videos)} vídeos).")
+    print(
+        "Nota: la API no identifica Shorts mediante un campo específico; "
+        f"se aplica un filtro aproximado de duración >= {MIN_DURATION_SECONDS} segundos."
+    )
     return videos
 
 
