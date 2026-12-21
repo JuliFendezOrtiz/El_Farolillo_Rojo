@@ -104,7 +104,7 @@ def localize_internal_links(content, permalink_to_slug):
             return match.group(0)
         canonical = (parsed.scheme + "://" + parsed.netloc + parsed.path).rstrip("/")
         slug = permalink_to_slug.get(html.unescape(raw).rstrip("/")) or permalink_to_slug.get(canonical)
-        destination = "/noticias/" + urllib.parse.quote(slug) + "/" if slug else "/"
+        destination = "../../noticias/" + urllib.parse.quote(slug) + "/" if slug else "../../"
         return prefix + destination + suffix
     return re.sub(r'(\bhref=["\'])(https://[^"\']+)(["\'])', replace, content, flags=re.I)
 
