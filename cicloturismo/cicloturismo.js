@@ -50,8 +50,10 @@
   $("#year").textContent=new Date().getFullYear();
   $("#community-filter").addEventListener("change",render);$("#month-filter").addEventListener("change",render);
   $("#reset-filters").addEventListener("click",()=>{$("#community-filter").value="";$("#month-filter").value="";render();});
-  fetch("../data/cicloturismo-espana.md",{cache:"no-store"}).then(response=>{if(!response.ok)throw new Error("No se pudo cargar el mapa de marchas.");return response.text();}).then(markdown=>{
-    events=parseMarkdown(markdown);
+  fetch("../data/cicloturismo-espana.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw new Error("No se pudo cargar el calendario de marchas ("+response.status+").");return response.json();}).then(payload=>{
+    if(!payload||typeof payload.markdown!=="string")throw new Error("El archivo de datos del calendario no tiene el formato esperado.");
+    events=parseMarkdown(payload.markdown);
+    if(!events.length)throw new Error("El calendario se ha descargado, pero no contiene marchas válidas.");
     const communities=[...new Set(events.map(e=>e.community))].sort((a,b)=>a.localeCompare(b,"es"));
     $("#community-filter").innerHTML='<option value="">Todas las comunidades</option>'+communities.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
     render();
