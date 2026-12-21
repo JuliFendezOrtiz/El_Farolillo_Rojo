@@ -121,11 +121,13 @@ def render_article(template, record):
         "{{DATE}}": date, "{{AUTHOR}}": author, "{{FEATURED_IMAGE}}": featured,
         "{{CONTENT}}": record["content"]
     }
-    page = template
+    page = template.replace("{{CONTENT}}", "")
     for key, value in replacements.items():
-        page = page.replace(key, value)
+        if key != "{{CONTENT}}":
+            page = page.replace(key, value)
     page = page.replace('="/assets/', '="../../assets/').replace("='/assets/", "='../../assets/")
     page = re.sub(r'(srcset=["\'])/assets/', r'\1../../assets/', page, flags=re.I)
+    page = page.replace("{{CONTENT}}", record["content"])
     return page
 
 def write_atomic(path, data):
