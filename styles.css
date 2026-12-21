@@ -5,3 +5,18 @@
 .content-updated{font-size:10px;color:#92918b;margin-top:12px}
 
 .load-more-wrap{text-align:center;margin:34px 0 0}.load-more-wrap .button[hidden]{display:none!important}
+
+
+/* YouTube channel feed */
+.youtube-section{padding:42px 0 62px;border-top:1px solid var(--line)}
+.youtube-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.youtube-card{display:block;min-width:0}
+.youtube-thumb-wrap{position:relative;display:block;overflow:hidden;background:#ddd;aspect-ratio:16/9}
+.youtube-thumb{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.youtube-card:hover .youtube-thumb{transform:scale(1.035)}
+.youtube-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding-left:3px;background:var(--red);color:#fff;font-size:15px;box-shadow:0 2px 12px #0005}
+.youtube-copy{display:block;padding-top:11px}
+.youtube-copy h3{font:600 20px/1.2 var(--display);margin:0 0 7px}
+.youtube-copy>span{font-size:10px;color:#85847e;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.youtube-grid .empty-message{grid-column:1/-1}
+@media(max-width:640px){.youtube-section{padding:32px 0 44px}.youtube-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 13px}.youtube-copy h3{font-size:17px}.youtube-play{width:34px;height:34px;font-size:12px}.youtube-section .section-heading{align-items:flex-end;gap:12px}.youtube-section .text-link{font-size:9px;white-space:nowrap;margin-top:0}}
