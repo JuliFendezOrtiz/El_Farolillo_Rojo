@@ -52,18 +52,24 @@ async function loadArticles() {
 function renderVideos(items){
   const target=$("#youtube-videos");
   if(!items.length){target.innerHTML='<p class="empty-message">Todavía no hay vídeos disponibles. <a href="https://www.youtube.com/@el_farolillo_rojo" target="_blank" rel="noopener noreferrer">Visita nuestro canal.</a></p>';return;}
-  target.innerHTML=items.slice(0,4).map(video=>'<a class="video-card" href="'+escapeHTML(video.url)+'" target="_blank" rel="noopener noreferrer"><span class="video-play"><img class="video-thumb" src="'+escapeHTML(video.thumbnail)+'" alt="" loading="lazy"></span><span class="video-copy"><h3>'+escapeHTML(video.title)+'</h3><span>'+escapeHTML(dateLabel(video.published))+'</span></span></a>').join("");
+  target.innerHTML=items.slice(0,15).map(video=>{
+    const published=video.published || "";
+    const meta=[video.duration,published].filter(Boolean).join(" · ");
+    return '<a class="youtube-card" href="'+escapeHTML(video.url)+'" target="_blank" rel="noopener noreferrer">'+
+      '<span class="youtube-thumb-wrap"><img class="youtube-thumb" src="'+escapeHTML(video.thumbnail)+'" alt="" loading="lazy" decoding="async"><span class="youtube-play" aria-hidden="true">▶</span></span>'+
+      '<span class="youtube-copy"><h3>'+escapeHTML(video.title)+'</h3><span>'+escapeHTML(meta)+'</span></span></a>';
+  }).join("");
 }
 async function loadVideos(){
   const target=$("#youtube-videos");
   try{
     const response=await fetch(sitePath("content/youtube-videos.json"),{cache:"no-store"});
-    if(!response.ok) throw new Error("El feed RSS todavía no se ha sincronizado.");
+    if(!response.ok) throw new Error("El catálogo de YouTube todavía no está disponible.");
     const items=await response.json();
-    if(!Array.isArray(items)) throw new Error("Formato de feed no válido.");
+    if(!Array.isArray(items)) throw new Error("Formato de catálogo no válido.");
     renderVideos(items);
   }catch(error){
-    console.error("YouTube RSS:",error);
+    console.error("YouTube:",error);
     target.innerHTML='<p class="empty-message">No se han podido actualizar los vídeos. <a href="https://www.youtube.com/@el_farolillo_rojo" target="_blank" rel="noopener noreferrer">Ver el canal en YouTube ↗</a></p>';
   }
 }
