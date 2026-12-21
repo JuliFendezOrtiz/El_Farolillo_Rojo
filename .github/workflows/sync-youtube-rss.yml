@@ -1,4 +1,4 @@
-name: Sync YouTube RSS feed
+name: Sync YouTube videos from channel page
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   push:
     branches:
       - "main"
-      - "feature/2-youtube-rss-feed"
+      - "feature/2-youtube-html-feed"
     paths:
       - "scripts/sync_youtube_rss.py"
       - ".github/workflows/sync-youtube-rss.yml"
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: youtube-rss-sync
+  group: youtube-html-sync
   cancel-in-progress: false
 
 jobs:
@@ -29,16 +29,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch public YouTube RSS feed
+      - name: Extract videos from the public YouTube page
         run: python scripts/sync_youtube_rss.py
-      - name: Commit feed when changed
+      - name: Commit JSON when changed
         run: |
           if [ -n "$(git status --porcelain content/youtube-videos.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add content/youtube-videos.json
-            git commit -m "Sync latest YouTube RSS videos"
+            git commit -m "Sync YouTube videos from channel page"
             git push
           else
-            echo "RSS feed unchanged."
+            echo "YouTube JSON unchanged."
           fi
