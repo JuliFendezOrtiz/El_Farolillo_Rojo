@@ -117,42 +117,64 @@ def collect_video_renderers(value: Any, found: list[dict[str, Any]]) -> None:
 
 
 def channel_page_videos() -> list[dict[str, str]]:
-    """Read standard videoRenderer entries from the channel's Videos tab.
+    """Read public long-form cards from the channel Videos tab.
 
-    Shorts use a different renderer, so they are not collected here.
+    YouTube changes its bootstrap data often, so try renderer JSON and then
+    explicit /watch links in the returned HTML. Never admit /shorts links.
     """
     page = get(CHANNEL_VIDEOS_URL).decode("utf-8", errors="ignore")
-    match = re.search(r"ytInitialData\s*=", page)
-    if not match:
-        raise RuntimeError("No se encontró ytInitialData en la pestaña /videos del canal.")
-    data = extract_json_object(page, match.end())
-    if not data:
-        raise RuntimeError("No se pudo interpretar ytInitialData de la pestaña /videos.")
-
     renderers: list[dict[str, Any]] = []
-    collect_video_renderers(data, renderers)
+
+    match = re.search(r"ytInitialData\s*=", page)
+    if match:
+        data = extract_json_object(page, match.end())
+        if data:
+            collect_video_renderers(data, renderers)
+
     videos: list[dict[str, str]] = []
     seen: set[str] = set()
-    for renderer in renderers:
-        video_id = renderer.get("videoId", "")
-        if not isinstance(video_id, str) or not re.fullmatch(r"[\w-]{11}", video_id):
-            continue
-        if video_id in seen:
-            continue
+
+    def add_video(video_id: str, title: str = "", thumbnail: str = "", published: str = "") -> None:
+        if not re.fullmatch(r"[\w-]{11}", video_id) or video_id in seen:
+            return
         seen.add(video_id)
-        title = text_value(renderer.get("title")) or "Vídeo de YouTube"
-        published = text_value(renderer.get("publishedTimeText"))
-        thumbnails = renderer.get("thumbnail", {}).get("thumbnails", [])
-        thumbnail = thumbnails[-1].get("url", "") if thumbnails else ""
-        if not thumbnail:
-            thumbnail = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
         videos.append({
             "id": video_id,
-            "title": title,
+            "title": title or "Vídeo de YouTube",
             "url": f"https://www.youtube.com/watch?v={video_id}",
             "published": published,
-            "thumbnail": thumbnail,
+            "thumbnail": thumbnail or f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg",
         })
+
+    for renderer in renderers:
+        video_id = renderer.get("videoId", "")
+        if not isinstance(video_id, str):
+            continue
+        thumbnails = renderer.get("thumbnail", {}).get("thumbnails", [])
+        thumbnail = thumbnails[-1].get("url", "") if thumbnails else ""
+        add_video(
+            video_id,
+            text_value(renderer.get("title")),
+            thumbnail,
+            text_value(renderer.get("publishedTimeText")),
+        )
+
+    # Fallback for server-rendered /watch cards where the bootstrap format differs.
+    if len(videos) < 6:
+        for match in re.finditer(r'href=["\']([^"\']*/watch\?v=([\w-]{11})[^"\']*)["\']', page):
+            href, video_id = match.groups()
+            title = ""
+            # Recover a nearby aria-label/title when one is present.
+            left = page[max(0, match.start() - 700):match.start()]
+            labels = re.findall(r'(?:aria-label|title)=["\']([^"\']+)["\']', left, re.IGNORECASE)
+            if labels:
+                title = re.sub(r"\s+", " ", labels[-1]).strip()
+            add_video(video_id, title)
+
+    print(
+        f"Pestaña /videos: HTML={len(page)} caracteres, "
+        f"renderers={len(renderers)}, vídeos únicos={len(videos)}."
+    )
     return videos
 
 
