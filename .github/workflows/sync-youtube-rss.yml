@@ -1,4 +1,4 @@
-name: Sync YouTube videos from channel page
+name: Sync YouTube videos with Data API
 
 on:
   schedule:
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: youtube-html-sync
+  group: youtube-api-sync
   cancel-in-progress: false
 
 jobs:
@@ -29,23 +29,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Extract videos from the public YouTube page
+      - name: Fetch channel uploads through YouTube Data API
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/sync_youtube_rss.py
-      - name: Upload downloaded YouTube HTML for inspection
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: youtube-html-debug
-          path: youtube-videos-page.html
-          if-no-files-found: warn
-          retention-days: 3
       - name: Commit JSON when changed
         run: |
           if [ -n "$(git status --porcelain content/youtube-videos.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add content/youtube-videos.json
-            git commit -m "Sync YouTube videos from channel page"
+            git commit -m "Sync YouTube videos with Data API"
             git push
           else
             echo "YouTube JSON unchanged."
