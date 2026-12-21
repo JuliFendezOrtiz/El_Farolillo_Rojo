@@ -31,5 +31,15 @@ for post in catalog:
             assert (ROOT / first.lstrip("/")).is_file(), f"Missing local image {first} in {page_path}"
         assert "elfarillorojo.com/wp-" not in first, f"Remote WordPress image left in {page_path}: {first}"
     assert "https://elfarillorojo.com/" not in page, f"WordPress URL remains in article page {page_path}"
+    featured_media_id = record.get("featured_media_id")
+    if featured_media_id is not None:
+        body_has_featured = re.search(
+            rf'class=["\\'][^"\\']*\\bwp-image-{int(featured_media_id)}\\b',
+            record.get("content", ""), flags=re.I
+        ) is not None
+        if body_has_featured:
+            assert 'class="article-detail-image"' not in page, (
+                f"Featured attachment {featured_media_id} is duplicated in {page_path}"
+            )
 assert len(manifest["generated_pages"]) == 3
 print(f"Validated {len(catalog)} local articles and {manifest['images_downloaded']} downloaded image references.")
