@@ -1,0 +1,43 @@
+name: Sync YouTube RSS feed
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - "feature/2-youtube-rss-feed"
+    paths:
+      - "scripts/sync_youtube_rss.py"
+      - ".github/workflows/sync-youtube-rss.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-rss-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch public YouTube RSS feed
+        run: python scripts/sync_youtube_rss.py
+      - name: Commit feed when changed
+        run: |
+          if [ -n "$(git status --porcelain content/youtube-videos.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content/youtube-videos.json
+            git commit -m "Sync latest YouTube RSS videos"
+            git push
+          else
+            echo "RSS feed unchanged."
+          fi

@@ -49,74 +49,25 @@ async function loadArticles() {
     button.hidden=true;
   }
 }
-function parseDuration(iso) {
-  const m=(iso||"").match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
-  return m?Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0):0;
-}
-function formatDuration(seconds) {
-  const minutes=Math.floor(seconds/60);
-  return minutes>=60?Math.floor(minutes/60)+" h "+String(minutes%60).padStart(2,"0")+" min":minutes+" min";
-}
-async function youtubeRequest(endpoint,params) {
-  const url=new URL("https://www.googleapis.com/youtube/v3/"+endpoint);
-  Object.entries({...params,key:CONFIG.YOUTUBE_API_KEY}).forEach(([k,v])=>url.searchParams.set(k,v));
-  const response=await fetch(url,{cache:"no-store"});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok||data.error){
-    const reason=data.error?.errors?.[0]?.reason||data.error?.status||"HTTP_"+response.status;
-    const message=data.error?.message||"No se pudo consultar YouTube Data API.";
-    throw new Error(reason+": "+message);
-  }
-  return data;
-}
-function youtubeErrorMessage(error){
-  const message=String(error?.message||"");
-  if(/API_KEY_HTTP_REFERRER_BLOCKED|referer/i.test(message)) return "Google está bloqueando esta web por la restricción de dominios de la API key. Añade https://elfarolillorojo.com/* y https://www.elfarolillorojo.com/* (y el dominio de GitHub Pages si lo utilizas) en Restricciones de sitios web.";
-  if(/API_KEY_INVALID|keyInvalid/i.test(message)) return "La API key de YouTube no es válida o no está activa en Google Cloud.";
-  if(/quotaExceeded|dailyLimitExceeded/i.test(message)) return "Se ha agotado la cuota diaria de YouTube Data API v3. Se renovará según el horario de Google.";
-  if(/accessNotConfigured|SERVICE_DISABLED/i.test(message)) return "YouTube Data API v3 no está habilitada en el proyecto de Google Cloud asociado a la clave.";
-  if(/channelNotFound|No se ha encontrado el canal/i.test(message)) return "No se ha encontrado el canal con el identificador configurado. Hay que revisar el handle de YouTube.";
-  return "YouTube no ha permitido cargar los vídeos. Detalle: "+message;
+function renderVideos(items){
+  const target=$("#youtube-videos");
+  if(!items.length){target.innerHTML='<p class="empty-message">Todavía no hay vídeos disponibles. <a href="https://www.youtube.com/@el_farillo_rojo" target="_blank" rel="noopener noreferrer">Visita nuestro canal.</a></p>';return;}
+  target.innerHTML=items.slice(0,4).map(video=>'<a class="video-card" href="'+escapeHTML(video.url)+'" target="_blank" rel="noopener noreferrer"><span class="video-play"><img class="video-thumb" src="'+escapeHTML(video.thumbnail)+'" alt="" loading="lazy"></span><span class="video-copy"><h3>'+escapeHTML(video.title)+'</h3><span>'+escapeHTML(dateLabel(video.published))+'</span></span></a>').join("");
 }
 async function loadVideos(){
   const target=$("#youtube-videos");
-  if(!CONFIG.YOUTUBE_API_KEY){target.innerHTML='<p class="empty-message">Falta configurar la clave de YouTube Data API v3.</p>';return;}
-  const cacheKey="efr_youtube_long_videos_v3";
   try{
-    const cached=JSON.parse(localStorage.getItem(cacheKey)||"null");
-    if(cached&&Date.now()-cached.savedAt<3600000&&Array.isArray(cached.items)&&cached.items.length){
-      renderVideos(cached.items);return;
-    }
-  }catch(_){}
-  target.innerHTML='<p class="empty-message">Cargando vídeos de YouTube…</p>';
-  try{
-    const channel=(await youtubeRequest("channels",{part:"id,contentDetails",forHandle:CONFIG.YOUTUBE_HANDLE})).items?.[0];
-    const uploadsId=channel?.contentDetails?.relatedPlaylists?.uploads;
-    if(!uploadsId) throw new Error("channelNotFound: No se ha encontrado el canal configurado.");
-    let pageToken="", found=[], pages=0;
-    do{
-      const params={part:"contentDetails",playlistId:uploadsId,maxResults:"50"};
-      if(pageToken) params.pageToken=pageToken;
-      const playlist=await youtubeRequest("playlistItems",params);
-      const ids=(playlist.items||[]).map(item=>item.contentDetails?.videoId).filter(Boolean);
-      if(ids.length){
-        const details=await youtubeRequest("videos",{part:"snippet,contentDetails",id:ids.join(","),maxResults:"50"});
-        found=found.concat((details.items||[]).filter(video=>parseDuration(video.contentDetails?.duration)>180));
-      }
-      found.sort((a,b)=>new Date(b.snippet.publishedAt)-new Date(a.snippet.publishedAt));
-      found=found.slice(0,4);
-      pageToken=playlist.nextPageToken||"";
-      pages++;
-    }while(found.length<4&&pageToken&&pages<5);
-    renderVideos(found);
-    if(found.length) try{localStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),items:found}));}catch(_){}
+    const response=await fetch(sitePath("content/youtube-videos.json"),{cache:"no-store"});
+    if(!response.ok) throw new Error("El feed RSS todavía no se ha sincronizado.");
+    const items=await response.json();
+    if(!Array.isArray(items)) throw new Error("Formato de feed no válido.");
+    renderVideos(items);
   }catch(error){
-    console.error("YouTube feed error:",error);
-    target.innerHTML='<p class="empty-message">'+escapeHTML(youtubeErrorMessage(error))+'</p>';
+    console.error("YouTube RSS:",error);
+    target.innerHTML='<p class="empty-message">No se han podido actualizar los vídeos. <a href="https://www.youtube.com/@el_farillo_rojo" target="_blank" rel="noopener noreferrer">Ver el canal en YouTube ↗</a></p>';
   }
 }
 
-const CONFIG={YOUTUBE_HANDLE:"@el_farolillo_rojo",YOUTUBE_API_KEY:"AIzaSyBse8zv-1Z00eBF7a5-uwJCGKmLau0dtew"};
 const menuToggle=$(".menu-toggle");
 menuToggle.addEventListener("click",()=>{
   const nav=$("#main-nav"),expanded=menuToggle.getAttribute("aria-expanded")==="true";
