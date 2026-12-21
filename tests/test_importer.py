@@ -17,6 +17,30 @@ class ImporterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.download_image("https://example.com/a.webp", Path("unused.webp"))
 
+    def test_render_article_hides_featured_image_when_body_uses_same_attachment(self):
+        template = (Path(__file__).parents[1] / "templates" / "article.html").read_text(encoding="utf-8")
+        record = {
+            "title": "Test", "excerpt": "<p>Excerpt</p>", "categories": [{"name": "Actualidad"}],
+            "date": "2026-12-21", "author": "El Farolillo Rojo",
+            "featured_image": "/assets/posts/1/featured.webp", "featured_media_id": 16947,
+            "content": '<figure><img class="wp-image-16947" src="/assets/posts/1/body.webp"></figure>'
+        }
+        page = module.render_article(template, record)
+        self.assertNotIn('class="article-detail-image"', page)
+        self.assertIn('class="wp-image-16947"', page)
+
+    def test_render_article_keeps_featured_image_when_body_uses_another_attachment(self):
+        template = (Path(__file__).parents[1] / "templates" / "article.html").read_text(encoding="utf-8")
+        record = {
+            "title": "Test", "excerpt": "<p>Excerpt</p>", "categories": [{"name": "Actualidad"}],
+            "date": "2026-12-21", "author": "El Farolillo Rojo",
+            "featured_image": "/assets/posts/1/featured.webp", "featured_media_id": 16947,
+            "content": '<figure><img class="wp-image-16948" src="/assets/posts/1/body.webp"></figure>'
+        }
+        page = module.render_article(template, record)
+        self.assertIn('class="article-detail-image"', page)
+        self.assertIn('class="wp-image-16948"', page)
+
     @patch.object(module, "get_json")
     def test_fetches_three_latest(self, mocked):
         posts = [{"id": 1}, {"id": 2}, {"id": 3}]
