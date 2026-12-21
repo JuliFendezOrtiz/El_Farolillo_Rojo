@@ -30,3 +30,10 @@ test("validator and importer are present", () => {
   assert.ok(existsSync(join(root, "scripts/import_wordpress.py")));
   assert.ok(existsSync(join(root, "scripts/validate_native_content.py")));
 });
+
+test("article image URLs stay relative at page depth for src and srcset", () => {
+  const importer = readFileSync(join(root, "scripts/import_wordpress.py"), "utf8");
+  assert.match(importer, /srcset=.*\.\.\/\.\.\/assets/);
+  assert.match(importer, /page\.replace\('=\"\/assets\/'/);
+  assert.match(importer, /\"featured_image\": mapping\.get/);
+});
