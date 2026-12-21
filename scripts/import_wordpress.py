@@ -114,7 +114,8 @@ def render_article(template, record):
     category = html.escape(record["categories"][0]["name"] if record["categories"] else "Actualidad")
     date = html.escape((record.get("date") or "")[:10])
     author = html.escape(record.get("author") or "El Farolillo Rojo")
-    featured = ('<img class="article-detail-image" src="' + html.escape(record["featured_image"], quote=True) + '" alt="" fetchpriority="high">') if record.get("featured_image") else ""
+    featured_src = record.get("featured_image", "").replace("/assets/", "../../assets/")
+    featured = ('<img class="article-detail-image" src="' + html.escape(featured_src, quote=True) + '" alt="" fetchpriority="high">') if featured_src else ""
     replacements = {
         "{{TITLE}}": title, "{{EXCERPT}}": excerpt, "{{CATEGORY}}": category,
         "{{DATE}}": date, "{{AUTHOR}}": author, "{{FEATURED_IMAGE}}": featured,
@@ -169,7 +170,6 @@ def main():
             image_count += 1
         content = replace_media_urls(raw_content, mapping)
         content = localize_internal_links(content, permalink_to_slug)
-        featured = mapping.get(checked_url(featured_remote), "") if featured_remote else ""
         terms = post.get("_embedded", {}).get("wp:term", [])
         categories = [term for group in terms for term in group if term.get("taxonomy") == "category"]
         record = {
