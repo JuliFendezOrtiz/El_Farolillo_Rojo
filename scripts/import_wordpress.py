@@ -75,7 +75,6 @@ class ImageCollector(HTMLParser):
                 match = re.fullmatch(r"wp-image-(\d+)", class_name)
                 if match:
                     self.media_ids.add(match.group(1))
-                self.media_ids.add(media_id)
         for key in ("src", "data-src", "data-lazy-src"):
             value = values.get(key)
             if value and value.startswith("https://"):
