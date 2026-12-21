@@ -71,7 +71,10 @@ class ImageCollector(HTMLParser):
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag.lower() == "img":
-            for media_id in re.findall(r"(?:^|\\s)wp-image-(\\d+)(?:\\s|$)", values.get("class", "")):
+            for class_name in values.get("class", "").split():
+                match = re.fullmatch(r"wp-image-(\d+)", class_name)
+                if match:
+                    self.media_ids.add(match.group(1))
                 self.media_ids.add(media_id)
         for key in ("src", "data-src", "data-lazy-src"):
             value = values.get(key)
