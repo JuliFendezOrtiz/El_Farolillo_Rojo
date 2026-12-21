@@ -52,12 +52,9 @@ async function loadArticles() {
 function renderVideos(items){
   const target=$("#youtube-videos");
   if(!items.length){target.innerHTML='<p class="empty-message">Todavía no hay vídeos disponibles. <a href="https://www.youtube.com/@el_farolillo_rojo" target="_blank" rel="noopener noreferrer">Visita nuestro canal.</a></p>';return;}
-  target.innerHTML=items.slice(0,15).map(video=>{
+  target.innerHTML=items.slice(0,4).map(video=>{
     const published=video.published || "";
-    const meta=[video.duration,published].filter(Boolean).join(" · ");
-    return '<a class="youtube-card" href="'+escapeHTML(video.url)+'" target="_blank" rel="noopener noreferrer">'+
-      '<span class="youtube-thumb-wrap"><img class="youtube-thumb" src="'+escapeHTML(video.thumbnail)+'" alt="" loading="lazy" decoding="async"><span class="youtube-play" aria-hidden="true">▶</span></span>'+
-      '<span class="youtube-copy"><h3>'+escapeHTML(video.title)+'</h3><span>'+escapeHTML(meta)+'</span></span></a>';
+    return '<a class="video-card" href="'+escapeHTML(video.url)+'" target="_blank" rel="noopener noreferrer"><span class="video-play"><img class="video-thumb" src="'+escapeHTML(video.thumbnail)+'" alt="" loading="lazy" decoding="async"></span><span class="video-copy"><h3>'+escapeHTML(video.title)+'</h3><span>'+escapeHTML(dateLabel(published))+'</span></span></a>';
   }).join("");
 }
 async function loadVideos(){
