@@ -68,16 +68,16 @@ def extract_json_object(text: str, start: int) -> dict[str, Any] | None:
         if in_string:
             if escaped:
                 escaped = False
-            elif char == "\\":
+            elif char == "\\\\":
                 escaped = True
-            elif char == "\\":
+            elif char == '"':
                 in_string = False
             continue
         if char == '"':
             in_string = True
-            elif char == "\\":
+        elif char == "{":
             depth += 1
-            elif char == "\\":
+        elif char == "}":
             depth -= 1
             if depth == 0:
                 try:
@@ -86,7 +86,6 @@ def extract_json_object(text: str, start: int) -> dict[str, Any] | None:
                 except json.JSONDecodeError:
                     return None
     return None
-
 
 def text_value(value: Any) -> str:
     if isinstance(value, dict):
