@@ -98,10 +98,17 @@ def text_value(value: Any) -> str:
 
 
 def collect_video_renderers(value: Any, found: list[dict[str, Any]]) -> None:
+    """Collect long-form video cards from both search and channel-grid layouts.
+
+    The channel /videos tab normally uses gridVideoRenderer (often nested in
+    richItemRenderer), not videoRenderer. Shorts use a separate renderer and
+    therefore are not included.
+    """
     if isinstance(value, dict):
-        renderer = value.get("videoRenderer")
-        if isinstance(renderer, dict):
-            found.append(renderer)
+        for renderer_key in ("videoRenderer", "gridVideoRenderer"):
+            renderer = value.get(renderer_key)
+            if isinstance(renderer, dict):
+                found.append(renderer)
         for child in value.values():
             collect_video_renderers(child, found)
     elif isinstance(value, list):
