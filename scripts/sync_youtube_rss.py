@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Sync the public YouTube channel RSS feed into a small static JSON catalogue.
+"""Sync the channel's long-form YouTube watch URLs into a static JSON catalogue.
 
-No API key or YouTube Data API quota is required.
+The public channel RSS feed is used directly. Only standard /watch URLs are
+included; Shorts URLs are excluded. No API key or YouTube Data API quota needed.
 """
 from __future__ import annotations
 
@@ -35,7 +36,7 @@ def resolve_channel_id(page: bytes) -> str:
     text = page.decode("utf-8", errors="ignore")
     patterns = (
         r'"(?:channelId|externalId|browseId)"\s*:\s*"(UC[\w-]{22})"',
-        r'\\"(?:channelId|externalId|browseId)\\"\s*:\s*\\"(UC[\w-]{22})',
+        r'\\\"(?:channelId|externalId|browseId)\\\"\s*:\s*\\\"(UC[\w-]{22})',
         r'<meta[^>]+itemprop=["\']channelId["\'][^>]+content=["\'](UC[\w-]{22})',
         r'https?://www\.youtube\.com/channel/(UC[\w-]{22})',
         r'"channelUrl"\s*:\s*"https://www\.youtube\.com/channel/(UC[\w-]{22})"',
@@ -54,30 +55,42 @@ def sync() -> list[dict[str, str]]:
     channel_id = resolve_channel_id(get(CHANNEL_URL))
     root = ET.fromstring(get(RSS_TEMPLATE.format(channel_id=channel_id)))
     videos: list[dict[str, str]] = []
+
     for entry in root.findall("atom:entry", NS):
         video_id = entry.findtext("yt:videoId", default="", namespaces=NS)
+        link = entry.find("atom:link[@rel='alternate']", NS)
+        video_url = link.attrib.get("href", "") if link is not None else ""
+
+        # Keep standard YouTube watch pages and discard /shorts/ URLs.
+        if not video_id or not video_url.startswith("https://www.youtube.com/watch"):
+            if video_id:
+                print(f"Vídeo omitido por URL no larga ({video_id}): {video_url or 'sin URL'}")
+            continue
+
         title = entry.findtext("atom:title", default="Vídeo de YouTube", namespaces=NS)
         published = entry.findtext("atom:published", default="", namespaces=NS)
-        link = entry.find("atom:link[@rel='alternate']", NS)
         group = entry.find("media:group", NS)
         thumbnail = ""
         if group is not None:
             thumb = group.find("media:thumbnail", NS)
             if thumb is not None:
                 thumbnail = thumb.attrib.get("url", "")
-        if not thumbnail and video_id:
+        if not thumbnail:
             thumbnail = f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
-        if video_id:
-            videos.append({
-                "id": video_id,
-                "title": title,
-                "url": link.attrib.get("href", f"https://www.youtube.com/watch?v={video_id}") if link is not None else f"https://www.youtube.com/watch?v={video_id}",
-                "published": published,
-                "thumbnail": thumbnail,
-            })
+
+        videos.append({
+            "id": video_id,
+            "title": title,
+            "url": video_url,
+            "published": published,
+            "thumbnail": thumbnail,
+        })
+
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(videos[:15], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Sincronizados {min(len(videos), 15)} vídeos RSS del canal {channel_id}.")
+    OUTPUT.write_text(
+        json.dumps(videos[:15], ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Sincronizados {min(len(videos), 15)} vídeos largos del canal {channel_id}.")
     return videos[:15]
 
 
