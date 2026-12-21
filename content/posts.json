@@ -13,7 +13,7 @@
         "slug": "actualidad-ciclismo"
       }
     ],
-    "featured_image": "../../assets/posts/16951/gala-uci-benidorm-2026.webp"
+    "featured_image": "/assets/posts/16951/gala-uci-benidorm-2026.webp"
   },
   {
     "id": 16946,
@@ -33,7 +33,7 @@
         "slug": "noticias-ciclismo"
       }
     ],
-    "featured_image": "../../assets/posts/16946/Jonas-Vingegaard-y-Wout-van-Aert-desvelan-el-calendario-que-seguiran-en-2027-scaled.webp"
+    "featured_image": "/assets/posts/16946/Jonas-Vingegaard-y-Wout-van-Aert-desvelan-el-calendario-que-seguiran-en-2027-scaled.webp"
   },
   {
     "id": 16940,
@@ -49,6 +49,6 @@
         "slug": "actualidad-ciclismo"
       }
     ],
-    "featured_image": "../../assets/posts/16940/Mathieu-Van-der-Poel-anuncia-su-calendario-de-ciclocross-Un-total-de-siete-pruebas-y-seis-frente-a-Van-Aert.webp"
+    "featured_image": "/assets/posts/16940/Mathieu-Van-der-Poel-anuncia-su-calendario-de-ciclocross-Un-total-de-siete-pruebas-y-seis-frente-a-Van-Aert.webp"
   }
 ]
