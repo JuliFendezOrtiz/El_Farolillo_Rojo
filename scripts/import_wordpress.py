@@ -67,8 +67,12 @@ class ImageCollector(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=False)
         self.urls = set()
+        self.media_ids = set()
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag.lower() == "img":
+            for media_id in re.findall(r"(?:^|\\s)wp-image-(\\d+)(?:\\s|$)", values.get("class", "")):
+                self.media_ids.add(media_id)
         for key in ("src", "data-src", "data-lazy-src"):
             value = values.get(key)
             if value and value.startswith("https://"):
@@ -79,6 +83,14 @@ class ImageCollector(HTMLParser):
                 candidate = item.strip().split(" ")[0]
                 if candidate.startswith("https://"):
                     self.urls.add(candidate)
+
+def featured_media_in_content(content, featured_media_id):
+    """Return whether the body already contains the featured WordPress attachment."""
+    if featured_media_id is None:
+        return False
+    parser = ImageCollector()
+    parser.feed(content or "")
+    return str(featured_media_id) in parser.media_ids
 
 def image_urls(content, featured):
     parser = ImageCollector()
@@ -115,7 +127,10 @@ def render_article(template, record):
     date = html.escape((record.get("date") or "")[:10])
     author = html.escape(record.get("author") or "El Farolillo Rojo")
     featured_src = record.get("featured_image", "").replace("/assets/", "../../assets/")
-    featured = ('<img class="article-detail-image" src="' + html.escape(featured_src, quote=True) + '" alt="" fetchpriority="high">') if featured_src else ""
+    show_featured = featured_src and not featured_media_in_content(
+        record.get("content", ""), record.get("featured_media_id")
+    )
+    featured = ('<img class="article-detail-image" src="' + html.escape(featured_src, quote=True) + '" alt="" fetchpriority="high">') if show_featured else ""
     replacements = {
         "{{TITLE}}": title, "{{EXCERPT}}": excerpt, "{{CATEGORY}}": category,
         "{{DATE}}": date, "{{AUTHOR}}": author, "{{FEATURED_IMAGE}}": featured,
@@ -159,6 +174,7 @@ def main():
         slug = re.sub(r"[^a-z0-9-]", "-", post.get("slug", "").lower()).strip("-")
         media = post.get("_embedded", {}).get("wp:featuredmedia", [])
         featured_remote = media[0].get("source_url", "") if media else ""
+        featured_media_id = media[0].get("id") if media else None
         raw_content = post.get("content", {}).get("rendered", "")
         mapping = {}
         for remote in sorted(image_urls(raw_content, featured_remote)):
@@ -177,7 +193,8 @@ def main():
             "excerpt": post.get("excerpt", {}).get("rendered", ""), "date": post.get("date"),
             "modified": post.get("modified"), "author": post.get("_embedded", {}).get("author", [{}])[0].get("name", ""),
             "categories": [{"name": term.get("name", ""), "slug": term.get("slug", "")} for term in categories],
-            "content": content, "featured_image": mapping.get(checked_url(featured_remote), "") if featured_remote else "", "source_id": post_id
+            "content": content, "featured_image": mapping.get(checked_url(featured_remote), "") if featured_remote else "",
+            "featured_media_id": featured_media_id, "source_id": post_id
         }
         post_json = json.dumps(record, ensure_ascii=False, indent=2) + "\n"
         write_atomic(CONTENT / f"{slug}.json", post_json)
