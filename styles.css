@@ -37,3 +37,13 @@
 .contact-details p{padding:18px;background:var(--paper);border:1px solid var(--line);margin:0}
 .static-copy .button{color:#fff!important;text-decoration:none!important}
 @media(max-width:640px){.static-page{padding-top:22px;padding-bottom:50px}.static-copy{padding:24px 20px}.static-copy p,.static-copy li{font-size:14px}.contact-details{grid-template-columns:1fr}}
+
+
+/* Shared newsletter band: placed between page content and footer. */
+.newsletter-band{background:var(--red);color:#fff}
+.newsletter-band .newsletter-inner{display:flex;align-items:center;justify-content:space-between;padding:27px 0;gap:22px}
+.newsletter-band .newsletter-inner .eyebrow{color:#ffdbdb}
+.newsletter-band .newsletter-inner h2{font:600 29px/1 var(--display);margin:8px 0 4px}
+.newsletter-band .newsletter-inner p{font-size:11px;color:#ffe5e5;margin:0}
+.newsletter-band .button{flex-shrink:0}
+@media(max-width:640px){.newsletter-band .newsletter-inner{align-items:flex-start;flex-direction:column;padding:25px 0}.newsletter-band .newsletter-inner h2{font-size:27px}}
