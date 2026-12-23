@@ -73,3 +73,17 @@
   .notice-inner p strong{white-space:normal;overflow-wrap:anywhere}
   .copy-code{justify-self:end;align-self:center}
 }
+
+/* Ensure the complete store introduction is readable on narrow screens. */
+@media screen and (max-width:640px){
+  .store-hero .store-hero-description{
+    display:block;
+    width:100%;
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:break-word;
+    word-break:normal;
+    font-size:12px;
+    line-height:1.55;
+  }
+}
