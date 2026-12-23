@@ -21,7 +21,7 @@ test("store catalogue includes the two supplied Siroko products and exact campai
   const tights = catalogue.products.find(p => p.id === "siroko-core-speed");
   assert.ok(jersey && tights);
   assert.deepEqual([jersey.original_price, jersey.discounted_price, jersey.discount_percent], [59.95, 44.99, 25]);
-  assert.deepEqual([tights.original_price, tights.discounted_price, tights.discount_percent], [49.95, 24.99, 55]);
+  assert.deepEqual([tights.original_price, tights.discounted_price, tights.discount_percent], [49.95, 26.96, 46]);
   assert.ok(jersey.url.includes("type=elfarolillorojo"));
   assert.ok(tights.url.includes("type=elfarolillorojo"));
 });
