@@ -54,34 +54,34 @@ Los enlaces disponibles en el archivo de origen se conservan como `enlace_web`. 
 
 | Fecha | Marcha | Localidad | Comunidad autónoma | Tipo | Recorrido(s) / desnivel | Estado fecha | Web disponible |
 |---|---|---|---|---|---|---|---|
-| 13-14 febrero | EPIC Gran Canaria | Gran Canaria | Canarias | Etapas / sectores cronometrados | 75 km | Confirmada | https://epicgrancanaria.com/ |
-| 13 febrero | Gran Fondo Jaén Paraíso Interior | Úbeda, Jaén | Andalucía | Gran Fondo | 118 km · 1,64 m+ | Confirmada | https://clasicajaen.com/recorrido-gran-fondo-jaen-paraiso-interior-2027/ |
-| 14 marzo | Occident Bilbao-Bilbao | Bilbao | País Vasco | Cicloturista | 125 km | Confirmada | https://www.bilbaobilbao.com/ |
-| 14 marzo | The Millars UCI Gran Fondo World Series | Castellón de la Plana | Comunitat Valenciana | Gran Fondo UCI | 157 km · 2,2 m+ | Confirmada | https://www.millarsgranfondo.com/ |
-| 20 marzo | Gran Fondo Lloret Costa Brava | Lloret de Mar, Girona | Cataluña | Gran Fondo | 90 km | Confirmada | https://www.granfondo360.com/lloret |
+| 13-14 febrero | EPIC Gran Canaria | Gran Canaria | Canarias | Etapas / sectores cronometrados | 112 km / 75 km | Confirmada | https://epicgrancanaria.com/ |
+| 13 febrero | Gran Fondo Jaén Paraíso Interior | Úbeda, Jaén | Andalucía | Gran Fondo | 118 km · 1640 m+ | Confirmada | https://clasicajaen.com/recorrido-gran-fondo-jaen-paraiso-interior-2027/ |
+| 14 marzo | Occident Bilbao-Bilbao | Bilbao | País Vasco | Cicloturista | 85 km / 115 km / 125 km | Confirmada | https://www.bilbaobilbao.com/ |
+| 14 marzo | The Millars UCI Gran Fondo World Series | Castellón de la Plana | Comunitat Valenciana | Gran Fondo UCI | 157 km · 2200 m+ | Confirmada | https://www.millarsgranfondo.com/ |
+| 20 marzo | Gran Fondo Lloret Costa Brava | Lloret de Mar, Girona | Cataluña | Gran Fondo | 160 km / 90 km | Confirmada | https://www.granfondo360.com/lloret |
 | 20 marzo | Terra de Bandolers | Alcover, Tarragona | Cataluña | Cicloturista | Pendiente | Confirmada | https://web.rockthesport.com/es/event/2-marxa-cicloturista-terra-de-bandolers |
-| 4 abril | CharRoad | Vecinos, Salamanca | Castilla y León | Cicloturista | 120 km · 1,6 m+ | Confirmada | https://charroad.es/ |
+| 4 abril | CharRoad | Vecinos, Salamanca | Castilla y León | Cicloturista | 120 km · 1600 m+ | Confirmada | https://charroad.es/ |
 | 10-11 abril | Desafío La Titánica | Gran Canaria | Canarias | Cicloturista por etapas | 62,5 km | Confirmada | https://desafiolatitanica.es/ |
-| 17 abril | Gran Fondo Calella | Calella, Barcelona | Cataluña | Gran Fondo | 82 km | Confirmada | https://www.granfondo360.com/calella |
-| 17 abril | Gran Fondo Sierra de Albacete | Riópar, Albacete | Castilla-La Mancha | Gran Fondo | 119 km | Confirmada | https://gfsierradealbacete.com/ |
-| 17 abril | La Legendaria Gran Fondo Ontinyent | Ontinyent, Valencia | Comunitat Valenciana | Gran Fondo | 123 km | Confirmada | https://www.legendariagranfondo.com/es/la-prueba |
-| 24 abril | Donostia-Baiona-Donostia | Donostia | País Vasco | Cicloturista | 82 km | Confirmada | https://donostiabaionadonostia.com/es |
-| 24 abril | Mallorca 312 OK Mobility | Platja de Muro, Mallorca | Islas Baleares | Cicloturista | 167 km | Confirmada | https://mallorca312.com/es/ |
+| 17 abril | Gran Fondo Calella | Calella, Barcelona | Cataluña | Gran Fondo | 140 km / 102 km / 82 km | Confirmada | https://www.granfondo360.com/calella |
+| 17 abril | Gran Fondo Sierra de Albacete | Riópar, Albacete | Castilla-La Mancha | Gran Fondo | 165 km / 119 km | Confirmada | https://gfsierradealbacete.com/ |
+| 17 abril | La Legendaria Gran Fondo Ontinyent | Ontinyent, Valencia | Comunitat Valenciana | Gran Fondo | 180,6 km / 179,7 km / 123 km | Confirmada | https://www.legendariagranfondo.com/es/la-prueba |
+| 24 abril | Donostia-Baiona-Donostia | Donostia | País Vasco | Cicloturista | 122 km / 82 km | Confirmada | https://donostiabaionadonostia.com/es |
+| 24 abril | Mallorca 312 OK Mobility | Platja de Muro, Mallorca | Islas Baleares | Cicloturista | 312 km / 226 km / 167 km | Confirmada | https://mallorca312.com/es/ |
 | 25 abril | Mussara Salou Costa Daurada | Salou, Tarragona | Cataluña | Cicloturista | Pendiente | Confirmada | https://web.rockthesport.com/es/event/mussara-salou-costa-daurada-2027 |
 | 7-8 mayo | Gran Fondo Internacional València | València | Comunitat Valenciana | Gran Fondo | Pendiente | Confirmada | https://www.marchaciudadvalencia.es/ |
 | 8 mayo | Madrid 7 Picos by Decathlon | Buitrago del Lozoya | Comunidad de Madrid | Cicloturista | Pendiente | Confirmada | https://web.rockthesport.com/es/event/madrid-7-picos-by-decathlon-2027 |
-| 15 mayo | Sierra Nevada Límite Gran Fondo | Granada | Andalucía | Gran Fondo | 119 km · 3,319 m+ | Confirmada | https://sierranevadalimite.com/ |
-| 16 mayo | Sierras de Moratalla | Moratalla | Región de Murcia | Gran Fondo / Medio Fondo | 122 km | Confirmada | https://clubciclistamoratalla.com/sierras-de-moratalla-2027/ |
+| 15 mayo | Sierra Nevada Límite Gran Fondo | Granada | Andalucía | Gran Fondo | 119 km · 3319 m+ | Confirmada | https://sierranevadalimite.com/ |
+| 16 mayo | Sierras de Moratalla | Moratalla | Región de Murcia | Gran Fondo / Medio Fondo | 162 km / 122 km | Confirmada | https://clubciclistamoratalla.com/sierras-de-moratalla-2027/ |
 | 29 mayo | Cicloturista La Cubilla | Pola de Lena | Asturias | Cicloturista | Pendiente | Confirmada | https://cicloturistalacubilla.es/ |
-| 29 mayo | Aitana Tour | Callosa d’en Sarrià, Alicante | Comunitat Valenciana | Gran Fondo | 100 km | Confirmada | https://www.aitanatour.com/ |
-| 5 junio | Desafío Lagos de Covadonga | Cangas de Onís | Asturias | Gran Fondo / Medio Fondo | 99 km | Confirmada | https://www.desafiolagosdecovadonga.com/es |
-| 6 junio | Sierra Norte Pueblos con Vida | Buitrago del Lozoya | Comunidad de Madrid | Cicloturista | 85 km | Confirmada | https://marchasierranorte.com/ |
+| 29 mayo | Aitana Tour | Callosa d’en Sarrià, Alicante | Comunitat Valenciana | Gran Fondo | 165 km / 100 km | Confirmada | https://www.aitanatour.com/ |
+| 5 junio | Desafío Lagos de Covadonga | Cangas de Onís | Asturias | Gran Fondo / Medio Fondo | 111 km / 99 km | Confirmada | https://www.desafiolagosdecovadonga.com/es |
+| 6 junio | Sierra Norte Pueblos con Vida | Buitrago del Lozoya | Comunidad de Madrid | Cicloturista | 143 km / 85 km | Confirmada | https://marchasierranorte.com/ |
 | 12 junio | Irati Xtrem | Otsagabia | Navarra | No competitiva | Pendiente | Confirmada | https://www.iratixtrem.com/es/producto.php?id=5 |
-| 12 junio | Gran Fondo Pirineus | Camprodon, Girona | Cataluña | Gran Fondo | 78 km | Confirmada | https://www.granfondo360.com/camprodon |
+| 12 junio | Gran Fondo Pirineus | Camprodon, Girona | Cataluña | Gran Fondo | 144 km / 122 km / 78 km | Confirmada | https://www.granfondo360.com/camprodon |
 | 19 junio | Ibercaja Quebrantahuesos by TotalEnergies | Sabiñánigo, Huesca | Aragón | Gran Fondo | Pendiente | Confirmada | https://www.quebrantahuesos.com/ |
-| 18 julio | Marcha Cicloturista Sotosalbos – Memorial Nico Abad | Sotosalbos, Segovia | Castilla y León | Cicloturista | 133 km · 2,325 m+ | Confirmada | https://www.sotosalbos.com/ |
+| 18 julio | Marcha Cicloturista Sotosalbos – Memorial Nico Abad | Sotosalbos, Segovia | Castilla y León | Cicloturista | 133 km · 2325 m+ | Confirmada | https://www.sotosalbos.com/ |
 | 18 septiembre | TotalEnergies Gran Fondo Alberto Contador | Oliva Nova, Valencia | Comunitat Valenciana | Gran Fondo | Pendiente | Confirmada | https://granfondoalbertocontador.com/ |
-| 2–3 octubre | L’Étape Lanzarote by Tour de France | Lanzarote | Canarias | Marcha no competitiva con tramos cronometrados | 116 km · 1,8 m+ / 72 km · 1 m+ | Confirmada | https://lanzarote.letapeseries.com/ |
+| 2–3 octubre | L’Étape Lanzarote by Tour de France | Lanzarote | Canarias | Marcha no competitiva con tramos cronometrados | 116 km / 72 km | Confirmada | https://lanzarote.letapeseries.com/ |
 | 19 junio | Treparriscos Medio Fondo | Sabiñánigo, Huesca | Aragón | Medio Fondo | 85 km | Confirmada | https://www.quebrantahuesos.com/ |
 | 24 julio | La Indurain | Villava / Atarrabia | Navarra | Cicloturista | 180 km / 100 km / 65 km | Confirmada | https://laindurain.com/ |
 | 8 mayo | La Cantabrona | Polanco | Cantabria | Gran Fondo / Medio Fondo | 170 km · 3394 m+ | Confirmada | https://lacantabrona.com/ |
