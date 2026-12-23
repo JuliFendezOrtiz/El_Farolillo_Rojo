@@ -18,7 +18,12 @@
       "type": "Etapas / sectores cronometrados",
       "routes": [
         {
-          "name": "Recorrido 1",
+          "name": "Etapa 1",
+          "distance_km": 112,
+          "elevation_m": null
+        },
+        {
+          "name": "Etapa 2",
           "distance_km": 75,
           "elevation_m": null
         }
@@ -42,7 +47,7 @@
         {
           "name": "Recorrido 1",
           "distance_km": 118,
-          "elevation_m": 1.64
+          "elevation_m": 1640
         }
       ],
       "price": "Pendiente",
@@ -63,6 +68,16 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 85,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
+          "distance_km": 115,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 3",
           "distance_km": 125,
           "elevation_m": null
         }
@@ -86,7 +101,7 @@
         {
           "name": "Recorrido 1",
           "distance_km": 157,
-          "elevation_m": 2.2
+          "elevation_m": 2200
         }
       ],
       "price": "Pendiente",
@@ -107,6 +122,11 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 160,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
           "distance_km": 90,
           "elevation_m": null
         }
@@ -152,7 +172,7 @@
         {
           "name": "Recorrido 1",
           "distance_km": 120,
-          "elevation_m": 1.6
+          "elevation_m": 1600
         }
       ],
       "price": "Pendiente",
@@ -195,6 +215,16 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 140,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
+          "distance_km": 102,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 3",
           "distance_km": 82,
           "elevation_m": null
         }
@@ -217,6 +247,11 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 165,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
           "distance_km": 119,
           "elevation_m": null
         }
@@ -239,6 +274,16 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 180.6,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
+          "distance_km": 179.7,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 3",
           "distance_km": 123,
           "elevation_m": null
         }
@@ -261,6 +306,11 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 122,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
           "distance_km": 82,
           "elevation_m": null
         }
@@ -283,6 +333,16 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 312,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
+          "distance_km": 226,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 3",
           "distance_km": 167,
           "elevation_m": null
         }
@@ -372,7 +432,7 @@
         {
           "name": "Recorrido 1",
           "distance_km": 119,
-          "elevation_m": 3.319
+          "elevation_m": 3319
         }
       ],
       "price": "Pendiente",
@@ -393,6 +453,11 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 162,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
           "distance_km": 122,
           "elevation_m": null
         }
@@ -437,6 +502,11 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 165,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
           "distance_km": 100,
           "elevation_m": null
         }
@@ -459,6 +529,11 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 111,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
           "distance_km": 99,
           "elevation_m": null
         }
@@ -481,6 +556,11 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 143,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
           "distance_km": 85,
           "elevation_m": null
         }
@@ -525,6 +605,16 @@
       "routes": [
         {
           "name": "Recorrido 1",
+          "distance_km": 144,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 2",
+          "distance_km": 122,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido 3",
           "distance_km": 78,
           "elevation_m": null
         }
@@ -570,7 +660,7 @@
         {
           "name": "Recorrido 1",
           "distance_km": 133,
-          "elevation_m": 2.325
+          "elevation_m": 2325
         }
       ],
       "price": "Pendiente",
@@ -614,12 +704,12 @@
         {
           "name": "Recorrido 1",
           "distance_km": 116,
-          "elevation_m": 1.8
+          "elevation_m": null
         },
         {
           "name": "Recorrido 2",
           "distance_km": 72,
-          "elevation_m": 1
+          "elevation_m": null
         }
       ],
       "price": "Pendiente",
