@@ -21,7 +21,7 @@ test("cicloturismo source is a typed event catalogue", () => {
 
 test("event catalogue has stable unique IDs and names", () => {
   const ids = catalogue.events.map(event => event.id);
-  const names = catalogue.events.map(event => event.name.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""));
+  const names = catalogue.events.map(event => event.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""));
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(new Set(names).size, names.length);
 });
@@ -51,7 +51,7 @@ test("every source event contains an explicit route row and safe link fields", (
 });
 
 test("Markdown inventory is synchronized with every catalogue event", () => {
-  const rows = source.split(/\\r?\\n/).filter(line => line.startsWith("|")).slice(2);
+  const rows = source.split(/\r?\n/).filter(line => line.startsWith("|")).slice(2);
   assert.equal(rows.length, catalogue.events.length);
   for (const event of catalogue.events) assert.ok(source.includes("| " + event.name + " |"), event.name);
 });
