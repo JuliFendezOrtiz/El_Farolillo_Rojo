@@ -4,12 +4,12 @@
   "source": "data/cicloturismo-espana.md",
   "generated_at": "2026-12-23",
   "methodology": [
-    "El listado combina los registros históricos de la base original con incorporaciones 2027 corroboradas en calendarios públicos recientes. Los datos no confirmados se mantienen como Pendiente.",
-    "No se incluyen enlaces de inscripción ni perfiles sociales cuando solo está disponible la web informativa del evento."
+    "Se conservan los eventos fuente, completando fechas y recorridos cuando aparecen en calendarios públicos contrastados.",
+    "No se inventan precios, inscripción ni enlaces sociales: se mantienen pendientes si no existe un enlace específico verificado."
   ],
   "events": [
     {
-      "id": "epic-gran-canaria",
+      "id": "epicgrancanaria",
       "name": "EPIC Gran Canaria",
       "date": "13-14 febrero",
       "month": 2,
@@ -18,8 +18,8 @@
       "type": "Etapas / sectores cronometrados",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 75,
           "elevation_m": null
         }
       ],
@@ -31,7 +31,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "gran-fondo-jaen-paraiso-interior",
+      "id": "granfondojaenparaisointerior",
       "name": "Gran Fondo Jaén Paraíso Interior",
       "date": "13 febrero",
       "month": 2,
@@ -53,7 +53,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "occident-bilbao-bilbao",
+      "id": "occidentbilbaobilbao",
       "name": "Occident Bilbao-Bilbao",
       "date": "14 marzo",
       "month": 3,
@@ -62,8 +62,8 @@
       "type": "Cicloturista",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 125,
           "elevation_m": null
         }
       ],
@@ -75,7 +75,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "the-millars-uci-gran-fondo-world-series",
+      "id": "themillarsucigranfondoworldseries",
       "name": "The Millars UCI Gran Fondo World Series",
       "date": "14 marzo",
       "month": 3,
@@ -97,7 +97,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "gran-fondo-lloret-costa-brava",
+      "id": "granfondolloretcostabrava",
       "name": "Gran Fondo Lloret Costa Brava",
       "date": "20 marzo",
       "month": 3,
@@ -106,8 +106,8 @@
       "type": "Gran Fondo",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 90,
           "elevation_m": null
         }
       ],
@@ -119,7 +119,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "terra-de-bandolers",
+      "id": "terradebandolers",
       "name": "Terra de Bandolers",
       "date": "20 marzo",
       "month": 3,
@@ -163,7 +163,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "desafio-la-titanica",
+      "id": "desafiolatitanica",
       "name": "Desafío La Titánica",
       "date": "10-11 abril",
       "month": 4,
@@ -172,8 +172,8 @@
       "type": "Cicloturista por etapas",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 62.5,
           "elevation_m": null
         }
       ],
@@ -185,7 +185,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "gran-fondo-calella",
+      "id": "granfondocalella",
       "name": "Gran Fondo Calella",
       "date": "17 abril",
       "month": 4,
@@ -194,8 +194,8 @@
       "type": "Gran Fondo",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 82,
           "elevation_m": null
         }
       ],
@@ -207,7 +207,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "gran-fondo-sierra-de-albacete",
+      "id": "granfondosierradealbacete",
       "name": "Gran Fondo Sierra de Albacete",
       "date": "17 abril",
       "month": 4,
@@ -216,8 +216,8 @@
       "type": "Gran Fondo",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 119,
           "elevation_m": null
         }
       ],
@@ -229,7 +229,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "la-legendaria-gran-fondo-ontinyent",
+      "id": "lalegendariagranfondoontinyent",
       "name": "La Legendaria Gran Fondo Ontinyent",
       "date": "17 abril",
       "month": 4,
@@ -238,8 +238,8 @@
       "type": "Gran Fondo",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 123,
           "elevation_m": null
         }
       ],
@@ -251,7 +251,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "donostia-baiona-donostia",
+      "id": "donostiabaionadonostia",
       "name": "Donostia-Baiona-Donostia",
       "date": "24 abril",
       "month": 4,
@@ -260,8 +260,8 @@
       "type": "Cicloturista",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 82,
           "elevation_m": null
         }
       ],
@@ -273,7 +273,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "mallorca-312-ok-mobility",
+      "id": "mallorca312okmobility",
       "name": "Mallorca 312 OK Mobility",
       "date": "24 abril",
       "month": 4,
@@ -282,8 +282,8 @@
       "type": "Cicloturista",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 167,
           "elevation_m": null
         }
       ],
@@ -295,7 +295,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "mussara-salou-costa-daurada",
+      "id": "mussarasaloucostadaurada",
       "name": "Mussara Salou Costa Daurada",
       "date": "25 abril",
       "month": 4,
@@ -317,7 +317,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "gran-fondo-internacional-valencia",
+      "id": "granfondointernacionalvalencia",
       "name": "Gran Fondo Internacional València",
       "date": "7-8 mayo",
       "month": 5,
@@ -339,7 +339,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "madrid-7-picos-by-decathlon",
+      "id": "madrid7picosbydecathlon",
       "name": "Madrid 7 Picos by Decathlon",
       "date": "8 mayo",
       "month": 5,
@@ -361,7 +361,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "sierra-nevada-limite-gran-fondo",
+      "id": "sierranevadalimitegranfondo",
       "name": "Sierra Nevada Límite Gran Fondo",
       "date": "15 mayo",
       "month": 5,
@@ -383,7 +383,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "sierras-de-moratalla",
+      "id": "sierrasdemoratalla",
       "name": "Sierras de Moratalla",
       "date": "16 mayo",
       "month": 5,
@@ -392,8 +392,8 @@
       "type": "Gran Fondo / Medio Fondo",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 122,
           "elevation_m": null
         }
       ],
@@ -405,7 +405,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "cicloturista-la-cubilla",
+      "id": "cicloturistalacubilla",
       "name": "Cicloturista La Cubilla",
       "date": "29 mayo",
       "month": 5,
@@ -427,7 +427,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "aitana-tour",
+      "id": "aitanatour",
       "name": "Aitana Tour",
       "date": "29 mayo",
       "month": 5,
@@ -436,8 +436,8 @@
       "type": "Gran Fondo",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 100,
           "elevation_m": null
         }
       ],
@@ -449,7 +449,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "desafio-lagos-de-covadonga",
+      "id": "desafiolagosdecovadonga",
       "name": "Desafío Lagos de Covadonga",
       "date": "5 junio",
       "month": 6,
@@ -458,8 +458,8 @@
       "type": "Gran Fondo / Medio Fondo",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 99,
           "elevation_m": null
         }
       ],
@@ -471,7 +471,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "sierra-norte-pueblos-con-vida",
+      "id": "sierranortepueblosconvida",
       "name": "Sierra Norte Pueblos con Vida",
       "date": "6 junio",
       "month": 6,
@@ -480,8 +480,8 @@
       "type": "Cicloturista",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 85,
           "elevation_m": null
         }
       ],
@@ -493,7 +493,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "irati-xtrem",
+      "id": "iratixtrem",
       "name": "Irati Xtrem",
       "date": "12 junio",
       "month": 6,
@@ -515,7 +515,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "gran-fondo-pirineus",
+      "id": "granfondopirineus",
       "name": "Gran Fondo Pirineus",
       "date": "12 junio",
       "month": 6,
@@ -524,8 +524,8 @@
       "type": "Gran Fondo",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido 1",
+          "distance_km": 78,
           "elevation_m": null
         }
       ],
@@ -537,7 +537,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "ibercaja-quebrantahuesos-by-totalenergies",
+      "id": "ibercajaquebrantahuesosbytotalenergies",
       "name": "Ibercaja Quebrantahuesos by TotalEnergies",
       "date": "19 junio",
       "month": 6,
@@ -559,7 +559,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "marcha-cicloturista-sotosalbos-memorial-nico-abad",
+      "id": "marchacicloturistasotosalbosmemorialnicoabad",
       "name": "Marcha Cicloturista Sotosalbos – Memorial Nico Abad",
       "date": "18 julio",
       "month": 7,
@@ -581,7 +581,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "totalenergies-gran-fondo-alberto-contador",
+      "id": "totalenergiesgranfondoalbertocontador",
       "name": "TotalEnergies Gran Fondo Alberto Contador",
       "date": "18 septiembre",
       "month": 9,
@@ -603,7 +603,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "l-etape-lanzarote-by-tour-de-france",
+      "id": "letapelanzarotebytourdefrance",
       "name": "L’Étape Lanzarote by Tour de France",
       "date": "2–3 octubre",
       "month": 10,
@@ -630,17 +630,17 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "treparriscos-medio-fondo",
+      "id": "treparriscosmediofondo",
       "name": "Treparriscos Medio Fondo",
-      "date": "Pendiente",
-      "month": null,
+      "date": "19 junio",
+      "month": 6,
       "locality": "Sabiñánigo, Huesca",
       "community": "Aragón",
       "type": "Medio Fondo",
       "routes": [
         {
           "name": "Recorrido",
-          "distance_km": null,
+          "distance_km": 85,
           "elevation_m": null
         }
       ],
@@ -648,21 +648,31 @@
       "registration": "",
       "profile": "",
       "web": "https://www.quebrantahuesos.com/",
-      "dateStatus": "Pendiente",
+      "dateStatus": "Confirmada",
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "la-indurain",
+      "id": "laindurain",
       "name": "La Indurain",
-      "date": "Pendiente",
-      "month": null,
+      "date": "24 julio",
+      "month": 7,
       "locality": "Villava / Atarrabia",
       "community": "Navarra",
       "type": "Cicloturista",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido largo",
+          "distance_km": 180,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido medio",
+          "distance_km": 100,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido corto",
+          "distance_km": 65,
           "elevation_m": null
         }
       ],
@@ -670,33 +680,33 @@
       "registration": "",
       "profile": "",
       "web": "https://laindurain.com/",
-      "dateStatus": "Pendiente",
+      "dateStatus": "Confirmada",
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "la-cantabrona",
+      "id": "lacantabrona",
       "name": "La Cantabrona",
-      "date": "Pendiente",
-      "month": null,
+      "date": "8 mayo",
+      "month": 5,
       "locality": "Polanco",
       "community": "Cantabria",
       "type": "Gran Fondo / Medio Fondo",
       "routes": [
         {
           "name": "Recorrido",
-          "distance_km": null,
-          "elevation_m": null
+          "distance_km": 170,
+          "elevation_m": 3394
         }
       ],
       "price": "Pendiente",
       "registration": "",
       "profile": "",
       "web": "https://lacantabrona.com/",
-      "dateStatus": "Pendiente",
+      "dateStatus": "Confirmada",
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "castro-castro",
+      "id": "castrocastro",
       "name": "Castro-Castro",
       "date": "Pendiente",
       "month": null,
@@ -718,7 +728,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "ebro-gold-ride",
+      "id": "ebrogoldride",
       "name": "Ebro Gold Ride",
       "date": "Pendiente",
       "month": null,
@@ -740,7 +750,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "marcha-cicloturista-bedelalsa-sierra-de-bejar",
+      "id": "marchacicloturistabedelalsasierradebejar",
       "name": "Marcha Cicloturista Bedelalsa Sierra de Béjar",
       "date": "Pendiente",
       "month": null,
@@ -762,7 +772,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "la-perico-marcha-pedro-delgado",
+      "id": "lapericomarchapedrodelgado",
       "name": "La Perico – Marcha Pedro Delgado",
       "date": "Pendiente",
       "month": null,
@@ -784,29 +794,34 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "la-remences-energy-tools",
+      "id": "laremencesenergytools",
       "name": "La Remences · Energy Tools",
-      "date": "Pendiente",
-      "month": null,
+      "date": "8 mayo",
+      "month": 5,
       "locality": "Sant Esteve d’en Bas, Girona",
       "community": "Cataluña",
       "type": "No competitiva",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
-          "elevation_m": null
+          "name": "Recorrido largo",
+          "distance_km": 175,
+          "elevation_m": 2600
+        },
+        {
+          "name": "Recorrido corto",
+          "distance_km": 100,
+          "elevation_m": 1280
         }
       ],
       "price": "Pendiente",
       "registration": "",
       "profile": "",
       "web": "https://laremences.cat/es/",
-      "dateStatus": "Pendiente",
+      "dateStatus": "Confirmada",
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "3-nacions-by-bwt",
+      "id": "3nacionsbybwt",
       "name": "3 Nacions by BWT",
       "date": "Pendiente",
       "month": null,
@@ -828,7 +843,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "montsec-montsec",
+      "id": "montsecmontsec",
       "name": "Montsec-Montsec",
       "date": "Pendiente",
       "month": null,
@@ -850,7 +865,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "marxa-jufre-riuprimer",
+      "id": "marxajufreriuprimer",
       "name": "Marxa Jufré Riuprimer",
       "date": "Pendiente",
       "month": null,
@@ -872,7 +887,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "specialized-cadi-challenge",
+      "id": "specializedcadichallenge",
       "name": "Specialized Cadí Challenge",
       "date": "Pendiente",
       "month": null,
@@ -894,7 +909,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "vielha-cycling-tour",
+      "id": "vielhacyclingtour",
       "name": "Vielha Cycling Tour",
       "date": "Pendiente",
       "month": null,
@@ -916,17 +931,27 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "alpinum-cerdanya-cycle-ride",
+      "id": "alpinumcerdanyacycleride",
       "name": "Alpinum Cerdanya Cycle Ride",
-      "date": "Pendiente",
-      "month": null,
+      "date": "3 julio",
+      "month": 7,
       "locality": "Alp, Girona",
       "community": "Cataluña",
       "type": "Cicloturista",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido largo",
+          "distance_km": 178,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido medio",
+          "distance_km": 133,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido corto",
+          "distance_km": 85,
           "elevation_m": null
         }
       ],
@@ -934,7 +959,7 @@
       "registration": "",
       "profile": "",
       "web": "https://www.alpinum-ride.cc/",
-      "dateStatus": "Pendiente",
+      "dateStatus": "Confirmada",
       "source": "data/cicloturismo-espana.md"
     },
     {
@@ -960,17 +985,27 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "mediterranean-epic-gran-fondo",
+      "id": "mediterraneanepicgranfondo",
       "name": "Mediterranean Epic Gran Fondo",
-      "date": "Pendiente",
-      "month": null,
+      "date": "24 abril",
+      "month": 4,
       "locality": "Oropesa del Mar, Castellón",
       "community": "Comunitat Valenciana",
       "type": "No competitiva / Ciclismo para Todos",
       "routes": [
         {
-          "name": "Recorrido",
-          "distance_km": null,
+          "name": "Recorrido largo",
+          "distance_km": 198,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido medio",
+          "distance_km": 160,
+          "elevation_m": null
+        },
+        {
+          "name": "Recorrido corto",
+          "distance_km": 110,
           "elevation_m": null
         }
       ],
@@ -978,11 +1013,11 @@
       "registration": "",
       "profile": "",
       "web": "https://mediterraneanepic.com/",
-      "dateStatus": "Pendiente",
+      "dateStatus": "Confirmada",
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "gran-fondo-ezaro",
+      "id": "granfondoezaro",
       "name": "Gran Fondo Ézaro",
       "date": "Pendiente",
       "month": null,
@@ -1004,7 +1039,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "costa-del-sol-gran-fondo",
+      "id": "costadelsolgranfondo",
       "name": "Costa del Sol Gran Fondo",
       "date": "Pendiente",
       "month": null,
@@ -1026,7 +1061,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "la-indomable-sierras-de-la-alpujarra",
+      "id": "laindomablesierrasdelaalpujarra",
       "name": "La Indomable – Sierras de la Alpujarra",
       "date": "Pendiente",
       "month": null,
@@ -1048,7 +1083,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "cicloturista-la-rioja",
+      "id": "cicloturistalarioja",
       "name": "Cicloturista La Rioja",
       "date": "Pendiente",
       "month": null,
@@ -1070,7 +1105,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "la-transcantabrica",
+      "id": "latranscantabrica",
       "name": "La Transcantábrica",
       "date": "Pendiente",
       "month": null,
@@ -1092,7 +1127,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "cangas-de-onis-asturias-challenge",
+      "id": "cangasdeonisasturiaschallenge",
       "name": "Cangas de Onís Asturias Challenge",
       "date": "Pendiente",
       "month": null,
@@ -1114,7 +1149,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "pravia-asturias-challenge",
+      "id": "praviaasturiaschallenge",
       "name": "Pravia Asturias Challenge",
       "date": "Pendiente",
       "month": null,
@@ -1136,7 +1171,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "somiedo-asturias-challenge",
+      "id": "somiedoasturiaschallenge",
       "name": "Somiedo Asturias Challenge",
       "date": "Pendiente",
       "month": null,
@@ -1158,7 +1193,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "aller-asturias-challenge",
+      "id": "allerasturiaschallenge",
       "name": "Aller Asturias Challenge",
       "date": "Pendiente",
       "month": null,
@@ -1180,7 +1215,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "mussara-comunidad-de-madrid",
+      "id": "mussaracomunidaddemadrid",
       "name": "Mussara Comunidad de Madrid",
       "date": "Pendiente",
       "month": null,
@@ -1202,7 +1237,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "baztan-race",
+      "id": "baztanrace",
       "name": "Baztan Race",
       "date": "Pendiente",
       "month": null,
@@ -1224,7 +1259,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "la-vuelta-desafio-granada",
+      "id": "lavueltadesafiogranada",
       "name": "La Vuelta Desafío Granada",
       "date": "Pendiente",
       "month": null,
@@ -1246,7 +1281,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "vuelta-al-teide",
+      "id": "vueltaalteide",
       "name": "Vuelta al Teide",
       "date": "Pendiente",
       "month": null,
@@ -1268,7 +1303,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "gran-fondo-pico-de-las-nieves",
+      "id": "granfondopicodelasnieves",
       "name": "Gran Fondo Pico de las Nieves",
       "date": "Pendiente",
       "month": null,
@@ -1290,7 +1325,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "gran-canaria-bike-week",
+      "id": "grancanariabikeweek",
       "name": "Gran Canaria Bike Week",
       "date": "Pendiente",
       "month": null,
@@ -1312,7 +1347,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "marcha-cicloturista-virgen-de-la-cuevita",
+      "id": "marchacicloturistavirgendelacuevita",
       "name": "Marcha Cicloturista Virgen de la Cuevita",
       "date": "Pendiente",
       "month": null,
@@ -1334,7 +1369,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "marcha-cicloturista-solidaria-el-pino",
+      "id": "marchacicloturistasolidariaelpino",
       "name": "Marcha Cicloturista Solidaria El Pino",
       "date": "Pendiente",
       "month": null,
@@ -1356,7 +1391,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "cicloturista-loro-parque-siam-park",
+      "id": "cicloturistaloroparquesiampark",
       "name": "Cicloturista Loro Parque – Siam Park",
       "date": "Pendiente",
       "month": null,
@@ -1378,7 +1413,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "challenge-bike-tour",
+      "id": "challengebiketour",
       "name": "Challenge Bike Tour",
       "date": "Pendiente",
       "month": null,
@@ -1400,7 +1435,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "tour-de-la-ilusion",
+      "id": "tourdelailusion",
       "name": "Tour de la Ilusión",
       "date": "Pendiente",
       "month": null,
@@ -1422,7 +1457,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "cicloturista-benefica-daute-los-silos",
+      "id": "cicloturistabeneficadautelossilos",
       "name": "Cicloturista Benéfica Daute – Los Silos",
       "date": "Pendiente",
       "month": null,
@@ -1444,7 +1479,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "ciclo-isla-de-la-gomera",
+      "id": "cicloisladelagomera",
       "name": "Ciclo Isla de La Gomera",
       "date": "Pendiente",
       "month": null,
@@ -1466,7 +1501,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "vuelta-la-palma",
+      "id": "vueltalapalma",
       "name": "Vuelta La Palma",
       "date": "Pendiente",
       "month": null,
@@ -1488,7 +1523,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "salmor-bike",
+      "id": "salmorbike",
       "name": "Salmor Bike",
       "date": "Pendiente",
       "month": null,
@@ -1510,7 +1545,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "cicloturista-chindia",
+      "id": "cicloturistachindia",
       "name": "Cicloturista Chindia",
       "date": "Pendiente",
       "month": null,
@@ -1532,7 +1567,7 @@
       "source": "data/cicloturismo-espana.md"
     },
     {
-      "id": "desafio-costa-adeje-bike-experience",
+      "id": "desafiocostaadejebikeexperience",
       "name": "Desafío Costa Adeje Bike Experience",
       "date": "Pendiente",
       "month": null,
@@ -1563,7 +1598,7 @@
       "type": "Gran Fondo",
       "routes": [
         {
-          "name": "Recorrido largo",
+          "name": "Recorrido",
           "distance_km": 132,
           "elevation_m": 1500
         }
@@ -1573,7 +1608,7 @@
       "profile": "",
       "web": "https://ccescapada.com/",
       "dateStatus": "Confirmada",
-      "source": "Calendario público 2027; datos contrastados en fuentes de calendario"
+      "source": "Calendario público 2027"
     },
     {
       "id": "itzuliabasquechallenge",
@@ -1600,7 +1635,7 @@
       "profile": "",
       "web": "https://itzuliabasquechallenge.com/",
       "dateStatus": "Confirmada",
-      "source": "Calendario público 2027; datos contrastados en fuentes de calendario"
+      "source": "Calendario público 2027"
     },
     {
       "id": "ourensestradetermal",
@@ -1627,7 +1662,7 @@
       "profile": "",
       "web": "https://www.ourensestradetermal.com/",
       "dateStatus": "Confirmada",
-      "source": "Calendario público 2027; datos contrastados en fuentes de calendario"
+      "source": "Calendario público 2027"
     },
     {
       "id": "desafio10picossierradeespadan",
@@ -1654,7 +1689,7 @@
       "profile": "",
       "web": "https://demarragevalencia.com/",
       "dateStatus": "Confirmada",
-      "source": "Calendario público 2027; datos contrastados en fuentes de calendario"
+      "source": "Calendario público 2027"
     },
     {
       "id": "marcha3nacionesbybwt",
@@ -1676,7 +1711,7 @@
       "profile": "",
       "web": "https://3nacions.com/",
       "dateStatus": "Confirmada",
-      "source": "Calendario público 2027; datos contrastados en fuentes de calendario"
+      "source": "Calendario público 2027"
     },
     {
       "id": "lapericobytotalenergies",
@@ -1703,7 +1738,7 @@
       "profile": "",
       "web": "https://pedrodelgado.com/la-perico",
       "dateStatus": "Confirmada",
-      "source": "Calendario público 2027; datos contrastados en fuentes de calendario"
+      "source": "Calendario público 2027"
     },
     {
       "id": "alpinumtotalenergies",
@@ -1735,7 +1770,7 @@
       "profile": "",
       "web": "https://www.alpinum-ride.cc/",
       "dateStatus": "Confirmada",
-      "source": "Calendario público 2027; datos contrastados en fuentes de calendario"
+      "source": "Calendario público 2027"
     },
     {
       "id": "larralarrau",
@@ -1767,7 +1802,7 @@
       "profile": "",
       "web": "https://larralarrau.com/",
       "dateStatus": "Confirmada",
-      "source": "Calendario público 2027; datos contrastados en fuentes de calendario"
+      "source": "Calendario público 2027"
     },
     {
       "id": "ribeirasacracyclingroad",
@@ -1794,7 +1829,7 @@
       "profile": "",
       "web": "https://www.aribeirasacra.com/",
       "dateStatus": "Confirmada",
-      "source": "Calendario público 2027; datos contrastados en fuentes de calendario"
+      "source": "Calendario público 2027"
     }
   ]
 }
