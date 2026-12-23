@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "currency": "EUR",
+  "discount_code": "ELFAROLILLOROJO",
+  "instructions": "Cada precio y descuento se carga del catálogo. No asumir stock o disponibilidad.",
+  "products": [
+    {
+      "id": "siroko-m2-gravel",
+      "brand": "Siroko",
+      "category": "Maillot",
+      "name": "Maillot de ciclismo de manga larga M2 Gravel",
+      "description": "Maillot de manga larga para hombre.",
+      "original_price": 59.95,
+      "discounted_price": 44.99,
+      "discount_percent": 25,
+      "price_with_code": 44.99,
+      "code_required": true,
+      "image": "",
+      "image_alt": "Imagen del maillot M2 Gravel pendiente de incorporar",
+      "url": "https://www.siroko.com/es/p/maillot-ciclismo-manga-larga-hombre-m2-gravel?type=elfarolillorojo",
+      "program": "Siroko"
+    },
+    {
+      "id": "siroko-core-speed",
+      "brand": "Siroko",
+      "category": "Culotte",
+      "name": "Pantalón largo de ciclismo de invierno Core Speed",
+      "description": "Pantalón largo térmico de ciclismo con badana para hombre.",
+      "original_price": 49.95,
+      "discounted_price": 24.99,
+      "discount_percent": 55,
+      "price_with_code": 24.99,
+      "code_required": true,
+      "image": "",
+      "image_alt": "Imagen del pantalón Core Speed pendiente de incorporar",
+      "url": "https://www.siroko.com/es/p/pantalon-largo-ciclismo-invierno-iniciacion-hombre-core-speed-negro?type=elfarolillorojo",
+      "program": "Siroko"
+    }
+  ]
+}
