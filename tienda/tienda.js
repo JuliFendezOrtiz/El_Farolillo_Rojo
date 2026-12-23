@@ -4,6 +4,28 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const money = value => new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(value);
   const code = "ELFAROLILLOROJO";
+  // Ribete de actualidad compartido con la portada, también visible en la tienda.
+  const tickerTrack = document.querySelector("#ticker-track");
+  if (tickerTrack) {
+    fetch(new URL("../content/posts.json", document.currentScript.src), { cache: "no-store" })
+      .then(response => {
+        if (!response.ok) throw new Error("No se pudo cargar la actualidad.");
+        return response.json();
+      })
+      .then(posts => {
+        const links = Array.isArray(posts) ? posts.slice(0, 5).map(post => {
+          const title = esc(post.title || "Noticia");
+          const slug = encodeURIComponent(post.slug || "");
+          return '<a class="ticker-item" href="../noticias/' + slug + '/">' + title + '</a>';
+        }).join("") : "";
+        tickerTrack.innerHTML = links ? links + links : '<span class="ticker-placeholder">No hay noticias recientes disponibles.</span>';
+      })
+      .catch(error => {
+        console.error("Ribete de actualidad:", error);
+        tickerTrack.innerHTML = '<span class="ticker-placeholder">No hay noticias recientes disponibles.</span>';
+      });
+  }
+
   let products = [];
 
   function validProduct(p){
