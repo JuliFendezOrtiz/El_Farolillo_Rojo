@@ -72,7 +72,7 @@
       if(category.value&&p.category!==category.value)return false;
       if(discount.value){
         const [low,high]=discount.value.split("-").map(Number);
-        if(p.discount_percent<low || p.discount_percent>high)return false;
+        if(p.discount_percent<low || p.discount_percent>high || (low===0&&p.discount_percent===25))return false;
       }
       return p.price_with_code>=min && p.price_with_code<=max;
     });
