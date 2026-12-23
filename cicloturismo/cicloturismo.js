@@ -98,21 +98,28 @@
     render();
   });
 
-  fetch("../data/cicloturismo-espana.json",{cache:"no-store"})
-    .then(response=>{
-      if(!response.ok)throw new Error("No se pudo cargar el calendario de marchas ("+response.status+").");
-      return response.json();
-    })
-    .then(payload=>{
-      events=validatePayload(payload);
-      const communities=[...new Set(events.map(e=>e.community))].sort((a,b)=>a.localeCompare(b,"es"));
-      $("#community-filter").innerHTML='<option value="">Todas las comunidades</option>'+communities.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
-      render();
-    })
-    .catch(error=>{
-      $("#event-count").textContent="No disponible";
-      $("#events-grid").innerHTML='<div class="event-empty">No se ha podido cargar el mapa de marchas. Vuelve a intentarlo más tarde.</div>';
-      $("#filter-summary").textContent=error.message;
-      console.error(error);
-    });
+  // Resolve the catalogue relative to this script, not to the current page URL.
+  // This works both on a project Pages URL (/El_Farolillo_Rojo/cicloturismo/)
+  // and when the site is served from the domain root (/cicloturismo/).
+  const scriptUrl=document.currentScript&&document.currentScript.src
+    ?document.currentScript.src
+    :new URL("cicloturismo.js",window.location.href).href;
+  const catalogueUrl=new URL("../data/cicloturismo-espana.json",scriptUrl);
+
+  async function loadCatalogue(){
+    const response=await fetch(catalogueUrl.href,{cache:"no-store"});
+    if(!response.ok)throw new Error("No se pudo cargar el catálogo ("+response.status+"): "+catalogueUrl.pathname);
+    const payload=await response.json();
+    events=validatePayload(payload);
+    const communities=[...new Set(events.map(e=>e.community))].sort((a,b)=>a.localeCompare(b,"es"));
+    $("#community-filter").innerHTML='<option value="">Todas las comunidades</option>'+communities.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");
+    render();
+  }
+
+  loadCatalogue().catch(error=>{
+    $("#event-count").textContent="No disponible";
+    $("#events-grid").innerHTML='<div class="event-empty">No se ha podido cargar el mapa de marchas. Vuelve a intentarlo más tarde.</div>';
+    $("#filter-summary").textContent=error.message;
+    console.error("Error cargando el catálogo de cicloturismo:",error);
+  });
 })();
