@@ -15,13 +15,17 @@ test("store page includes required persistent code notice", () => {
   assert.match(page, /store-code-notice/);
 });
 
-test("store catalogue includes the two supplied Siroko products and exact campaign prices", () => {
-  assert.equal(catalogue.products.length, 2);
+test("store catalogue includes the three supplied Siroko products and exact campaign prices", () => {
+  assert.equal(catalogue.products.length, 3);
   const jersey = catalogue.products.find(p => p.id === "siroko-m2-gravel");
   const tights = catalogue.products.find(p => p.id === "siroko-core-speed");
-  assert.ok(jersey && tights);
+  const jacket = catalogue.products.find(p => p.id === "siroko-j1-khangai");
+  assert.ok(jersey && tights && jacket);
   assert.deepEqual([jersey.original_price, jersey.discounted_price, jersey.discount_percent], [59.95, 44.99, 25]);
   assert.deepEqual([tights.original_price, tights.discounted_price, tights.discount_percent], [49.95, 26.96, 46]);
+  assert.deepEqual([jacket.original_price, jacket.discounted_price, jacket.discount_percent], [69.95, 50.36, 28]);
+  assert.equal(jacket.image, "https://cdn.siroko.com/products/6945171b7edd1/1200x/crop_center.webp?v=1766135580");
+  assert.ok(jacket.url.includes("type=elfarolillorojo"));
   assert.ok(jersey.url.includes("type=elfarolillorojo"));
   assert.ok(tights.url.includes("type=elfarolillorojo"));
 });
