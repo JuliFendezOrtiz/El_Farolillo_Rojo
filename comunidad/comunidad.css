@@ -21,7 +21,7 @@
 .social-heading a{font-size:11px;color:#777;font-weight:600}
 .social-feed{position:relative;min-height:510px;padding-top:16px}
 .social-feed iframe{width:100%;min-height:480px;border:0;background:#fff}
-.feed-loading{padding:18px 14px;background:#f5f4f0;color:#777;font-size:12px;text-align:center}
+.feed-loading{padding:18px 14px;background:#f5f4f0;color:#777;font-size:12px;text-align:center}.feed-loading.feed-error{margin-top:12px;border-left:3px solid var(--red);text-align:left;line-height:1.55}.feed-fallback[hidden]{display:none}.feed-embed-failed{display:none!important}
 .feed-fallback{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:13px 15px;background:#f5f4f0;font-size:11px;font-weight:800}
 .feed-fallback span{color:var(--red)}
 .social-note{font-size:10px;color:#85847e;line-height:1.6;margin:17px 0 0}
