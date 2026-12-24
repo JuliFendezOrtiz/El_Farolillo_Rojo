@@ -37,7 +37,7 @@ async function loadArticles() {
     const posts=await response.json();
     if(!Array.isArray(posts)||!posts.length) throw new Error("No hay artículos importados todavía.");
     renderTicker(posts); renderLeadStories(posts);
-    $("#articles-grid").innerHTML=posts.slice(1).map(articleCard).join("")||'<p class="empty-message">Todavía no hay más artículos publicados.</p>';
+    $("#articles-grid").innerHTML=posts.map(articleCard).join("")||'<p class="empty-message">Todavía no hay más artículos publicados.</p>';
     button.hidden=true;
     $("#content-updated").textContent="Contenido sincronizado desde el repositorio";
     status.textContent="";
