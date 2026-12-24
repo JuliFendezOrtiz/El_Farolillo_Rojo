@@ -47,3 +47,30 @@
 .newsletter-band .newsletter-inner p{font-size:11px;color:#ffe5e5;margin:0}
 .newsletter-band .button{flex-shrink:0}
 @media(max-width:640px){.newsletter-band .newsletter-inner{align-items:flex-start;flex-direction:column;padding:25px 0}.newsletter-band .newsletter-inner h2{font-size:27px}}
+
+/* Home lead redesign: four circular editorial stories beside the unchanged YouTube rail. */
+.lead-layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:30px;align-items:start}
+.featured-article{min-width:0}
+.lead-stories-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
+.lead-story{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center;gap:12px}
+.lead-story-image-wrap{display:block;width:clamp(125px,15vw,205px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#e4e3de}
+.lead-story-image{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.lead-story:hover .lead-story-image{transform:scale(1.06)}
+.lead-story-placeholder{background:linear-gradient(145deg,#e9e8e2,#d8d7d0)}
+.lead-story-copy{display:flex;flex-direction:column;align-items:center;gap:7px;max-width:95%}
+.lead-story-title{font:600 clamp(17px,1.8vw,23px)/1.16 var(--display);color:var(--ink)}
+.lead-story:hover .lead-story-title{color:var(--red)}
+@media(max-width:900px){
+ .lead-layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}
+ .lead-stories-grid{gap:20px 14px}
+ .lead-story-image-wrap{width:clamp(110px,17vw,160px)}
+ .lead-story-title{font-size:18px}
+}
+@media(max-width:640px){
+ .lead-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+ .lead-stories-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ .lead-story-image-wrap{width:min(38vw,155px)}
+ .lead-story-copy{max-width:100%}
+ .lead-story-title{font-size:18px}
+ .video-rail{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}
+}
