@@ -99,3 +99,24 @@
 #articles-grid .lead-story:hover .lead-story-title{color:var(--red)}
 @media(max-width:900px){.lead-layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}#articles-grid.articles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}#articles-grid .lead-story-image-wrap{width:clamp(110px,17vw,160px)}}
 @media(max-width:640px){.lead-layout{display:flex;flex-direction:column;gap:32px}.comic-caption{padding:17px}.comic-title{font-size:32px}.comic-excerpt{font-size:12px}.comic-burst{width:62px;height:62px;font-size:10px}#articles-grid.articles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}#articles-grid .lead-story-image-wrap{width:min(38vw,155px)}#articles-grid .lead-story-title{font-size:18px}}
+
+
+/* GLOBAL LIGHT-COMIC DESIGN SYSTEM — subtle outlines, print-like shadows and editorial accents */
+:root{--comic-border:1px solid #242424;--comic-shadow:3px 3px 0 rgba(21,21,21,.12);--comic-shadow-hover:5px 5px 0 rgba(217,35,46,.2)}
+.site-header,.main-nav,.ticker,.video-card,.article-card,.youtube-card,.quiet-promo,.newsletter-band,.static-copy,.contact-details p,.button,.text-link,.section-heading,.menu-toggle,.site-footer,.newsletter-inner,.footer-bottom{transition:box-shadow .18s ease,transform .18s ease}
+.video-card,.article-card,.youtube-card{border:1px solid rgba(21,21,21,.72);padding:8px;background:#fff;box-shadow:var(--comic-shadow)}
+.video-card:hover,.article-card:hover,.youtube-card:hover{box-shadow:var(--comic-shadow-hover);transform:translateY(-2px)}
+.video-thumb,.article-image,.youtube-thumb-wrap{border:1px solid #242424}
+.section-heading h2,.compact-heading h2{position:relative}
+.section-heading .eyebrow,.eyebrow{letter-spacing:1.7px}
+.button{border:1px solid #171717;box-shadow:2px 2px 0 #171717}
+.button:hover{box-shadow:4px 4px 0 #171717;transform:translate(-1px,-1px)}
+.button-light{border-color:#171717}
+.button-dark{border-color:#171717}
+.text-link{border-bottom:2px solid var(--red)}
+.static-copy,.contact-details p{box-shadow:var(--comic-shadow)}
+.main-nav a:focus-visible,.button:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.quiet-promo,.newsletter-band{border-block:2px solid #171717}
+.ticker-label{border-right:1px solid #171717}
+@media(max-width:640px){.video-card,.article-card,.youtube-card{padding:7px;box-shadow:2px 2px 0 rgba(21,21,21,.12)}}
+@media(prefers-reduced-motion:reduce){.video-card,.article-card,.youtube-card,.button{transition:none}}

@@ -19,3 +19,10 @@
 .article-body blockquote{margin:24px 0;padding:16px 22px;border-left:3px solid var(--red);background:#ecebe6}
 .article-page>.text-link{margin-top:42px}
 @media(max-width:640px){.article-page{padding-top:24px;padding-bottom:52px}.article-detail-header{margin-bottom:20px}.article-detail-header h1{font-size:38px}.article-detail-excerpt{font-size:13px}.article-body{font-size:15px;line-height:1.75}.article-body h2{font-size:28px}}
+
+
+/* Light comic identity for article pages */
+.article-hero,.article-content,.related-articles,.article-sidebar,.article-card,.article-body blockquote,.article-body figure{border:1px solid #242424;box-shadow:3px 3px 0 rgba(21,21,21,.12);background:#fff}
+.article-hero,.article-content{padding:clamp(18px,3vw,34px)}
+.article-body blockquote{border-left:4px solid var(--red);padding:18px 22px}
+.article-card:hover,.related-articles a:hover{transform:translateY(-2px);box-shadow:4px 4px 0 rgba(217,35,46,.2)}
