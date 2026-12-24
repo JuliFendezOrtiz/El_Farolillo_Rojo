@@ -74,3 +74,28 @@
  .lead-story-title{font-size:18px}
  .video-rail{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}
 }
+
+
+/* Comic-book lead article and circular latest-news cards. */
+.lead-layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:30px;align-items:start}
+.comic-feature{display:block;position:relative;min-width:0;background:#fff;border:3px solid #171717;box-shadow:7px 7px 0 #171717;overflow:visible;transition:transform .18s ease,box-shadow .18s ease}
+.comic-feature:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--red)}
+.comic-image-wrap{display:block;position:relative;overflow:hidden;background:#e5e3dd;border-bottom:3px solid #171717;aspect-ratio:16/9}
+.comic-image{display:block;width:100%;height:100%;object-fit:cover}
+.comic-placeholder{background:radial-gradient(#bbb 1px,transparent 1px);background-size:8px 8px}
+.comic-burst{position:absolute;top:14px;right:14px;background:var(--red);color:white;border:2px solid #171717;border-radius:50%;width:76px;height:76px;display:grid;place-content:center;text-align:center;font:800 12px/1.05 var(--display);transform:rotate(9deg);box-shadow:3px 3px 0 #171717}
+.comic-caption{display:flex;flex-direction:column;align-items:flex-start;padding:20px 22px 22px;position:relative;background:#fff}
+.comic-caption:before{content:"";position:absolute;top:-13px;left:34px;width:22px;height:22px;background:#fff;border-left:3px solid #171717;border-top:3px solid #171717;transform:rotate(45deg)}
+.comic-title{font:800 clamp(29px,3.2vw,44px)/1.02 var(--display);letter-spacing:-.3px;margin:9px 0 10px;color:#171717}
+.comic-excerpt{font-size:13px;line-height:1.55;color:#55544f}
+.comic-meta{font-size:9px;font-weight:800;letter-spacing:1px;color:var(--red);margin-top:14px}
+#articles-grid.articles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}
+#articles-grid .lead-story{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;min-width:0}
+#articles-grid .lead-story-image-wrap{display:block;width:clamp(125px,14vw,190px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#e4e3de}
+#articles-grid .lead-story-image{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+#articles-grid .lead-story:hover .lead-story-image{transform:scale(1.06)}
+#articles-grid .lead-story-copy{display:flex;flex-direction:column;align-items:center;gap:7px;max-width:95%}
+#articles-grid .lead-story-title{font:600 clamp(17px,1.8vw,22px)/1.16 var(--display);color:var(--ink)}
+#articles-grid .lead-story:hover .lead-story-title{color:var(--red)}
+@media(max-width:900px){.lead-layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px}#articles-grid.articles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}#articles-grid .lead-story-image-wrap{width:clamp(110px,17vw,160px)}}
+@media(max-width:640px){.lead-layout{display:flex;flex-direction:column;gap:32px}.comic-caption{padding:17px}.comic-title{font-size:32px}.comic-excerpt{font-size:12px}.comic-burst{width:62px;height:62px;font-size:10px}#articles-grid.articles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}#articles-grid .lead-story-image-wrap{width:min(38vw,155px)}#articles-grid .lead-story-title{font-size:18px}}
