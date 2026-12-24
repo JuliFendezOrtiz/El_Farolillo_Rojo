@@ -87,3 +87,10 @@
     line-height:1.55;
   }
 }
+
+
+/* Light comic identity for shop UI */
+.product-card,.store-filter-panel,.store-empty,.notice-inner{border:1px solid #242424;box-shadow:3px 3px 0 rgba(21,21,21,.12)}
+.product-card{border-radius:3px;overflow:hidden}
+.product-card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 rgba(217,35,46,.22)}
+.store-filter-panel input,.store-filter-panel select,.store-filter-panel button,.copy-code,.product-buy{border:1px solid #242424;border-radius:2px}
