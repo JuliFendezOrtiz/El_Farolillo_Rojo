@@ -21,12 +21,13 @@ function renderTicker(posts) {
   const links=posts.slice(0,5).map(post=>'<a class="ticker-item" href="'+escapeHTML(articleUrl(post))+'">'+escapeHTML(titleOf(post))+'</a>').join("");
   $("#ticker-track").innerHTML=links?links+links:'<span class="ticker-placeholder">No hay noticias recientes disponibles.</span>';
 }
-function renderFeatured(post) {
-  $("#featured-article").innerHTML='<a class="featured-link" href="'+escapeHTML(articleUrl(post))+'">'+
-    (post.featured_image?'<img class="featured-image" src="'+escapeHTML(sitePath(post.featured_image))+'" alt="" fetchpriority="high">':'<div class="featured-image"></div>')+
-    '<div class="featured-copy"><span class="category">'+escapeHTML(categoryOf(post))+' / DESTACADO</span><h1>'+
-    escapeHTML(titleOf(post))+'</h1><p>'+escapeHTML(excerptOf(post))+'</p><div class="article-meta"><span>'+escapeHTML(dateLabel(post.date))+
-    '</span><span>Leer artículo ↗</span></div></div></a>';
+function renderLeadStories(posts) {
+  const stories=posts.slice(0,4);
+  $("#featured-article").innerHTML='<div class="lead-stories-grid">'+stories.map((post,index)=>
+    '<a class="lead-story" href="'+escapeHTML(articleUrl(post))+'" aria-label="'+escapeHTML(titleOf(post))+'">'+
+    '<span class="lead-story-image-wrap">'+(post.featured_image?'<img class="lead-story-image" src="'+escapeHTML(sitePath(post.featured_image))+'" alt="" '+(index===0?'fetchpriority="high"':'loading="lazy"')+' decoding="async">':'<span class="lead-story-image lead-story-placeholder"></span>')+'</span>'+
+    '<span class="lead-story-copy"><span class="category">'+escapeHTML(categoryOf(post))+'</span><span class="lead-story-title">'+escapeHTML(titleOf(post))+'</span></span></a>'
+  ).join("")+'</div>';
 }
 async function loadArticles() {
   const button=$("#load-more"), status=$("#articles-status");
@@ -35,7 +36,7 @@ async function loadArticles() {
     if(!response.ok) throw new Error("No se pudo leer el catálogo local.");
     const posts=await response.json();
     if(!Array.isArray(posts)||!posts.length) throw new Error("No hay artículos importados todavía.");
-    renderTicker(posts); renderFeatured(posts[0]);
+    renderTicker(posts); renderLeadStories(posts);
     $("#articles-grid").innerHTML=posts.slice(1).map(articleCard).join("")||'<p class="empty-message">Todavía no hay más artículos publicados.</p>';
     button.hidden=true;
     $("#content-updated").textContent="Contenido sincronizado desde el repositorio";
