@@ -37,3 +37,23 @@
 .newsletter-caption{font-size:10px;color:#85847e}
 @media(max-width:900px){.community-hero-stamp{right:7%;opacity:.55}.community-newsletter-inner{gap:25px}.social-column{padding:16px}.social-feed{min-height:460px}}
 @media(max-width:640px){.community-hero{padding:58px 0 61px}.community-hero h1{font-size:51px}.community-hero p{font-size:12px;max-width:94%}.community-hero-stamp{right:18px;top:25px;transform:rotate(9deg) scale(.7);transform-origin:top right;opacity:.32}.community-hero .button{font-size:10px;gap:10px}.social-section{padding-top:42px;padding-bottom:45px}.social-section .section-heading h2{font-size:31px}.social-section .section-mark{display:none}.social-grid{grid-template-columns:1fr;gap:18px}.social-column{padding:15px}.social-heading h3{font-size:21px}.social-feed{min-height:0}.social-feed iframe{min-height:470px}.social-note{font-size:9px}.community-newsletter-inner{grid-template-columns:1fr;gap:25px;padding:40px 0}.community-newsletter h2{font-size:44px}.newsletter-action{gap:11px}}
+
+
+/* Rebranding global: comic ligero coherente con la portada */
+.community-hero,.cycling-hero{border-bottom:3px solid #171717;box-shadow:0 4px 0 rgba(23,23,23,.12)}
+.social-column,.filter-panel,.event-card,.event-empty{border:1px solid #242424;box-shadow:3px 3px 0 rgba(21,21,21,.12);border-radius:2px}
+.social-column,.event-card{transition:transform .18s ease,box-shadow .18s ease}
+.social-column:hover,.event-card:hover{box-shadow:5px 5px 0 rgba(217,35,46,.18);transform:translateY(-2px)}
+.social-icon{border:1px solid #171717;box-shadow:2px 2px 0 rgba(0,0,0,.18)}
+.social-heading{border-bottom:1px solid #242424}
+.feed-loading,.feed-fallback,.route-item,.date-status{border:1px solid rgba(36,36,36,.12);border-radius:2px}
+.community-newsletter{border-block:2px solid #171717}
+.newsletter-seal{box-shadow:2px 2px 0 rgba(21,21,21,.12)}
+.filter-control select,.reset-button{border:1px solid #171717;border-radius:2px;box-shadow:2px 2px 0 rgba(21,21,21,.1)}
+.reset-button:hover{box-shadow:3px 3px 0 rgba(217,35,46,.2);transform:translate(-1px,-1px)}
+.event-card h3{ text-wrap:pretty }
+.event-divider{background:#242424;opacity:.16}
+.event-links{border-top:1px solid #242424}
+.event-links a:focus-visible,.reset-button:focus-visible,.filter-control select:focus-visible,.community-hero a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:640px){.social-column,.event-card,.filter-panel{box-shadow:2px 2px 0 rgba(21,21,21,.1)}}
+@media(prefers-reduced-motion:reduce){.social-column,.event-card{transition:none}}
