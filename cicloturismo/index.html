@@ -8,7 +8,11 @@
 <script>!function(w,d,s,u){var t=d.createElement(s);t.async=1;t.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(t,f);}(window,document,'script','https://cdn.overtracking.com/t/ta3cd3b12be45fa5e/');</script>
 </head><body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="../" aria-label="El Farolillo Rojo, portada"><img src="../assets/logo-oficial.png" alt="" width="50" height="50"><span class="brand-name">EL FAROLILLO <b>ROJO</b><small>PERIÓDICO DIGITAL DE CICLISMO</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú"><span></span><span></span><span></span></button><nav id="main-nav" class="main-nav" aria-label="Menú principal"><a href="../">Actualidad</a><a href="../comunidad/">Comunidad</a><a href="./" aria-current="page">Cicloturismo</a><a href="../tienda/">Tienda</a></nav></div></header>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="../" aria-label="El Farolillo Rojo, portada"><img src="../assets/logo-oficial.png" alt="" width="50" height="50"><span class="brand-name">EL FAROLILLO <b>ROJO</b><small>PERIÓDICO DIGITAL DE CICLISMO</small></span></a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+<nav id="main-nav" class="main-nav" aria-label="Menú principal"><a href="../">Actualidad</a><a href="../comunidad/">Comunidad</a><a href="../cicloturismo/" aria-current="page">Cicloturismo</a><a href="../tienda/">Tienda</a></nav>
+</div></header>
 <main id="contenido">
 <section class="cycling-hero"><div class="page-wrap cycling-hero-inner"><span class="eyebrow">CALENDARIO CICLOTURISTA · ESPAÑA</span><h1>Tu próxima<br><em>gran marcha.</em></h1><p>Un punto de encuentro para descubrir marchas cicloturistas por toda España. Explora el calendario, compara recorridos y encuentra el reto que te pide la carretera.</p><div class="hero-meta"><span>ROAD / GRAN FONDO / CICLOTURISMO</span><span>MAPA EN CONSTANTE ACTUALIZACIÓN</span></div></div><div class="cycling-hero-mark" aria-hidden="true">EFR<br><b>RIDE</b></div></section>
 <section class="directory-section page-wrap" aria-labelledby="directory-title"><div class="section-heading directory-heading"><div><span class="eyebrow">PLANIFICA LA TEMPORADA</span><h2 id="directory-title">Calendario de marchas</h2></div><span id="event-count" class="section-mark" aria-live="polite">Cargando marchas…</span></div>
@@ -16,6 +20,15 @@
 <p id="filter-summary" class="filter-summary" aria-live="polite"></p><div id="events-grid" class="events-grid" aria-live="polite"><div class="directory-loading">Preparando el calendario cicloturista…</div></div><p class="data-note">La información parte del mapa inicial de marchas y se completa progresivamente. Los datos no confirmados se indican como «Pendiente»; comprueba siempre los detalles en la web oficial antes de inscribirte.</p></section>
 </main>
 <section class="newsletter-band" aria-label="Newsletter"><div class="page-wrap newsletter-inner"><div><span class="eyebrow">LA CARRERA SIGUE EN TU BANDEJA DE ENTRADA</span><h2>Pedalea informado.</h2><p>Suscríbete a nuestra newsletter.</p></div><a class="button button-dark" href="https://dddee0b2.sibforms.com/serve/MUIFAA5QFfMYtCWkiD3DTpWNo8dE3G_kRmT0ptFs2NMXMQxwzNJJ6H5LClHPvAsfxqshVcFVSr66rPDE68eoCSIoaeDstFZ7ZGTVaNkwT_c7crlrrg6g-L8oRyvRn3OOb32_32aJ41WZnTIs6p2V13B85FRE0o4aGXXuN2L4u9eBfcqMXEdYr3stpkoIfsMvTddA9_UssxpZ3kUQ" target="_blank" rel="noopener noreferrer">Quiero suscribirme <span aria-hidden="true">→</span></a></div></section>
-<footer class="site-footer"><div class="footer-bottom page-wrap"><span>© <span id="year"></span> El Farolillo Rojo</span><nav class="footer-nav" aria-label="Enlaces del sitio"><a href="../sobre-nosotros/">Sobre nosotros</a><a href="../colabora/">Colabora</a><a href="../contacta/">Contacta</a></nav><a href="../">Volver a portada</a></div></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<footer class="site-footer"><div class="footer-bottom page-wrap"><span>© <span id="year"></span> El Farolillo Rojo</span><nav class="footer-nav" aria-label="Enlaces del sitio"><a href="../sobre-nosotros/">Sobre nosotros</a><a href="../colabora/">Colabora</a><a href="../contacta/">Contacta</a></nav><a href="../"> Volver a portada</a></div></footer>
+
+<script>
+const menuToggle=document.querySelector(".menu-toggle");
+const mainNav=document.querySelector("#main-nav");
+if(menuToggle&&mainNav){
+ menuToggle.addEventListener("click",()=>{const expanded=menuToggle.getAttribute("aria-expanded")==="true";menuToggle.setAttribute("aria-expanded",String(!expanded));menuToggle.setAttribute("aria-label",expanded?"Abrir menú":"Cerrar menú");mainNav.classList.toggle("open",!expanded);});
+ mainNav.addEventListener("click",event=>{if(event.target.closest("a")){mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Abrir menú");}});
+}
+const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
+</script>
 </body></html>
