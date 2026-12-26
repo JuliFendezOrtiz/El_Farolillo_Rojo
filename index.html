@@ -21,13 +21,5 @@
 <section class="newsletter-band" aria-label="Newsletter"><div class="page-wrap newsletter-inner"><div><span class="eyebrow">LA CARRERA SIGUE EN TU BANDEJA DE ENTRADA</span><h2>Pedalea informado.</h2><p>Suscríbete a nuestra newsletter.</p></div><a class="button button-dark" href="https://dddee0b2.sibforms.com/serve/MUIFAA5QFfMYtCWkiD3DTpWNo8dE3G_kRmT0ptFs2NMXMQxwzNJJ6H5LClHPvAsfxqshVcFVSr66rPDE68eoCSIoaeDstFZ7ZGTVaNkwT_c7crlrrg6g-L8oRyvRn3OOb32_32aJ41WZnTIs6p2V13B85FRE0o4aGXXuN2L4u9eBfcqMXEdYr3stpkoIfsMvTddA9_UssxpZ3kUQ" target="_blank" rel="noopener noreferrer">Quiero suscribirme <span aria-hidden="true">→</span></a></div></section>
 <footer class="site-footer"><div class="footer-bottom page-wrap"><span>© <span id="year"></span> El Farolillo Rojo</span><nav class="footer-nav" aria-label="Enlaces del sitio"><a href="./sobre-nosotros/">Sobre nosotros</a><a href="./colabora/">Colabora</a><a href="./contacta/">Contacta</a></nav><a href="./">Volver a portada</a></div></footer>
 
-<script>
-const menuToggle=document.querySelector(".menu-toggle");
-const mainNav=document.querySelector("#main-nav");
-if(menuToggle&&mainNav){
- menuToggle.addEventListener("click",()=>{const expanded=menuToggle.getAttribute("aria-expanded")==="true";menuToggle.setAttribute("aria-expanded",String(!expanded));menuToggle.setAttribute("aria-label",expanded?"Abrir menú":"Cerrar menú");mainNav.classList.toggle("open",!expanded);});
- mainNav.addEventListener("click",event=>{if(event.target.closest("a")){mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Abrir menú");}});
-}
-const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
-</script>
+
 </body></html>
