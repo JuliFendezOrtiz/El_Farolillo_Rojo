@@ -19,7 +19,7 @@ class ImporterTests(unittest.TestCase):
 
         class Response(BytesIO):
             def __init__(self):
-                super().__init__(b"\\xff\\xd8\\xff" + b"image-data")
+                super().__init__(bytes((255, 216, 255)) + b"image-data")
                 self.headers = Message()
                 self.headers["Content-Type"] = "image/jpeg"
             def __enter__(self):
@@ -33,7 +33,7 @@ class ImporterTests(unittest.TestCase):
             with patch.object(module.time, "sleep"):
                 module.download_image("https://elfarolillorojo.com/photo.jpg", target)
             self.assertTrue(target.is_file())
-            self.assertTrue(target.read_bytes().startswith(b"\\xff\\xd8\\xff"))
+            self.assertTrue(target.read_bytes().startswith(bytes((255, 216, 255))))
         self.assertEqual(mocked.call_count, 2)
 
     @patch.object(module.urllib.request, "urlopen")
