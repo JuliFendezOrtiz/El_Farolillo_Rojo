@@ -123,3 +123,68 @@
 @media(max-width:900px){.community-telegram-hero .community-hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.community-telegram-hero .community-hero-inner{padding:22px}.community-telegram-hero h1{font-size:clamp(40px,5vw,55px)}}
 @media(max-width:640px){.community-telegram-hero{padding:38px 0 45px}.community-telegram-hero .community-hero-layout{grid-template-columns:1fr;gap:26px}.community-telegram-hero .community-hero-inner{padding:21px 18px}.community-telegram-hero h1{font-size:48px}.telegram-hero-art{width:calc(100% - 10px);margin:0 5px;transform:rotate(.5deg);box-shadow:5px 5px 0 #171717,8px 8px 0 #ffe45c}.telegram-art-caption{right:9px;bottom:9px;font-size:10px;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.telegram-hero-art{transition:none}}
+
+
+/* Issue #120: Instagram compacto con acabado de viñeta. */
+.instagram-column{
+  position:relative;
+  border:2px solid #171717;
+  border-radius:3px;
+  background-color:#fffdf3;
+  background-image:radial-gradient(#171717 0.65px,transparent 0.65px);
+  background-size:9px 9px;
+  box-shadow:6px 6px 0 #171717,9px 9px 0 #ffe45c;
+}
+.instagram-column .social-heading{
+  position:relative;
+  border-bottom:2px solid #171717;
+  padding-bottom:15px;
+}
+.instagram-column .social-heading:after{
+  content:"¡EN INSTAGRAM!";
+  margin-left:auto;
+  align-self:center;
+  padding:7px 9px;
+  border:2px solid #171717;
+  background:#ffe45c;
+  color:#171717;
+  box-shadow:2px 2px 0 #171717;
+  transform:rotate(3deg);
+  font:800 9px/1 var(--display);
+  letter-spacing:.5px;
+  white-space:nowrap;
+}
+.instagram-column .social-feed{
+  min-height:0;
+  padding:12px 0 0;
+}
+.instagram-column .social-feed iframe{
+  display:block;
+  height:460px!important;
+  min-height:0;
+  background:#fff;
+  border:2px solid #171717;
+  box-shadow:3px 3px 0 rgba(23,23,23,.18);
+}
+.instagram-column .feed-loading{
+  border:1px solid #171717;
+  background:#fff;
+  color:#333;
+  box-shadow:2px 2px 0 #ffe45c;
+}
+.instagram-column .feed-fallback{
+  margin-top:10px;
+  padding:13px 15px;
+  border:2px solid #171717;
+  background:#d9232e;
+  color:#fff;
+  box-shadow:3px 3px 0 #171717;
+  font:800 11px/1.35 var(--display);
+  letter-spacing:.3px;
+}
+.instagram-column .feed-fallback span{color:#ffe45c;font-size:16px}
+@media(max-width:640px){
+  .instagram-column{box-shadow:4px 4px 0 #171717,6px 6px 0 #ffe45c}
+  .instagram-column .social-heading:after{font-size:8px;padding:6px}
+  .instagram-column .social-feed iframe{height:420px!important}
+}

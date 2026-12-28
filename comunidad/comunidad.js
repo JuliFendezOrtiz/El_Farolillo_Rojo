@@ -86,6 +86,6 @@
     url: "https://www.instagram.com/farolillo_rouge/embed",
     title: "Perfil de Instagram de El Farolillo Rojo",
     timeoutMessage: "Instagram no ha permitido cargar la vista previa. Puedes consultar las publicaciones directamente en nuestro perfil.",
-    height: 620
+    height: 460
   });
 })();
