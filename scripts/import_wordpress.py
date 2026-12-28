@@ -68,22 +68,35 @@ class ImageCollector(HTMLParser):
         super().__init__(convert_charrefs=False)
         self.urls = set()
         self.media_ids = set()
+
+    @staticmethod
+    def _srcset_urls(value):
+        # WordPress image URLs do not contain unescaped commas in their paths.
+        for item in (value or "").split(","):
+            candidate = item.strip().split()
+            if candidate:
+                yield html.unescape(candidate[0])
+
     def handle_starttag(self, tag, attrs):
-        values = dict(attrs)
+        self._collect(tag, attrs)
+
+    def handle_startendtag(self, tag, attrs):
+        self._collect(tag, attrs)
+
+    def _collect(self, tag, attrs):
         if tag.lower() != "img":
             return
+        values = {name.lower(): value for name, value in attrs if value is not None}
         for class_name in values.get("class", "").split():
-            match = re.fullmatch(r"wp-image-(\d+)", class_name)
+            match = re.fullmatch(r"wp-image-(\\d+)", class_name)
             if match:
                 self.media_ids.add(match.group(1))
         for key in ("src", "data-src", "data-lazy-src"):
-            value = values.get(key)
-            if value and value.startswith("https://"):
+            value = html.unescape(values.get(key, "")).strip()
+            if value.startswith("https://"):
                 self.urls.add(value)
         for key in ("srcset", "data-srcset"):
-            value = values.get(key, "")
-            for item in value.split(","):
-                candidate = item.strip().split(" ")[0]
+            for candidate in self._srcset_urls(values.get(key, "")):
                 if candidate.startswith("https://"):
                     self.urls.add(candidate)
 
@@ -111,29 +124,74 @@ def replace_media_urls(content, mapping):
     return content
 
 def normalize_local_asset_paths(content):
-    """Normalize WordPress absolute and legacy relative local asset paths."""
+    """Normalize every local asset URL in HTML attributes, including each srcset candidate."""
     content = html.unescape(content or "")
 
     def normalize_url(raw):
-        if raw.startswith("/assets/") or re.match(r"^(?:\.\./)+assets/", raw):
+        raw = raw.strip()
+        if raw.startswith("/assets/") or re.match(r"^(?:\\.\\./)+assets/", raw):
             return "../../assets/" + raw.split("assets/", 1)[1]
         return raw
 
-    def normalize_attribute(match):
-        name, quote, value = match.groups()
-        if name.lower() == "srcset":
-            candidates = []
-            for candidate in value.split(","):
-                parts = candidate.strip().split()
-                if parts:
-                    parts[0] = normalize_url(parts[0])
-                    candidates.append(" ".join(parts))
-            value = ", ".join(candidates)
-        else:
-            value = normalize_url(value)
-        return name + "=" + quote + value + quote
+    class AttributeNormalizer(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.parts = []
 
-    return re.sub(r"""\b(src|href|poster|srcset)=(["'])(.*?)\2""", normalize_attribute, content, flags=re.I)
+        def _tag(self, tag, attrs, closing=False):
+            if closing:
+                self.parts.append(f"</{tag}>")
+                return
+            rendered = []
+            for name, value in attrs:
+                if value is None:
+                    rendered.append(name)
+                    continue
+                if name.lower() == "srcset":
+                    candidates = []
+                    for item in value.split(","):
+                        fields = item.strip().split()
+                        if fields:
+                            fields[0] = normalize_url(fields[0])
+                            candidates.append(" ".join(fields))
+                    value = ", ".join(candidates)
+                elif name.lower() in {"src", "href", "poster"}:
+                    value = normalize_url(value)
+                rendered.append(name + '="' + html.escape(value, quote=True) + '"')
+            self.parts.append("<" + tag + (" " + " ".join(rendered) if rendered else "") + ">")
+
+        def handle_starttag(self, tag, attrs):
+            self._tag(tag, attrs)
+
+        def handle_startendtag(self, tag, attrs):
+            self._tag(tag, attrs)
+            self.parts[-1] = self.parts[-1][:-1] + " />"
+
+        def handle_endtag(self, tag):
+            self._tag(tag, (), closing=True)
+
+        def handle_data(self, data):
+            self.parts.append(data)
+
+        def handle_entityref(self, name):
+            self.parts.append("&" + name + ";")
+
+        def handle_charref(self, name):
+            self.parts.append("&#" + name + ";")
+
+        def handle_comment(self, data):
+            self.parts.append("<!--" + data + "-->")
+
+        def handle_decl(self, decl):
+            self.parts.append("<!" + decl + ">")
+
+        def unknown_decl(self, data):
+            self.parts.append("<![" + data + "]>")
+
+    parser = AttributeNormalizer()
+    parser.feed(content)
+    parser.close()
+    return "".join(parser.parts)
 
 def localize_internal_links(content, permalink_to_slug):
     def replace(match):
