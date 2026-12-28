@@ -113,21 +113,27 @@ def replace_media_urls(content, mapping):
 def normalize_local_asset_paths(content):
     """Normalize WordPress absolute and legacy relative local asset paths."""
     content = html.unescape(content or "")
-    # Generated article pages live at /noticias/<slug>/, so local assets
-    # must resolve from that directory rather than from the domain root.
-    content = re.sub(
-        r'(?P<prefix>(?:src|href|poster|srcset)=["\'])/assets/',
-        r'\g<prefix>../../assets/',
-        content,
-        flags=re.I,
-    )
-    content = re.sub(
-        r'(?P<prefix>(?:src|href|poster|srcset)=["\'])(?:\.\./)+assets/',
-        r'\g<prefix>../../assets/',
-        content,
-        flags=re.I,
-    )
-    return content
+
+    def normalize_url(raw):
+        if raw.startswith("/assets/") or re.match(r"^(?:\.\./)+assets/", raw):
+            return "../../assets/" + raw.split("assets/", 1)[1]
+        return raw
+
+    def normalize_attribute(match):
+        name, quote, value = match.groups()
+        if name.lower() == "srcset":
+            candidates = []
+            for candidate in value.split(","):
+                parts = candidate.strip().split()
+                if parts:
+                    parts[0] = normalize_url(parts[0])
+                    candidates.append(" ".join(parts))
+            value = ", ".join(candidates)
+        else:
+            value = normalize_url(value)
+        return name + "=" + quote + value + quote
+
+    return re.sub(r"""\b(src|href|poster|srcset)=(["'])(.*?)\2""", normalize_attribute, content, flags=re.I)
 
 def localize_internal_links(content, permalink_to_slug):
     def replace(match):
