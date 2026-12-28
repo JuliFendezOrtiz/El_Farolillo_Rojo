@@ -63,11 +63,11 @@ def download_image(url, target):
                 if not data or len(data) > MAX_IMAGE_BYTES:
                     raise ValueError(f"Empty or oversized image: {url}")
             signatures = (
-                data.startswith(b"\\xff\\xd8\\xff"),
-                data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"),
-                data.startswith((b"GIF87a", b"GIF89a")),
-                data[:4] == b"RIFF" and data[8:12] == b"WEBP",
-                data[4:12] == b"ftypavif" or data[4:12] == b"ftypavis",
+                data[:3] == bytes((255, 216, 255)),
+                data[:8] == bytes((137, 80, 78, 71, 13, 10, 26, 10)),
+                data[:6] in (bytes((71, 73, 70, 56, 55, 97)), bytes((71, 73, 70, 56, 57, 97))),
+                data[:4] == bytes((82, 73, 70, 70)) and data[8:12] == b"WEBP",
+                data[4:12] in (b"ftypavif", b"ftypavis"),
             )
             if not any(signatures):
                 raise ValueError(f"Image signature does not match an allowed format: {url}")
@@ -107,8 +107,7 @@ class ImageCollector(HTMLParser):
             return
         values = {name.lower(): value for name, value in attrs if value is not None}
         for class_name in values.get("class", "").split():
-            match = re.fullmatch(r"wp-image-(\\d+)", class_name)
-            if match:
+            if class_name.startswith("wp-image-") and class_name[9:].isdigit():
                 self.media_ids.add(class_name[9:])
         for key in ("src", "data-src", "data-lazy-src"):
             value = html.unescape(values.get(key, "")).strip()
@@ -148,8 +147,12 @@ def normalize_local_asset_paths(content):
 
     def normalize_url(raw):
         raw = raw.strip()
-        if raw.startswith("/assets/") or re.match(r"^(?:\\.\\./)+assets/", raw):
-            return "../../assets/" + raw.split("assets/", 1)[1]
+        if raw.startswith("/assets/"):
+            return "../../assets/" + raw[len("/assets/"):]
+        if raw.startswith("../") and "assets/" in raw:
+            prefix, remainder = raw.split("assets/", 1)
+            if prefix and all(part == ".." for part in prefix.rstrip("/").split("/")):
+                return "../../assets/" + remainder
         return raw
 
     class AttributeNormalizer(HTMLParser):
