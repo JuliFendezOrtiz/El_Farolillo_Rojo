@@ -26,7 +26,7 @@
    * de bloqueo o una respuesta vacía). Conservamos siempre un enlace directo y
    * mostramos un fallback temporizado, sin depender de JavaScript remoto.
    */
-  function mountSocialEmbed({ selector, url, title, timeoutMessage, timeoutMs = 9000 }) {
+  function mountSocialEmbed({ selector, url, title, timeoutMessage, timeoutMs = 9000, height = 500 }) {
     const container = document.querySelector(selector);
     if (!container) return;
 
@@ -39,8 +39,10 @@
     frame.src = url;
     frame.setAttribute("allowtransparency", "true");
     frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-forms");
+    frame.style.display = "block";
     frame.style.width = "100%";
-    frame.style.height = "500px";
+    frame.style.maxWidth = "100%";
+    frame.style.height = `${height}px`;
     frame.style.border = "0";
 
     let settled = false;
@@ -83,6 +85,7 @@
     selector: ".instagram-feed",
     url: "https://www.instagram.com/farolillo_rouge/embed",
     title: "Perfil de Instagram de El Farolillo Rojo",
-    timeoutMessage: "Instagram no ha permitido cargar la vista previa. Puedes consultar las publicaciones directamente en nuestro perfil."
+    timeoutMessage: "Instagram no ha permitido cargar la vista previa. Puedes consultar las publicaciones directamente en nuestro perfil.",
+    height: 620
   });
 })();
