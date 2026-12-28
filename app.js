@@ -25,24 +25,34 @@ function renderFeatured(post) {
     '<span class="comic-image-wrap">'+(post.featured_image?'<img class="comic-image" src="'+escapeHTML(sitePath(post.featured_image))+'" alt="" fetchpriority="high" decoding="async">':'<span class="comic-image comic-placeholder"></span>')+'</span>'+
     '<span class="comic-caption"><span class="comic-title">'+escapeHTML(titleOf(post))+'</span></span></a>';
 }
-function renderLatestStories(posts) {
-  const stories=posts.slice(1);
-  $("#articles-grid").innerHTML=stories.map(post=>
-    '<a class="lead-story" href="'+escapeHTML(articleUrl(post))+'" aria-label="'+escapeHTML(titleOf(post))+'">'+
-    '<span class="lead-story-image-wrap">'+(post.featured_image?'<img class="lead-story-image" src="'+escapeHTML(sitePath(post.featured_image))+'" alt="" loading="lazy" decoding="async">':'<span class="lead-story-image lead-story-placeholder"></span>')+'</span>'+
-    '<span class="lead-story-copy"><span class="lead-story-title">'+escapeHTML(titleOf(post))+'</span></span></a>'
-  ).join("")||'<p class="empty-message">Todavía no hay más artículos publicados.</p>';
+const NEWS_PAGE_SIZE=10;
+let allLatestStories=[];
+let visibleLatestStories=0;
+function renderLatestStories() {
+  const stories=allLatestStories.slice(0,visibleLatestStories);
+  $("#articles-grid").innerHTML=stories.map(articleCard).join("")||'<p class="empty-message">Todavía no hay más artículos publicados.</p>';
+  const button=$("#load-more");
+  const hasMore=visibleLatestStories<allLatestStories.length;
+  button.hidden=!hasMore;
+  button.disabled=!hasMore;
+}
+function loadMoreStories() {
+  if(visibleLatestStories>=allLatestStories.length) return;
+  visibleLatestStories=Math.min(visibleLatestStories+NEWS_PAGE_SIZE,allLatestStories.length);
+  renderLatestStories();
 }
 async function loadArticles() {
   const button=$("#load-more"), status=$("#articles-status");
+  button.addEventListener("click",loadMoreStories);
   try {
     const response=await fetch(sitePath("content/posts.json"),{cache:"no-store"});
     if(!response.ok) throw new Error("No se pudo leer el catálogo local.");
     const posts=await response.json();
     if(!Array.isArray(posts)||!posts.length) throw new Error("No hay artículos importados todavía.");
-    renderTicker(posts); renderFeatured(posts[0]); renderLatestStories(posts);
-    $("#articles-grid").innerHTML=posts.map(articleCard).join("")||'<p class="empty-message">Todavía no hay más artículos publicados.</p>';
-    button.hidden=true;
+    renderTicker(posts); renderFeatured(posts[0]);
+    allLatestStories=posts.slice(1);
+    visibleLatestStories=Math.min(NEWS_PAGE_SIZE,allLatestStories.length);
+    renderLatestStories();
     $("#content-updated").textContent="Contenido sincronizado desde el repositorio";
     status.textContent="";
   } catch(error) {

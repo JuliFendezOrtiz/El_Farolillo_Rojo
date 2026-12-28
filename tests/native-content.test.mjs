@@ -16,9 +16,9 @@ test("home article cards display only the article title while keeping the articl
   const app = readFileSync(join(root, "app.js"), "utf8");
   const card = app.split("function articleCard(post) {")[1]?.split("\n}")[0];
   const featured = app.split("function renderFeatured(post) {")[1]?.split("\n}")[0];
-  const latest = app.split("function renderLatestStories(posts) {")[1]?.split("\n}")[0];
+  const latest = app.split("function renderLatestStories() {")[1]?.split("\n}")[0];
   assert.ok(card && featured && latest, "All home article renderers must exist");
-  for (const renderer of [card, featured, latest]) {
+  for (const renderer of [card, featured]) {
     assert.match(renderer, /titleOf\(post\)/, "Each article renderer must show its title");
     assert.match(renderer, /articleUrl\(post\)/, "Each article title must link to its article");
     assert.doesNotMatch(renderer, /excerptOf\(post\)|categoryOf\(post\)|dateLabel\(post\.date\)|Leer más|LEER ARTÍCULO/, "Home article renderers must not show additional article text");
@@ -88,4 +88,16 @@ test("all published article pages use the same rendered shell and catalogue entr
     assert.match(page, /class="menu-toggle"/);
     assert.match(page, /class="newsletter-band"/);
   }
+});
+
+
+test("home excludes the featured story and progressively reveals latest stories in batches of ten", () => {
+  const app = readFileSync(join(root, "app.js"), "utf8");
+  assert.match(app, /const NEWS_PAGE_SIZE\s*=\s*10/);
+  assert.match(app, /allLatestStories=posts\.slice\(1\)/, "The hero article must be excluded from latest stories");
+  assert.match(app, /visibleLatestStories=Math\.min\(NEWS_PAGE_SIZE,allLatestStories\.length\)/, "Only the first ten latest stories should be visible initially");
+  assert.match(app, /visibleLatestStories=Math\.min\(visibleLatestStories\+NEWS_PAGE_SIZE,allLatestStories\.length\)/, "Each click must reveal at most ten further stories");
+  assert.match(app, /button\.hidden=!hasMore/, "The load-more button must disappear when all stories are visible");
+  assert.match(app, /button\.addEventListener\("click",loadMoreStories\)/);
+  assert.doesNotMatch(app, /articles-grid"\)\.innerHTML=posts\.map\(articleCard\)/, "The full catalogue must not overwrite the paginated list");
 });
