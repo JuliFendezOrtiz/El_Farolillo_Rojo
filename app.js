@@ -25,7 +25,7 @@ function renderFeatured(post) {
     '<span class="comic-image-wrap">'+(post.featured_image?'<img class="comic-image" src="'+escapeHTML(sitePath(post.featured_image))+'" alt="" fetchpriority="high" decoding="async">':'<span class="comic-image comic-placeholder"></span>')+'</span>'+
     '<span class="comic-caption"><span class="comic-title">'+escapeHTML(titleOf(post))+'</span></span></a>';
 }
-const NEWS_PAGE_SIZE=10;
+const NEWS_PAGE_SIZE=9;
 let allLatestStories=[];
 let visibleLatestStories=0;
 function renderLatestStories() {

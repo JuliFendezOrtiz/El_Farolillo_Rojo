@@ -91,9 +91,9 @@ test("all published article pages use the same rendered shell and catalogue entr
 });
 
 
-test("home excludes the featured story and progressively reveals latest stories in batches of ten", () => {
+test("home excludes the featured story and progressively reveals latest stories in batches of nine", () => {
   const app = readFileSync(join(root, "app.js"), "utf8");
-  assert.match(app, /const NEWS_PAGE_SIZE\s*=\s*10/);
+  assert.match(app, /const NEWS_PAGE_SIZE\s*=\s*9/);
   assert.match(app, /allLatestStories=posts\.slice\(1\)/, "The hero article must be excluded from latest stories");
   assert.match(app, /visibleLatestStories=Math\.min\(NEWS_PAGE_SIZE,allLatestStories\.length\)/, "Only the first ten latest stories should be visible initially");
   assert.match(app, /visibleLatestStories=Math\.min\(visibleLatestStories\+NEWS_PAGE_SIZE,allLatestStories\.length\)/, "Each click must reveal at most ten further stories");
