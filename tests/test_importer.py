@@ -56,7 +56,15 @@ class ImporterTests(unittest.TestCase):
         markup = '<img srcset="/assets/posts/1/a.webp 300w, /assets/posts/1/b.webp 768w, ../../../assets/posts/1/c.webp 1200w">'
         normalized = module.normalize_local_asset_paths(markup)
         self.assertIn('srcset="../../assets/posts/1/a.webp 300w, ../../assets/posts/1/b.webp 768w, ../../assets/posts/1/c.webp 1200w"', normalized)
-        self.assertNotIn('/assets/posts/1/', normalized)
+        self.assertNotRegex(normalized, r'(?<!\\.\\./)/assets/posts/1/')
+
+    def test_normalizer_handles_single_quotes_reordered_attributes_and_srcset(self):
+        markup = "<img alt='photo' SRCSET='/assets/a.webp 300w, ../../../assets/b.webp 768w' src='/assets/main.webp'>"
+        normalized = module.normalize_local_asset_paths(markup)
+        self.assertIn('../../assets/a.webp 300w', normalized)
+        self.assertIn('../../assets/b.webp 768w', normalized)
+        self.assertIn('src="../../assets/main.webp"', normalized)
+        self.assertNotRegex(normalized, r'(?<!\\.\\./)/assets/')
 
     def test_normalize_local_asset_paths_decodes_entities_and_normalizes_old_prefixes(self):
         markup = '<img src="&#x2F;assets/posts/1/a.webp"><img src="../../../assets/posts/1/b.webp">'
