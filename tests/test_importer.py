@@ -105,7 +105,8 @@ class ImporterTests(unittest.TestCase):
         markup = '<img srcset="/assets/posts/1/a.webp 300w, /assets/posts/1/b.webp 768w, ../../../assets/posts/1/c.webp 1200w">'
         normalized = module.normalize_local_asset_paths(markup)
         self.assertIn('srcset="../../assets/posts/1/a.webp 300w, ../../assets/posts/1/b.webp 768w, ../../assets/posts/1/c.webp 1200w"', normalized)
-        self.assertNotRegex(normalized, r'(?<!\\.\\./)/assets/posts/1/')
+        candidates = [part.strip().split()[0] for part in normalized.split(",")]
+        self.assertTrue(all(not path.startswith("/assets/") for path in candidates))
 
     def test_normalizer_handles_single_quotes_reordered_attributes_and_srcset(self):
         markup = "<img alt='photo' SRCSET='/assets/a.webp 300w, ../../../assets/b.webp 768w' src='/assets/main.webp'>"
