@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import the latest three WordPress articles and publish them as native static pages."""
+"""Import latest WordPress articles and republish every catalogue entry through one template."""
 import html
 import json
 import re
@@ -157,9 +157,10 @@ def write_atomic(path, data):
 def main():
     if not TEMPLATE.exists():
         raise RuntimeError(f"Article template missing: {TEMPLATE}")
-    summaries = get_json(WP + "/wp-json/wp/v2/posts?per_page=3&orderby=date&order=desc&_embed=1")
-    if not isinstance(summaries, list) or len(summaries) != 3:
-        raise RuntimeError(f"Expected exactly 3 latest posts, received {len(summaries) if isinstance(summaries, list) else 'invalid response'}")
+    # Import up to 100 newest posts. Existing catalogue entries are merged below.
+    summaries = get_json(WP + "/wp-json/wp/v2/posts?per_page=100&orderby=date&order=desc&_embed=1")
+    if not isinstance(summaries, list):
+        raise RuntimeError("WordPress posts endpoint returned an invalid response")
     details = [get_json(WP + f"/wp-json/wp/v2/posts/{int(item['id'])}?_embed=1") for item in summaries]
     permalink_to_slug = {}
     for post in details:
@@ -168,8 +169,10 @@ def main():
             raise RuntimeError(f"Post {post.get('id')} has no safe slug")
         permalink_to_slug[(post.get("link") or "").rstrip("/")] = slug
 
-    catalog = []
+    existing_catalog = json.loads(CATALOG.read_text(encoding="utf-8")) if CATALOG.exists() else []
+    catalog_by_slug = {item["slug"]: item for item in existing_catalog if item.get("slug")}
     generated_pages = []
+    imported_ids = []
     image_count = 0
     for post in details:
         post_id = int(post["id"])
@@ -204,12 +207,24 @@ def main():
         page_path = ROOT / "noticias" / slug / "index.html"
         write_atomic(page_path, page)
         generated_pages.append(page_path.relative_to(ROOT).as_posix())
-        catalog.append({key: record[key] for key in ("id", "slug", "title", "excerpt", "date", "modified", "author", "categories", "featured_image")})
+        catalog_by_slug[slug] = {key: record[key] for key in ("id", "slug", "title", "excerpt", "date", "modified", "author", "categories", "featured_image")}
+        imported_ids.append(post_id)
 
-    catalog.sort(key=lambda item: item.get("date") or "", reverse=True)
+    catalog = sorted(catalog_by_slug.values(), key=lambda item: item.get("date") or "", reverse=True)
     write_atomic(CATALOG, json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
-    manifest = {"posts_seen": len(details), "post_ids": [p["id"] for p in catalog], "slugs": [p["slug"] for p in catalog],
-                "generated_pages": generated_pages, "images_downloaded": image_count}
+    # Render every catalogue entry, including manually authored posts, with the same template.
+    all_pages = []
+    for item in catalog:
+        page_path = ROOT / "noticias" / item["slug"] / "index.html"
+        record_path = CONTENT / f"{item['slug']}.json"
+        if not record_path.is_file():
+            raise RuntimeError(f"Article record missing for catalogue entry: {item['slug']}")
+        record = json.loads(record_path.read_text(encoding="utf-8"))
+        page = render_article(TEMPLATE.read_text(encoding="utf-8"), record)
+        write_atomic(page_path, page)
+        all_pages.append(page_path.relative_to(ROOT).as_posix())
+    manifest = {"posts_seen": len(catalog), "post_ids": [p["id"] for p in catalog], "slugs": [p["slug"] for p in catalog],
+                "generated_pages": all_pages, "imported_ids": imported_ids, "images_downloaded": image_count}
     write_atomic(ROOT / "content" / "sync-manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(manifest, ensure_ascii=False))
     return 0
