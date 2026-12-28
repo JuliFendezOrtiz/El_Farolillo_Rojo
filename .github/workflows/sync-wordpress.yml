@@ -67,9 +67,6 @@ jobs:
         if: steps.schedule.outputs.run == 'true' || github.event_name != 'schedule'
         run: python scripts/validate_native_content.py
 
-        if: steps.schedule.outputs.run == 'true' || github.event_name != 'schedule'
-        run: python scripts/validate_native_content.py
-
       - name: Commit only when content changed
         if: steps.schedule.outputs.run == 'true' || github.event_name != 'schedule'
         env:
