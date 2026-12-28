@@ -41,17 +41,15 @@ class ResourceParser(HTMLParser):
         tag = tag.lower()
         self.tags.add(tag)
         values = {name.lower(): value for name, value in attrs if value is not None}
-        if tag in {"img", "source"}:
-            for name in ("src", "poster"):
-                if values.get(name):
-                    self.resources.append((tag, name, values[name]))
-            if values.get("srcset"):
-                for item in values["srcset"].split(","):
+        for name in ("src", "href", "poster", "data-src", "data-lazy-src"):
+            if values.get(name):
+                self.resources.append((tag, name, values[name]))
+        for name in ("srcset", "data-srcset"):
+            if values.get(name):
+                for item in values[name].split(","):
                     fields = item.strip().split()
                     if fields:
-                        self.resources.append((tag, "srcset", fields[0]))
-        if tag == "video" and values.get("poster"):
-            self.resources.append((tag, "poster", values["poster"]))
+                        self.resources.append((tag, name, fields[0]))
 
 
 def validate():
