@@ -40,6 +40,18 @@ class ImporterTests(unittest.TestCase):
         self.assertIn('srcset="../../assets/posts/16946/legacy.webp 1x"', page)
         self.assertNotIn('src="/assets/', page)
 
+    def test_render_article_normalizes_featured_image_absolute_asset_path(self):
+        template = (Path(__file__).parents[1] / "templates" / "article.html").read_text(encoding="utf-8")
+        record = {
+            "title": "Test", "excerpt": "<p>Excerpt</p>", "categories": [{"name": "Actualidad"}],
+            "date": "2026-12-21", "author": "El Farolillo Rojo",
+            "featured_image": "/assets/posts/16946/featured.webp", "featured_media_id": 16947,
+            "content": "<p>Body</p>"
+        }
+        page = module.render_article(template, record)
+        self.assertIn('src="../../assets/posts/16946/featured.webp"', page)
+        self.assertNotIn('src="/assets/posts/16946/featured.webp"', page)
+
     def test_normalize_local_asset_paths_decodes_entities_and_normalizes_old_prefixes(self):
         markup = '<img src="&#x2F;assets/posts/1/a.webp"><img src="../../../assets/posts/1/b.webp">'
         normalized = module.normalize_local_asset_paths(markup)
