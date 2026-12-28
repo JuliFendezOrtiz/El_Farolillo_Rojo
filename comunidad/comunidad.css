@@ -100,3 +100,8 @@
 .telegram-message p .telegram-video-link{display:block;color:#168acb;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;margin-top:3px}
 .telegram-preview .telegram-message{color:#273640}
 @media(prefers-reduced-motion:reduce){.telegram-preview{transition:none}}
+
+
+/* Imagen de cabecera solicitada para la conversación de Telegram (#105). */
+.telegram-chat-header-image{display:block;width:min(100%,374px);height:auto;aspect-ratio:374/57;object-fit:contain;object-position:left center;margin:0 0 22px;border-radius:4px}
+@media(max-width:640px){.telegram-chat-header-image{margin-bottom:18px}}
