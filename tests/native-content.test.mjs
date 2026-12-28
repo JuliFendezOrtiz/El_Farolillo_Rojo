@@ -89,3 +89,15 @@ test("all published article pages use the same rendered shell and catalogue entr
     assert.match(page, /class="newsletter-band"/);
   }
 });
+
+
+test("home excludes the featured story and progressively reveals latest stories in batches of ten", () => {
+  const app = readFileSync(join(root, "app.js"), "utf8");
+  assert.match(app, /const NEWS_PAGE_SIZE\s*=\s*10/);
+  assert.match(app, /allLatestStories=posts\.slice\(1\)/, "The hero article must be excluded from latest stories");
+  assert.match(app, /visibleLatestStories=Math\.min\(NEWS_PAGE_SIZE,allLatestStories\.length\)/, "Only the first ten latest stories should be visible initially");
+  assert.match(app, /visibleLatestStories=Math\.min\(visibleLatestStories\+NEWS_PAGE_SIZE,allLatestStories\.length\)/, "Each click must reveal at most ten further stories");
+  assert.match(app, /button\.hidden=!hasMore/, "The load-more button must disappear when all stories are visible");
+  assert.match(app, /button\.addEventListener\("click",loadMoreStories\)/);
+  assert.doesNotMatch(app, /articles-grid"\)\.innerHTML=posts\.map\(articleCard\)/, "The full catalogue must not overwrite the paginated list");
+});
