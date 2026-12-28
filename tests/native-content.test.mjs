@@ -12,6 +12,19 @@ test("home reads the local catalogue and uses local article routes", () => {
   assert.doesNotMatch(app, /wp-json\/wp\/v2/);
 });
 
+test("home article cards display only the article title while keeping the article link", () => {
+  const app = readFileSync(join(root, "app.js"), "utf8");
+  const card = app.split("function articleCard(post) {")[1]?.split("\n}")[0];
+  const featured = app.split("function renderFeatured(post) {")[1]?.split("\n}")[0];
+  const latest = app.split("function renderLatestStories(posts) {")[1]?.split("\n}")[0];
+  assert.ok(card && featured && latest, "All home article renderers must exist");
+  for (const renderer of [card, featured, latest]) {
+    assert.match(renderer, /titleOf\(post\)/, "Each article renderer must show its title");
+    assert.match(renderer, /articleUrl\(post\)/, "Each article title must link to its article");
+    assert.doesNotMatch(renderer, /excerptOf\(post\)|categoryOf\(post\)|dateLabel\(post\.date\)|Leer más|LEER ARTÍCULO/, "Home article renderers must not show additional article text");
+  }
+});
+
 test("shared article template defines the fixed editorial blocks in order", () => {
   const template = readFileSync(join(root, "templates/article.html"), "utf8");
   // Scope this contract to the visible article header/body. The document <head>
