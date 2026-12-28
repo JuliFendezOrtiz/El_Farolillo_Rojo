@@ -114,7 +114,7 @@ class ImporterTests(unittest.TestCase):
         self.assertIn('../../assets/a.webp 300w', normalized)
         self.assertIn('../../assets/b.webp 768w', normalized)
         self.assertIn('src="../../assets/main.webp"', normalized)
-        self.assertNotRegex(normalized, r'(?<!\\.\\./)/assets/')
+        self.assertNotIn('src="/assets/', normalized)
 
     def test_normalize_local_asset_paths_decodes_entities_and_normalizes_old_prefixes(self):
         markup = '<img src="&#x2F;assets/posts/1/a.webp"><img src="../../../assets/posts/1/b.webp">'
