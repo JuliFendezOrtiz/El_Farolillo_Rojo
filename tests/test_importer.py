@@ -27,6 +27,19 @@ class ImporterTests(unittest.TestCase):
         self.assertIn('src="/assets/photo.webp"', result)
         self.assertIn('src="https://www.youtube.com/embed/BZPb1fiN3-E?feature=oembed"', result)
 
+    def test_render_article_converts_root_absolute_asset_paths(self):
+        template = (Path(__file__).parents[1] / "templates" / "article.html").read_text(encoding="utf-8")
+        record = {
+            "title": "Test", "excerpt": "<p>Excerpt</p>", "categories": [{"name": "Actualidad"}],
+            "date": "2026-12-21", "author": "El Farolillo Rojo",
+            "featured_image": "/assets/posts/1/featured.webp", "featured_media_id": 16947,
+            "content": '<img src="/assets/posts/16946/legacy.webp" srcset="/assets/posts/16946/legacy.webp 1x">'
+        }
+        page = module.render_article(template, record)
+        self.assertIn('src="../../assets/posts/16946/legacy.webp"', page)
+        self.assertIn('srcset="../../assets/posts/16946/legacy.webp 1x"', page)
+        self.assertNotIn('src="/assets/', page)
+
     def test_render_article_hides_featured_image_when_body_uses_same_attachment(self):
         template = (Path(__file__).parents[1] / "templates" / "article.html").read_text(encoding="utf-8")
         record = {
