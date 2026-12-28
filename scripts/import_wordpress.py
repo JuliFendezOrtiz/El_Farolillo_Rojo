@@ -148,8 +148,11 @@ def render_article(template, record):
     date = html.escape((record.get("date") or "")[:10])
     author = html.escape(record.get("author") or "El Farolillo Rojo")
     featured_src = record.get("featured_image", "")
-    if featured_src.startswith("/assets/"):
-        featured_src = "../../" + featured_src.lstrip("/")
+    if featured_src:
+        featured_src = normalize_local_asset_paths(
+            '<img src="' + html.escape(featured_src, quote=True) + '">'>
+        )
+        featured_src = re.search(r'src="([^"]*)"', featured_src).group(1)
     article_content = normalize_local_asset_paths(record.get("content", ""))
     show_featured = featured_src and not featured_media_in_content(
         article_content, record.get("featured_media_id")
