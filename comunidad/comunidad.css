@@ -105,3 +105,25 @@
 /* Imagen de cabecera solicitada para la conversación de Telegram (#105). */
 .telegram-chat-header-image{display:block;width:min(100%,374px);height:auto;aspect-ratio:374/57;object-fit:contain;object-position:left center;margin:0 0 22px;border-radius:4px}
 @media(max-width:640px){.telegram-chat-header-image{margin-bottom:18px}}
+
+
+/* Issue #105: hero blanco con ilustración y acabado de cómic. */
+.community-telegram-hero{background:#fff;color:#171717;padding:58px 0 64px;border-bottom:3px solid #171717;box-shadow:0 4px 0 rgba(23,23,23,.1)}
+.community-telegram-hero:after{display:none}
+.community-telegram-hero .community-hero-layout{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(28px,5vw,68px)}
+.community-telegram-hero .community-hero-inner{background:#fff;position:relative;padding:clamp(20px,3vw,34px);border:2px solid #171717;box-shadow:6px 6px 0 #171717;border-radius:4px}
+.community-telegram-hero .community-hero-inner:before{content:"¡ÚNETE!";position:absolute;right:18px;top:-18px;padding:5px 12px;background:#ffe45c;border:2px solid #171717;box-shadow:2px 2px 0 #171717;transform:rotate(5deg);font:800 11px/1 var(--display);letter-spacing:1px}
+.community-telegram-hero .telegram-chat-header-image{margin:0 0 23px;max-width:100%}
+.community-telegram-hero .eyebrow{color:#d9232e}
+.community-telegram-hero h1{color:#171717;font-size:clamp(43px,5vw,68px);text-shadow:2px 2px 0 #ffe45c}
+.community-telegram-hero p{color:#454545}
+.community-telegram-hero .button{background:#171717;color:#fff;border:2px solid #171717;box-shadow:3px 3px 0 #d9232e}
+.telegram-hero-art{position:relative;display:block;min-width:0;background:#fff;border:3px solid #171717;border-radius:5px;overflow:hidden;box-shadow:8px 8px 0 #171717,12px 12px 0 #ffe45c;transform:rotate(1deg);text-decoration:none}
+.telegram-hero-art:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#171717 .75px,transparent .75px);background-size:9px 9px;opacity:.06;mix-blend-mode:multiply;z-index:1}
+.telegram-hero-art img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.telegram-art-caption{position:absolute;right:14px;bottom:14px;z-index:2;padding:10px 14px;background:#ffe45c;color:#171717;border:2px solid #171717;box-shadow:3px 3px 0 #171717;transform:rotate(-2deg);font:800 12px/1.2 var(--display);letter-spacing:.7px}
+.telegram-art-caption b{margin-left:8px;font-size:17px}
+.telegram-hero-art:hover{transform:rotate(0) translateY(-2px);box-shadow:9px 10px 0 #171717,13px 14px 0 #ffe45c}
+@media(max-width:900px){.community-telegram-hero .community-hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.community-telegram-hero .community-hero-inner{padding:22px}.community-telegram-hero h1{font-size:clamp(40px,5vw,55px)}}
+@media(max-width:640px){.community-telegram-hero{padding:38px 0 45px}.community-telegram-hero .community-hero-layout{grid-template-columns:1fr;gap:26px}.community-telegram-hero .community-hero-inner{padding:21px 18px}.community-telegram-hero h1{font-size:48px}.telegram-hero-art{width:calc(100% - 10px);margin:0 5px;transform:rotate(.5deg);box-shadow:5px 5px 0 #171717,8px 8px 0 #ffe45c}.telegram-art-caption{right:9px;bottom:9px;font-size:10px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.telegram-hero-art{transition:none}}
