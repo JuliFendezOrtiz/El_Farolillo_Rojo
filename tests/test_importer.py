@@ -17,6 +17,16 @@ class ImporterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.download_image("https://example.com/a.webp", Path("unused.webp"))
 
+    def test_image_collector_ignores_external_embeds(self):
+        markup = '<img src="https://elfarolillorojo.com/photo.webp"><iframe src="https://www.youtube.com/embed/BZPb1fiN3-E?feature=oembed"></iframe>'
+        self.assertEqual(module.image_urls(markup, ""), {"https://elfarolillorojo.com/photo.webp"})
+
+    def test_replace_media_urls_preserves_external_embeds(self):
+        markup = '<img src="https://elfarolillorojo.com/photo.webp"><iframe src="https://www.youtube.com/embed/BZPb1fiN3-E?feature=oembed"></iframe>'
+        result = module.replace_media_urls(markup, {"https://elfarolillorojo.com/photo.webp": "/assets/photo.webp"})
+        self.assertIn('src="/assets/photo.webp"', result)
+        self.assertIn('src="https://www.youtube.com/embed/BZPb1fiN3-E?feature=oembed"', result)
+
     def test_render_article_hides_featured_image_when_body_uses_same_attachment(self):
         template = (Path(__file__).parents[1] / "templates" / "article.html").read_text(encoding="utf-8")
         record = {
