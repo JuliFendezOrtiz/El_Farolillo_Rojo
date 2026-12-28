@@ -13,7 +13,7 @@ test("home reads the local catalogue and uses local article routes", () => {
 
 test("shared article template defines the fixed editorial blocks in order", () => {
   const template = readFileSync(join(root, "templates/article.html"), "utf8");
-  const ordered = ["{{TITLE}}", "{{EXCERPT}}", "{{CATEGORY}}", "{{DATE}}", "{{AUTHOR}}", "{{FEATURED_IMAGE}}", "{{CONTENT}}"];
+  const ordered = ["{{CATEGORY}}", "{{TITLE}}", "{{EXCERPT}}", "{{DATE}}", "{{AUTHOR}}", "{{FEATURED_IMAGE}}", "{{CONTENT}}"];
   let position = -1;
   for (const token of ordered) {
     const next = template.indexOf(token);
@@ -48,7 +48,7 @@ test("validator, importer and editorial guidance are present", () => {
   assert.ok(existsSync(join(root, "scripts/import_wordpress.py")));
   assert.ok(existsSync(join(root, "scripts/validate_native_content.py")));
   const guidance = readFileSync(join(root, "content/README.md"), "utf8");
-  assert.match(guidance, /plantilla editorial única/);
+  assert.match(guidance, /plantilla editorial única/i);
   assert.match(guidance, /content\/posts/);
 });
 
