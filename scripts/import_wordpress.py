@@ -111,13 +111,23 @@ def replace_media_urls(content, mapping):
     return content
 
 def normalize_local_asset_paths(content):
-    """Make root-relative local asset paths safe from nested /noticias/<slug>/ pages."""
-    return re.sub(
+    """Normalize WordPress absolute and legacy relative local asset paths."""
+    content = html.unescape(content or "")
+    # Generated article pages live at /noticias/<slug>/, so local assets
+    # must resolve from that directory rather than from the domain root.
+    content = re.sub(
         r'(?P<prefix>(?:src|href|poster|srcset)=["\'])/assets/',
         r'\g<prefix>../../assets/',
         content,
         flags=re.I,
     )
+    content = re.sub(
+        r'(?P<prefix>(?:src|href|poster|srcset)=["\'])(?:\.\./)+assets/',
+        r'\g<prefix>../../assets/',
+        content,
+        flags=re.I,
+    )
+    return content
 
 def localize_internal_links(content, permalink_to_slug):
     def replace(match):
@@ -153,8 +163,7 @@ def render_article(template, record):
     page = template
     for key, value in replacements.items():
         page = page.replace(key, value)
-    page = normalize_local_asset_paths(page)
-    return page
+    return normalize_local_asset_paths(page)
 
 def write_atomic(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -202,8 +211,7 @@ def main():
             download_image(trusted_remote, target)
             mapping[remote] = "/" + target.relative_to(ROOT).as_posix()
             image_count += 1
-        content = replace_media_urls(raw_content, mapping)
-        content = normalize_local_asset_paths(content)
+        content = normalize_local_asset_paths(replace_media_urls(raw_content, mapping))
         content = localize_internal_links(content, permalink_to_slug)
         terms = post.get("_embedded", {}).get("wp:term", [])
         categories = [term for group in terms for term in group if term.get("taxonomy") == "category"]
@@ -215,8 +223,7 @@ def main():
             "content": content, "featured_image": mapping.get(featured_remote, "") if featured_remote else "",
             "featured_media_id": featured_media_id, "source_id": post_id
         }
-        post_json = json.dumps(record, ensure_ascii=False, indent=2) + "\n"
-        write_atomic(CONTENT / f"{slug}.json", post_json)
+        write_atomic(CONTENT / f"{slug}.json", json.dumps(record, ensure_ascii=False, indent=2) + "\n")
         write_atomic(ROOT / "noticias" / slug / "index.html", render_article(TEMPLATE.read_text(encoding="utf-8"), record))
         catalog_by_slug[slug] = {key: record[key] for key in ("id", "slug", "title", "excerpt", "date", "modified", "author", "categories", "featured_image")}
         imported_ids.append(post_id)
