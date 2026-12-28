@@ -128,7 +128,9 @@ def render_article(template, record):
     category = html.escape(record["categories"][0]["name"] if record["categories"] else "Actualidad")
     date = html.escape((record.get("date") or "")[:10])
     author = html.escape(record.get("author") or "El Farolillo Rojo")
-    featured_src = record.get("featured_image", "").replace("/assets/", "../../assets/")
+    featured_src = record.get("featured_image", "")
+    if featured_src.startswith("/assets/"):
+        featured_src = "../../" + featured_src.lstrip("/")
     show_featured = featured_src and not featured_media_in_content(
         record.get("content", ""), record.get("featured_media_id")
     )
