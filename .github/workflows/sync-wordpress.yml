@@ -7,10 +7,12 @@ on:
   push:
     branches:
       - "feature/5-native-wordpress-articles"
-    paths-ignore:
-      - "content/**"
-      - "assets/posts/**"
-      - "noticias/**"
+    paths:
+      - ".github/workflows/sync-wordpress.yml"
+      - "scripts/import_wordpress.py"
+      - "scripts/validate_native_content.py"
+      - "tests/**"
+      - "templates/**"
 
 permissions:
   contents: write
