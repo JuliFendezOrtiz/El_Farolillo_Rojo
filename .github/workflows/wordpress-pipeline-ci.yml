@@ -2,6 +2,7 @@ name: WordPress pipeline CI
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened]
     paths:
       - ".github/workflows/**"
       - "scripts/import_wordpress.py"
