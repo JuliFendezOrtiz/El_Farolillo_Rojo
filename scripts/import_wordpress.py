@@ -49,19 +49,38 @@ def safe_image_name(url):
     return name
 
 def download_image(url, target):
+    """Download a trusted image safely, validating MIME, size and image signature."""
     url = checked_url(url)
-    req = urllib.request.Request(url, headers={"User-Agent": "ElFarolilloRojoBot/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        mime = response.headers.get_content_type()
-        if mime not in {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}:
-            raise ValueError(f"Unsupported image MIME {mime}: {url}")
-        data = response.read(MAX_IMAGE_BYTES + 1)
-        if not data or len(data) > MAX_IMAGE_BYTES:
-            raise ValueError(f"Empty or oversized image: {url}")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    tmp = target.with_suffix(target.suffix + ".tmp")
-    tmp.write_bytes(data)
-    tmp.replace(target)
+    req = urllib.request.Request(url, headers={"User-Agent": "ElFarolilloRojoBot/1.0", "Accept": "image/*"})
+    last_error = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                mime = response.headers.get_content_type()
+                if mime not in {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}:
+                    raise ValueError(f"Unsupported image MIME {mime}: {url}")
+                data = response.read(MAX_IMAGE_BYTES + 1)
+                if not data or len(data) > MAX_IMAGE_BYTES:
+                    raise ValueError(f"Empty or oversized image: {url}")
+            signatures = (
+                data.startswith(b"\\xff\\xd8\\xff"),
+                data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"),
+                data.startswith((b"GIF87a", b"GIF89a")),
+                data[:4] == b"RIFF" and data[8:12] == b"WEBP",
+                data[4:12] == b"ftypavif" or data[4:12] == b"ftypavis",
+            )
+            if not any(signatures):
+                raise ValueError(f"Image signature does not match an allowed format: {url}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            tmp = target.with_suffix(target.suffix + ".tmp")
+            tmp.write_bytes(data)
+            tmp.replace(target)
+            return
+        except (urllib.error.URLError, TimeoutError) as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"Image download failed after retries: {last_error}")
 
 class ImageCollector(HTMLParser):
     def __init__(self):
