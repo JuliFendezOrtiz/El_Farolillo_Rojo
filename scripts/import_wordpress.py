@@ -72,19 +72,19 @@ class ImageCollector(HTMLParser):
         values = dict(attrs)
         if tag.lower() == "img":
             for class_name in values.get("class", "").split():
-                match = re.fullmatch(r"wp-image-(\d+)", class_name)
+                match = re.fullmatch(r"wp-image-(\\d+)", class_name)
                 if match:
                     self.media_ids.add(match.group(1))
-        for key in ("src", "data-src", "data-lazy-src"):
-            value = values.get(key)
-            if value and value.startswith("https://"):
-                self.urls.add(value)
-        for key in ("srcset", "data-srcset"):
-            value = values.get(key, "")
-            for item in value.split(","):
-                candidate = item.strip().split(" ")[0]
-                if candidate.startswith("https://"):
-                    self.urls.add(candidate)
+            for key in ("src", "data-src", "data-lazy-src"):
+                value = values.get(key)
+                if value and value.startswith("https://"):
+                    self.urls.add(value)
+            for key in ("srcset", "data-srcset"):
+                value = values.get(key, "")
+                for item in value.split(","):
+                    candidate = item.strip().split(" ")[0]
+                    if candidate.startswith("https://"):
+                        self.urls.add(candidate)
 
 def featured_media_in_content(content, featured_media_id):
     """Return whether the body already contains the featured WordPress attachment."""
@@ -107,7 +107,7 @@ def replace_media_urls(content, mapping):
         content = content.replace(remote, local)
         content = content.replace(html.escape(remote, quote=True), local)
     # Strip WordPress lazy-load attributes after their source is made local.
-    content = re.sub(r'\s(?:data-src|data-lazy-src|data-srcset)="[^"]*"', "", content, flags=re.I)
+    content = re.sub(r'\\s(?:data-src|data-lazy-src|data-srcset)="[^"]*"', "", content, flags=re.I)
     return content
 
 def localize_internal_links(content, permalink_to_slug):
@@ -120,11 +120,11 @@ def localize_internal_links(content, permalink_to_slug):
         slug = permalink_to_slug.get(html.unescape(raw).rstrip("/")) or permalink_to_slug.get(canonical)
         destination = "../../noticias/" + urllib.parse.quote(slug) + "/" if slug else "../../"
         return prefix + destination + suffix
-    return re.sub(r'(\bhref=["\'])(https://[^"\']+)(["\'])', replace, content, flags=re.I)
+    return re.sub(r'(\\bhref=["\\'])(https://[^"\\']+)(["\\'])', replace, content, flags=re.I)
 
 def render_article(template, record):
     title = html.escape(re.sub(r"<[^>]+>", "", record["title"]))
-    excerpt = html.escape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", record["excerpt"])).strip())
+    excerpt = html.escape(re.sub(r"\\s+", " ", re.sub(r"<[^>]+>", "", record["excerpt"])).strip())
     category = html.escape(record["categories"][0]["name"] if record["categories"] else "Actualidad")
     date = html.escape((record.get("date") or "")[:10])
     author = html.escape(record.get("author") or "El Farolillo Rojo")
@@ -144,7 +144,7 @@ def render_article(template, record):
     for key, value in replacements.items():
         page = page.replace(key, value)
     page = page.replace('="/assets/', '="../../assets/').replace("='/assets/", "='../../assets/")
-    page = re.sub(r'(srcset=["\'])/assets/', r'\1../../assets/', page, flags=re.I)
+    page = re.sub(r'(srcset=["\\'])/assets/', r'\\1../../assets/', page, flags=re.I)
     return page
 
 def write_atomic(path, data):
@@ -159,7 +159,6 @@ def write_atomic(path, data):
 def main():
     if not TEMPLATE.exists():
         raise RuntimeError(f"Article template missing: {TEMPLATE}")
-    # Import up to 100 newest posts. Existing catalogue entries are merged below.
     summaries = get_json(WP + "/wp-json/wp/v2/posts?per_page=100&orderby=date&order=desc&_embed=1")
     if not isinstance(summaries, list):
         raise RuntimeError("WordPress posts endpoint returned an invalid response")
@@ -173,7 +172,6 @@ def main():
 
     existing_catalog = json.loads(CATALOG.read_text(encoding="utf-8")) if CATALOG.exists() else []
     catalog_by_slug = {item["slug"]: item for item in existing_catalog if item.get("slug")}
-    generated_pages = []
     imported_ids = []
     image_count = 0
     for post in details:
@@ -184,16 +182,22 @@ def main():
         featured_media_id = media[0].get("id") if media else None
         raw_content = post.get("content", {}).get("rendered", "")
         mapping = {}
+        # Only IMG sources are candidates for local downloads. Unsupported or
+        # untrusted image hosts are skipped; embeds (YouTube, social video, etc.)
+        # remain as authored and cannot abort the article import.
         for remote in sorted(image_urls(raw_content, featured_remote)):
-            remote = checked_url(remote)
-            filename = safe_image_name(remote)
+            try:
+                trusted_remote = checked_url(remote)
+            except ValueError:
+                print(f"Skipping untrusted embedded image URL: {remote}", file=sys.stderr)
+                continue
+            filename = safe_image_name(trusted_remote)
             target = ASSETS / str(post_id) / filename
-            download_image(remote, target)
+            download_image(trusted_remote, target)
             mapping[remote] = "/" + target.relative_to(ROOT).as_posix()
             image_count += 1
         content = replace_media_urls(raw_content, mapping)
-        # WordPress media paths are repository-root paths; article pages live two levels below.
-        content = re.sub(r'([\"\'])/assets/', r'\1../../assets/', content)
+        content = re.sub(r'(["\\'])/assets/', r'\\1../../assets/', content)
         content = localize_internal_links(content, permalink_to_slug)
         terms = post.get("_embedded", {}).get("wp:term", [])
         categories = [term for group in terms for term in group if term.get("taxonomy") == "category"]
@@ -202,21 +206,18 @@ def main():
             "excerpt": post.get("excerpt", {}).get("rendered", ""), "date": post.get("date"),
             "modified": post.get("modified"), "author": post.get("_embedded", {}).get("author", [{}])[0].get("name", ""),
             "categories": [{"name": term.get("name", ""), "slug": term.get("slug", "")} for term in categories],
-            "content": content, "featured_image": mapping.get(checked_url(featured_remote), "") if featured_remote else "",
+            "content": content, "featured_image": mapping.get(featured_remote, "") if featured_remote else "",
             "featured_media_id": featured_media_id, "source_id": post_id
         }
-        post_json = json.dumps(record, ensure_ascii=False, indent=2) + "\n"
+        post_json = json.dumps(record, ensure_ascii=False, indent=2) + "\\n"
         write_atomic(CONTENT / f"{slug}.json", post_json)
         page = render_article(TEMPLATE.read_text(encoding="utf-8"), record)
-        page_path = ROOT / "noticias" / slug / "index.html"
-        write_atomic(page_path, page)
-        generated_pages.append(page_path.relative_to(ROOT).as_posix())
+        write_atomic(ROOT / "noticias" / slug / "index.html", page)
         catalog_by_slug[slug] = {key: record[key] for key in ("id", "slug", "title", "excerpt", "date", "modified", "author", "categories", "featured_image")}
         imported_ids.append(post_id)
 
     catalog = sorted(catalog_by_slug.values(), key=lambda item: item.get("date") or "", reverse=True)
-    write_atomic(CATALOG, json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
-    # Render every catalogue entry, including manually authored posts, with the same template.
+    write_atomic(CATALOG, json.dumps(catalog, ensure_ascii=False, indent=2) + "\\n")
     all_pages = []
     for item in catalog:
         page_path = ROOT / "noticias" / item["slug"] / "index.html"
@@ -224,12 +225,11 @@ def main():
         if not record_path.is_file():
             raise RuntimeError(f"Article record missing for catalogue entry: {item['slug']}")
         record = json.loads(record_path.read_text(encoding="utf-8"))
-        page = render_article(TEMPLATE.read_text(encoding="utf-8"), record)
-        write_atomic(page_path, page)
+        write_atomic(page_path, render_article(TEMPLATE.read_text(encoding="utf-8"), record))
         all_pages.append(page_path.relative_to(ROOT).as_posix())
     manifest = {"posts_seen": len(catalog), "post_ids": [p["id"] for p in catalog], "slugs": [p["slug"] for p in catalog],
                 "generated_pages": all_pages, "imported_ids": imported_ids, "images_downloaded": image_count}
-    write_atomic(ROOT / "content" / "sync-manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    write_atomic(ROOT / "content" / "sync-manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n")
     print(json.dumps(manifest, ensure_ascii=False))
     return 0
 
