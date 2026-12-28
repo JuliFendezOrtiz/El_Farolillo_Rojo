@@ -109,7 +109,7 @@ class ImageCollector(HTMLParser):
         for class_name in values.get("class", "").split():
             match = re.fullmatch(r"wp-image-(\\d+)", class_name)
             if match:
-                self.media_ids.add(match.group(1))
+                self.media_ids.add(class_name[9:])
         for key in ("src", "data-src", "data-lazy-src"):
             value = html.unescape(values.get(key, "")).strip()
             if value.startswith("https://"):
