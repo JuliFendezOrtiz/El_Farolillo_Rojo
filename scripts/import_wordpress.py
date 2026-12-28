@@ -151,7 +151,6 @@ def render_article(template, record):
     if featured_src:
         featured_src = normalize_local_asset_paths(
             '<img src="' + html.escape(featured_src, quote=True) + '">')
-        )
         featured_src = re.search(r'src="([^"]*)"', featured_src).group(1)
     article_content = normalize_local_asset_paths(record.get("content", ""))
     show_featured = featured_src and not featured_media_in_content(
