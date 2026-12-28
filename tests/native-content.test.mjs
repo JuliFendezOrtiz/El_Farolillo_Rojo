@@ -50,7 +50,9 @@ test("importer merges existing catalogue entries and renders every post with the
   assert.match(importer, /catalog_by_slug/);
   assert.match(importer, /for item in catalog/);
   assert.match(importer, /render_article\(TEMPLATE\.read_text/);
-  assert.match(importer, /srcset=/);
+  assert.match(importer, /for key in \("srcset", "data-srcset"\)/, "ImageCollector must collect responsive image candidates");
+  assert.match(importer, /for item in value\.split\(","\)/, "ImageCollector must process each srcset candidate");
+  assert.match(importer, /data-srcset/, "The importer must handle stale lazy-loading srcset attributes");
 });
 
 test("validator, importer and editorial guidance are present", () => {
