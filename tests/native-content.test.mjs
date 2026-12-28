@@ -14,9 +14,9 @@ test("home reads the local catalogue and uses local article routes", () => {
 
 test("home article cards display only the article title while keeping the article link", () => {
   const app = readFileSync(join(root, "app.js"), "utf8");
-  const card = app.split("function articleCard(post) {")[1]?.split("\\n}")[0];
-  const featured = app.split("function renderFeatured(post) {")[1]?.split("\\n}")[0];
-  const latest = app.split("function renderLatestStories(posts) {")[1]?.split("\\n}")[0];
+  const card = app.split("function articleCard(post) {")[1]?.split("\n}")[0];
+  const featured = app.split("function renderFeatured(post) {")[1]?.split("\n}")[0];
+  const latest = app.split("function renderLatestStories(posts) {")[1]?.split("\n}")[0];
   assert.ok(card && featured && latest, "All home article renderers must exist");
   for (const renderer of [card, featured, latest]) {
     assert.match(renderer, /titleOf\(post\)/, "Each article renderer must show its title");
