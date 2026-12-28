@@ -53,7 +53,6 @@ async function loadArticles() {
     allLatestStories=posts.slice(1);
     visibleLatestStories=Math.min(NEWS_PAGE_SIZE,allLatestStories.length);
     renderLatestStories();
-    $("#content-updated").textContent="Contenido sincronizado desde el repositorio";
     status.textContent="";
   } catch(error) {
     console.error("No se pudieron cargar las noticias locales:",error);
