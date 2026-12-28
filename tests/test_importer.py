@@ -1,13 +1,13 @@
 import unittest
-from unittest.mock import patch, Mock
 from pathlib import Path
-import tempfile
 import importlib.util
+from unittest.mock import patch
 
 SCRIPT = Path(__file__).parents[1] / "scripts" / "import_wordpress.py"
 spec = importlib.util.spec_from_file_location("import_wordpress", SCRIPT)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
+
 
 class ImporterTests(unittest.TestCase):
     def test_safe_image_name(self):
@@ -16,6 +16,16 @@ class ImporterTests(unittest.TestCase):
     def test_rejects_untrusted_host(self):
         with self.assertRaises(ValueError):
             module.download_image("https://example.com/a.webp", Path("unused.webp"))
+
+    def test_image_collector_ignores_external_embeds(self):
+        markup = '<img src="https://elfarolillorojo.com/photo.webp"><iframe src="https://www.youtube.com/embed/BZPb1fiN3-E?feature=oembed"></iframe>'
+        self.assertEqual(module.image_urls(markup, ""), {"https://elfarolillorojo.com/photo.webp"})
+
+    def test_replace_media_urls_preserves_external_embeds(self):
+        markup = '<img src="https://elfarolillorojo.com/photo.webp"><iframe src="https://www.youtube.com/embed/BZPb1fiN3-E?feature=oembed"></iframe>'
+        result = module.replace_media_urls(markup, {"https://elfarolillorojo.com/photo.webp": "/assets/photo.webp"})
+        self.assertIn('src="/assets/photo.webp"', result)
+        self.assertIn('src="https://www.youtube.com/embed/BZPb1fiN3-E?feature=oembed"', result)
 
     def test_render_article_hides_featured_image_when_body_uses_same_attachment(self):
         template = (Path(__file__).parents[1] / "templates" / "article.html").read_text(encoding="utf-8")
@@ -48,6 +58,7 @@ class ImporterTests(unittest.TestCase):
         result = module.get_json(module.WP + "/wp-json/wp/v2/posts?per_page=3&orderby=date&order=desc&_embed=1")
         self.assertEqual(len(result), 3)
         mocked.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()
