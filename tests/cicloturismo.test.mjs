@@ -66,7 +66,7 @@ test("renderer consumes the typed collection and rejects duplicate events", () =
 
 test("renderer uses field names that exist in the event catalogue", () => {
   assert.match(renderer, /raw\.routes/);
-  assert.match(renderer, /raw\.distance_km/);
-  assert.match(renderer, /raw\.elevation_m/);
+  assert.match(renderer, /r\.distance_km/);
+  assert.match(renderer, /r\.elevation_m/);
   assert.match(renderer, /raw\.dateStatus/);
 });

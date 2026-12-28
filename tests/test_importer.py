@@ -10,6 +10,55 @@ spec.loader.exec_module(module)
 
 
 class ImporterTests(unittest.TestCase):
+    @patch.object(module.urllib.request, "urlopen")
+    def test_download_image_retries_transient_failures(self, mocked):
+        from io import BytesIO
+        from email.message import Message
+        from urllib.error import URLError
+        import tempfile
+
+        class Response(BytesIO):
+            def __init__(self):
+                super().__init__(bytes((255, 216, 255)) + b"image-data")
+                self.headers = Message()
+                self.headers["Content-Type"] = "image/jpeg"
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                self.close()
+
+        mocked.side_effect = [URLError("temporary"), Response()]
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "photo.jpg"
+            with patch.object(module.time, "sleep"):
+                module.download_image("https://elfarolillorojo.com/photo.jpg", target)
+            self.assertTrue(target.is_file())
+            self.assertTrue(target.read_bytes().startswith(bytes((255, 216, 255))))
+        self.assertEqual(mocked.call_count, 2)
+
+    @patch.object(module.urllib.request, "urlopen")
+    def test_download_image_rejects_mime_signature_mismatch(self, mocked):
+        from io import BytesIO
+        from email.message import Message
+        import tempfile
+
+        class Response(BytesIO):
+            def __init__(self):
+                super().__init__(b"<html>not an image</html>")
+                self.headers = Message()
+                self.headers["Content-Type"] = "image/jpeg"
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                self.close()
+
+        mocked.return_value = Response()
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "bad.jpg"
+            with self.assertRaises(ValueError):
+                module.download_image("https://elfarolillorojo.com/bad.jpg", target)
+            self.assertFalse(target.exists())
+
     def test_safe_image_name(self):
         self.assertEqual(module.safe_image_name("https://elfarolillorojo.com/wp-content/a.webp"), "a.webp")
 
@@ -56,7 +105,16 @@ class ImporterTests(unittest.TestCase):
         markup = '<img srcset="/assets/posts/1/a.webp 300w, /assets/posts/1/b.webp 768w, ../../../assets/posts/1/c.webp 1200w">'
         normalized = module.normalize_local_asset_paths(markup)
         self.assertIn('srcset="../../assets/posts/1/a.webp 300w, ../../assets/posts/1/b.webp 768w, ../../assets/posts/1/c.webp 1200w"', normalized)
-        self.assertNotIn('/assets/posts/1/', normalized)
+        candidates = [part.strip().split()[0] for part in normalized.split(",")]
+        self.assertTrue(all(not path.startswith("/assets/") for path in candidates))
+
+    def test_normalizer_handles_single_quotes_reordered_attributes_and_srcset(self):
+        markup = "<img alt='photo' SRCSET='/assets/a.webp 300w, ../../../assets/b.webp 768w' src='/assets/main.webp'>"
+        normalized = module.normalize_local_asset_paths(markup)
+        self.assertIn('../../assets/a.webp 300w', normalized)
+        self.assertIn('../../assets/b.webp 768w', normalized)
+        self.assertIn('src="../../assets/main.webp"', normalized)
+        self.assertNotIn('src="/assets/', normalized)
 
     def test_normalize_local_asset_paths_decodes_entities_and_normalizes_old_prefixes(self):
         markup = '<img src="&#x2F;assets/posts/1/a.webp"><img src="../../../assets/posts/1/b.webp">'

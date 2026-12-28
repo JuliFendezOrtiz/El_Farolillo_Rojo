@@ -49,41 +49,72 @@ def safe_image_name(url):
     return name
 
 def download_image(url, target):
+    """Download a trusted image safely, validating MIME, size and image signature."""
     url = checked_url(url)
-    req = urllib.request.Request(url, headers={"User-Agent": "ElFarolilloRojoBot/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        mime = response.headers.get_content_type()
-        if mime not in {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}:
-            raise ValueError(f"Unsupported image MIME {mime}: {url}")
-        data = response.read(MAX_IMAGE_BYTES + 1)
-        if not data or len(data) > MAX_IMAGE_BYTES:
-            raise ValueError(f"Empty or oversized image: {url}")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    tmp = target.with_suffix(target.suffix + ".tmp")
-    tmp.write_bytes(data)
-    tmp.replace(target)
+    req = urllib.request.Request(url, headers={"User-Agent": "ElFarolilloRojoBot/1.0", "Accept": "image/*"})
+    last_error = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                mime = response.headers.get_content_type()
+                if mime not in {"image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"}:
+                    raise ValueError(f"Unsupported image MIME {mime}: {url}")
+                data = response.read(MAX_IMAGE_BYTES + 1)
+                if not data or len(data) > MAX_IMAGE_BYTES:
+                    raise ValueError(f"Empty or oversized image: {url}")
+            signatures = (
+                data[:3] == bytes((255, 216, 255)),
+                data[:8] == bytes((137, 80, 78, 71, 13, 10, 26, 10)),
+                data[:6] in (bytes((71, 73, 70, 56, 55, 97)), bytes((71, 73, 70, 56, 57, 97))),
+                data[:4] == bytes((82, 73, 70, 70)) and data[8:12] == b"WEBP",
+                data[4:12] in (b"ftypavif", b"ftypavis"),
+            )
+            if not any(signatures):
+                raise ValueError(f"Image signature does not match an allowed format: {url}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            tmp = target.with_suffix(target.suffix + ".tmp")
+            tmp.write_bytes(data)
+            tmp.replace(target)
+            return
+        except (urllib.error.URLError, TimeoutError) as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"Image download failed after retries: {last_error}")
 
 class ImageCollector(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=False)
         self.urls = set()
         self.media_ids = set()
+
+    @staticmethod
+    def _srcset_urls(value):
+        # WordPress image URLs do not contain unescaped commas in their paths.
+        for item in (value or "").split(","):
+            candidate = item.strip().split()
+            if candidate:
+                yield html.unescape(candidate[0])
+
     def handle_starttag(self, tag, attrs):
-        values = dict(attrs)
+        self._collect(tag, attrs)
+
+    def handle_startendtag(self, tag, attrs):
+        self._collect(tag, attrs)
+
+    def _collect(self, tag, attrs):
         if tag.lower() != "img":
             return
+        values = {name.lower(): value for name, value in attrs if value is not None}
         for class_name in values.get("class", "").split():
-            match = re.fullmatch(r"wp-image-(\d+)", class_name)
-            if match:
-                self.media_ids.add(match.group(1))
+            if class_name.startswith("wp-image-") and class_name[9:].isdigit():
+                self.media_ids.add(class_name[9:])
         for key in ("src", "data-src", "data-lazy-src"):
-            value = values.get(key)
-            if value and value.startswith("https://"):
+            value = html.unescape(values.get(key, "")).strip()
+            if value.startswith("https://"):
                 self.urls.add(value)
         for key in ("srcset", "data-srcset"):
-            value = values.get(key, "")
-            for item in value.split(","):
-                candidate = item.strip().split(" ")[0]
+            for candidate in self._srcset_urls(values.get(key, "")):
                 if candidate.startswith("https://"):
                     self.urls.add(candidate)
 
@@ -111,29 +142,78 @@ def replace_media_urls(content, mapping):
     return content
 
 def normalize_local_asset_paths(content):
-    """Normalize WordPress absolute and legacy relative local asset paths."""
+    """Normalize every local asset URL in HTML attributes, including each srcset candidate."""
     content = html.unescape(content or "")
 
     def normalize_url(raw):
-        if raw.startswith("/assets/") or re.match(r"^(?:\.\./)+assets/", raw):
-            return "../../assets/" + raw.split("assets/", 1)[1]
+        raw = raw.strip()
+        if raw.startswith("/assets/"):
+            return "../../assets/" + raw[len("/assets/"):]
+        if raw.startswith("../") and "assets/" in raw:
+            prefix, remainder = raw.split("assets/", 1)
+            if prefix and all(part == ".." for part in prefix.rstrip("/").split("/")):
+                return "../../assets/" + remainder
         return raw
 
-    def normalize_attribute(match):
-        name, quote, value = match.groups()
-        if name.lower() == "srcset":
-            candidates = []
-            for candidate in value.split(","):
-                parts = candidate.strip().split()
-                if parts:
-                    parts[0] = normalize_url(parts[0])
-                    candidates.append(" ".join(parts))
-            value = ", ".join(candidates)
-        else:
-            value = normalize_url(value)
-        return name + "=" + quote + value + quote
+    class AttributeNormalizer(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.parts = []
 
-    return re.sub(r"""\b(src|href|poster|srcset)=(["'])(.*?)\2""", normalize_attribute, content, flags=re.I)
+        def _tag(self, tag, attrs, closing=False):
+            if closing:
+                self.parts.append(f"</{tag}>")
+                return
+            rendered = []
+            for name, value in attrs:
+                if value is None:
+                    rendered.append(name)
+                    continue
+                if name.lower() == "srcset":
+                    candidates = []
+                    for item in value.split(","):
+                        fields = item.strip().split()
+                        if fields:
+                            fields[0] = normalize_url(fields[0])
+                            candidates.append(" ".join(fields))
+                    value = ", ".join(candidates)
+                elif name.lower() in {"src", "href", "poster"}:
+                    value = normalize_url(value)
+                rendered.append(name + '="' + html.escape(value, quote=True) + '"')
+            self.parts.append("<" + tag + (" " + " ".join(rendered) if rendered else "") + ">")
+
+        def handle_starttag(self, tag, attrs):
+            self._tag(tag, attrs)
+
+        def handle_startendtag(self, tag, attrs):
+            self._tag(tag, attrs)
+            self.parts[-1] = self.parts[-1][:-1] + " />"
+
+        def handle_endtag(self, tag):
+            self._tag(tag, (), closing=True)
+
+        def handle_data(self, data):
+            self.parts.append(data)
+
+        def handle_entityref(self, name):
+            self.parts.append("&" + name + ";")
+
+        def handle_charref(self, name):
+            self.parts.append("&#" + name + ";")
+
+        def handle_comment(self, data):
+            self.parts.append("<!--" + data + "-->")
+
+        def handle_decl(self, decl):
+            self.parts.append("<!" + decl + ">")
+
+        def unknown_decl(self, data):
+            self.parts.append("<![" + data + "]>")
+
+    parser = AttributeNormalizer()
+    parser.feed(content)
+    parser.close()
+    return "".join(parser.parts)
 
 def localize_internal_links(content, permalink_to_slug):
     def replace(match):
@@ -154,8 +234,12 @@ def render_article(template, record):
     date = html.escape((record.get("date") or "")[:10])
     author = html.escape(record.get("author") or "El Farolillo Rojo")
     featured_src = record.get("featured_image", "")
-    if featured_src.startswith("/assets/") or re.match(r"^(?:\.\./)+assets/", featured_src):
-        featured_src = "../../assets/" + featured_src.split("assets/", 1)[1]
+    if featured_src.startswith("/assets/"):
+        featured_src = "../../assets/" + featured_src[len("/assets/"):]
+    elif featured_src.startswith("../") and "assets/" in featured_src:
+        prefix, remainder = featured_src.split("assets/", 1)
+        if prefix and all(part == ".." for part in prefix.rstrip("/").split("/")):
+            featured_src = "../../assets/" + remainder
     article_content = normalize_local_asset_paths(record.get("content", ""))
     show_featured = featured_src and not featured_media_in_content(
         article_content, record.get("featured_media_id")
