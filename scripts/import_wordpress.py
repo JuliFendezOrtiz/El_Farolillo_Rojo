@@ -192,6 +192,8 @@ def main():
             mapping[remote] = "/" + target.relative_to(ROOT).as_posix()
             image_count += 1
         content = replace_media_urls(raw_content, mapping)
+        # WordPress media paths are repository-root paths; article pages live two levels below.
+        content = re.sub(r'([\"\'])/assets/', r'\1../../assets/', content)
         content = localize_internal_links(content, permalink_to_slug)
         terms = post.get("_embedded", {}).get("wp:term", [])
         categories = [term for group in terms for term in group if term.get("taxonomy") == "category"]
