@@ -107,9 +107,17 @@ def replace_media_urls(content, mapping):
     for remote, local in sorted(mapping.items(), key=lambda pair: len(pair[0]), reverse=True):
         content = content.replace(remote, local)
         content = content.replace(html.escape(remote, quote=True), local)
-    # Strip WordPress lazy-load attributes after their source is made local.
     content = re.sub(r'\s(?:data-src|data-lazy-src|data-srcset)="[^"]*"', "", content, flags=re.I)
     return content
+
+def normalize_local_asset_paths(content):
+    """Make root-relative local asset paths safe from nested /noticias/<slug>/ pages."""
+    return re.sub(
+        r'(?P<prefix>(?:src|href|poster|srcset)=["\'])/assets/',
+        r'\g<prefix>../../assets/',
+        content,
+        flags=re.I,
+    )
 
 def localize_internal_links(content, permalink_to_slug):
     def replace(match):
@@ -132,20 +140,20 @@ def render_article(template, record):
     featured_src = record.get("featured_image", "")
     if featured_src.startswith("/assets/"):
         featured_src = "../../" + featured_src.lstrip("/")
+    article_content = normalize_local_asset_paths(record.get("content", ""))
     show_featured = featured_src and not featured_media_in_content(
-        record.get("content", ""), record.get("featured_media_id")
+        article_content, record.get("featured_media_id")
     )
     featured = ('<img class="article-detail-image" src="' + html.escape(featured_src, quote=True) + '" alt="" fetchpriority="high">') if show_featured else ""
     replacements = {
         "{{TITLE}}": title, "{{EXCERPT}}": excerpt, "{{CATEGORY}}": category,
         "{{DATE}}": date, "{{AUTHOR}}": author, "{{FEATURED_IMAGE}}": featured,
-        "{{CONTENT}}": record["content"]
+        "{{CONTENT}}": article_content
     }
     page = template
     for key, value in replacements.items():
         page = page.replace(key, value)
-    page = page.replace('="/assets/', '="../../assets/').replace("='/assets/", "='../../assets/")
-    page = re.sub(r'(srcset=["\'])/assets/', r'\1../../assets/', page, flags=re.I)
+    page = normalize_local_asset_paths(page)
     return page
 
 def write_atomic(path, data):
@@ -183,9 +191,6 @@ def main():
         featured_media_id = media[0].get("id") if media else None
         raw_content = post.get("content", {}).get("rendered", "")
         mapping = {}
-        # Only IMG sources are candidates for local downloads. Unsupported or
-        # untrusted image hosts are skipped; embeds (YouTube, social video, etc.)
-        # remain as authored and cannot abort the article import.
         for remote in sorted(image_urls(raw_content, featured_remote)):
             try:
                 trusted_remote = checked_url(remote)
@@ -198,7 +203,7 @@ def main():
             mapping[remote] = "/" + target.relative_to(ROOT).as_posix()
             image_count += 1
         content = replace_media_urls(raw_content, mapping)
-        content = re.sub(r'(["\'])/assets/', r'\1../../assets/', content)
+        content = normalize_local_asset_paths(content)
         content = localize_internal_links(content, permalink_to_slug)
         terms = post.get("_embedded", {}).get("wp:term", [])
         categories = [term for group in terms for term in group if term.get("taxonomy") == "category"]
@@ -212,8 +217,7 @@ def main():
         }
         post_json = json.dumps(record, ensure_ascii=False, indent=2) + "\n"
         write_atomic(CONTENT / f"{slug}.json", post_json)
-        page = render_article(TEMPLATE.read_text(encoding="utf-8"), record)
-        write_atomic(ROOT / "noticias" / slug / "index.html", page)
+        write_atomic(ROOT / "noticias" / slug / "index.html", render_article(TEMPLATE.read_text(encoding="utf-8"), record))
         catalog_by_slug[slug] = {key: record[key] for key in ("id", "slug", "title", "excerpt", "date", "modified", "author", "categories", "featured_image")}
         imported_ids.append(post_id)
 
