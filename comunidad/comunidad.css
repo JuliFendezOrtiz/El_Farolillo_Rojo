@@ -102,9 +102,6 @@
 @media(prefers-reduced-motion:reduce){.telegram-preview{transition:none}}
 
 
-/* Imagen de cabecera solicitada para la conversación de Telegram (#105). */
-.telegram-chat-header-image{display:block;width:min(100%,374px);height:auto;aspect-ratio:374/57;object-fit:contain;object-position:left center;margin:0 0 22px;border-radius:4px}
-@media(max-width:640px){.telegram-chat-header-image{margin-bottom:18px}}
 
 
 /* Issue #105: hero blanco con ilustración y acabado de cómic. */
@@ -113,7 +110,6 @@
 .community-telegram-hero .community-hero-layout{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(28px,5vw,68px)}
 .community-telegram-hero .community-hero-inner{background:#fff;position:relative;padding:clamp(20px,3vw,34px);border:2px solid #171717;box-shadow:6px 6px 0 #171717;border-radius:4px}
 .community-telegram-hero .community-hero-inner:before{content:"¡ÚNETE!";position:absolute;right:18px;top:-18px;padding:5px 12px;background:#ffe45c;border:2px solid #171717;box-shadow:2px 2px 0 #171717;transform:rotate(5deg);font:800 11px/1 var(--display);letter-spacing:1px}
-.community-telegram-hero .telegram-chat-header-image{margin:0 0 23px;max-width:100%}
 .community-telegram-hero .eyebrow{color:#d9232e}
 .community-telegram-hero h1{color:#171717;font-size:clamp(43px,5vw,68px);text-shadow:2px 2px 0 #ffe45c}
 .community-telegram-hero p{color:#454545}
