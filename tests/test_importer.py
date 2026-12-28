@@ -52,6 +52,12 @@ class ImporterTests(unittest.TestCase):
         self.assertIn('src="../../assets/posts/16946/featured.webp"', page)
         self.assertNotIn('src="/assets/posts/16946/featured.webp"', page)
 
+    def test_normalize_local_asset_paths_converts_each_srcset_candidate(self):
+        markup = '<img srcset="/assets/posts/1/a.webp 300w, /assets/posts/1/b.webp 768w, ../../../assets/posts/1/c.webp 1200w">'
+        normalized = module.normalize_local_asset_paths(markup)
+        self.assertIn('srcset="../../assets/posts/1/a.webp 300w, ../../assets/posts/1/b.webp 768w, ../../assets/posts/1/c.webp 1200w"', normalized)
+        self.assertNotIn('/assets/posts/1/', normalized)
+
     def test_normalize_local_asset_paths_decodes_entities_and_normalizes_old_prefixes(self):
         markup = '<img src="&#x2F;assets/posts/1/a.webp"><img src="../../../assets/posts/1/b.webp">'
         normalized = module.normalize_local_asset_paths(markup)
