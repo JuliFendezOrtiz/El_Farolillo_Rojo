@@ -10,6 +10,55 @@ spec.loader.exec_module(module)
 
 
 class ImporterTests(unittest.TestCase):
+    @patch.object(module.urllib.request, "urlopen")
+    def test_download_image_retries_transient_failures(self, mocked):
+        from io import BytesIO
+        from email.message import Message
+        from urllib.error import URLError
+        import tempfile
+
+        class Response(BytesIO):
+            def __init__(self):
+                super().__init__(b"\\xff\\xd8\\xff" + b"image-data")
+                self.headers = Message()
+                self.headers["Content-Type"] = "image/jpeg"
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                self.close()
+
+        mocked.side_effect = [URLError("temporary"), Response()]
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "photo.jpg"
+            with patch.object(module.time, "sleep"):
+                module.download_image("https://elfarolillorojo.com/photo.jpg", target)
+            self.assertTrue(target.is_file())
+            self.assertTrue(target.read_bytes().startswith(b"\\xff\\xd8\\xff"))
+        self.assertEqual(mocked.call_count, 2)
+
+    @patch.object(module.urllib.request, "urlopen")
+    def test_download_image_rejects_mime_signature_mismatch(self, mocked):
+        from io import BytesIO
+        from email.message import Message
+        import tempfile
+
+        class Response(BytesIO):
+            def __init__(self):
+                super().__init__(b"<html>not an image</html>")
+                self.headers = Message()
+                self.headers["Content-Type"] = "image/jpeg"
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                self.close()
+
+        mocked.return_value = Response()
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "bad.jpg"
+            with self.assertRaises(ValueError):
+                module.download_image("https://elfarolillorojo.com/bad.jpg", target)
+            self.assertFalse(target.exists())
+
     def test_safe_image_name(self):
         self.assertEqual(module.safe_image_name("https://elfarolillorojo.com/wp-content/a.webp"), "a.webp")
 
