@@ -13,13 +13,22 @@ test("home reads the local catalogue and uses local article routes", () => {
 
 test("shared article template defines the fixed editorial blocks in order", () => {
   const template = readFileSync(join(root, "templates/article.html"), "utf8");
-  const ordered = ["{{CATEGORY}}", "{{TITLE}}", "{{EXCERPT}}", "{{DATE}}", "{{AUTHOR}}", "{{FEATURED_IMAGE}}", "{{CONTENT}}"];
+  // Scope this contract to the visible article header/body. The document <head>
+  // intentionally uses TITLE and EXCERPT earlier for SEO metadata.
+  const editorialHeader = template.match(/<header class="article-detail-header">([\s\S]*?)<\/header>/)?.[1];
+  assert.ok(editorialHeader, "The article detail header must exist");
+  const ordered = ["{{CATEGORY}}", "{{TITLE}}", "{{EXCERPT}}", "{{DATE}}", "{{AUTHOR}}"];
   let position = -1;
   for (const token of ordered) {
-    const next = template.indexOf(token);
-    assert.ok(next > position, `Editorial token ${token} must appear in the fixed template order`);
+    const next = editorialHeader.indexOf(token);
+    assert.ok(next > position, `Editorial token ${token} must appear in the visible article header order`);
     position = next;
   }
+
+  const articleBody = template.match(/<div class="article-body">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(articleBody, "The article body container must exist");
+  assert.ok(template.indexOf("{{FEATURED_IMAGE}}") < template.indexOf('class="article-body"'), "Featured image must precede article body");
+  assert.match(articleBody, /{{CONTENT}}/);
   assert.match(template, /\.\.\/\.\.\/styles\.css/);
   assert.match(template, /\.\.\/\.\.\/article\.css/);
   assert.match(template, /class="menu-toggle"/);
