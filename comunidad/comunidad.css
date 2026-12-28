@@ -57,3 +57,36 @@
 .event-links a:focus-visible,.reset-button:focus-visible,.filter-control select:focus-visible,.community-hero a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(max-width:640px){.social-column,.event-card,.filter-panel{box-shadow:2px 2px 0 rgba(21,21,21,.1)}}
 @media(prefers-reduced-motion:reduce){.social-column,.event-card{transition:none}}
+
+
+/* Hero de comunidad: vista editorial inspirada en Telegram (composición, no captura). */
+.community-telegram-hero{padding:64px 0 70px;background:#171c24}
+.community-hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,.94fr);align-items:center;gap:clamp(34px,6vw,82px);position:relative;z-index:1}
+.community-hero-inner{min-width:0}
+.community-telegram-hero .community-hero-inner{width:auto;margin:0}
+.community-telegram-hero h1{font-size:clamp(45px,5.4vw,70px)}
+.community-telegram-hero .community-hero-stamp{display:none}
+.telegram-preview{min-width:0;overflow:hidden;border:1px solid #607080;border-radius:13px;background:#e8eef2;color:#18232c;box-shadow:8px 8px 0 rgba(0,0,0,.24),0 18px 55px #0005;font-family:var(--body)}
+.telegram-preview-top{min-height:76px;padding:13px 17px;display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid #d6e0e7}
+.telegram-back{font-size:30px;color:#3395d4;line-height:1}
+.telegram-avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;flex:none;background:#d9232e;color:#fff;font:700 14px var(--display);letter-spacing:.5px}
+.telegram-heading{display:flex;flex-direction:column;gap:4px;min-width:0}
+.telegram-heading strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.telegram-heading small{font-size:10px;color:#7a8a96}
+.telegram-menu{margin-left:auto;color:#8295a3;letter-spacing:2px}
+.telegram-preview-body{padding:20px 17px 15px;background:linear-gradient(145deg,#dce8e7,#e9eff2 55%,#dce8e7)}
+.telegram-date{width:max-content;margin:0 auto 17px;padding:6px 12px;border-radius:12px;background:#c5d5db;color:#4f626d;font-size:9px;font-weight:800;letter-spacing:1px}
+.telegram-message{max-width:92%;padding:13px 14px 10px;margin-bottom:12px;border-radius:11px;background:#fff;box-shadow:0 1px 2px #17232c18}
+.telegram-message-main{border-top-left-radius:3px}
+.telegram-message-main>strong{font-size:9px;letter-spacing:.8px;color:#d9232e}
+.telegram-message-main>strong span{margin-left:5px;padding:2px 5px;border-radius:4px;background:#e9edf0;color:#6b7b84;font-size:8px}
+.telegram-message p{margin:8px 0;color:#273640;font-size:12px;line-height:1.55}
+.telegram-message small{display:block;color:#8a989f;font-size:9px;text-align:right}
+.telegram-message small span{color:#39a4d5}
+.telegram-message-reply{margin-left:auto;background:#e1f4df;border-top-right-radius:3px}
+.telegram-composer{height:42px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-radius:22px;background:#fff;color:#9aa7ad;font-size:11px}
+.telegram-send{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#3395d4;color:#fff}
+.telegram-preview-foot{padding:10px 12px;background:#fff;color:#87939a;text-align:center;font-size:8px;font-weight:800;letter-spacing:1px}
+@media(max-width:900px){.community-telegram-hero{padding:55px 0}.community-hero-layout{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:25px}.community-telegram-hero h1{font-size:clamp(42px,5.3vw,58px)}.telegram-preview-top{padding:11px 13px}.telegram-preview-body{padding:15px 13px}}
+@media(max-width:640px){.community-telegram-hero{padding:43px 0 48px}.community-hero-layout{grid-template-columns:minmax(0,1fr);gap:28px}.community-telegram-hero h1{font-size:49px}.community-telegram-hero .community-hero-inner{width:calc(100% - 36px)}.community-telegram-hero p{max-width:100%}.telegram-preview{width:100%;border-radius:10px;box-shadow:4px 4px 0 rgba(0,0,0,.22),0 12px 30px #0004}.telegram-preview-top{min-height:66px}.telegram-preview-body{padding:14px 12px}.telegram-message{max-width:95%}}
+@media(prefers-reduced-motion:reduce){.telegram-preview{scroll-behavior:auto}}
