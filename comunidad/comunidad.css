@@ -90,3 +90,13 @@
 @media(max-width:900px){.community-telegram-hero{padding:55px 0}.community-hero-layout{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:25px}.community-telegram-hero h1{font-size:clamp(42px,5.3vw,58px)}.telegram-preview-top{padding:11px 13px}.telegram-preview-body{padding:15px 13px}}
 @media(max-width:640px){.community-telegram-hero{padding:43px 0 48px}.community-hero-layout{grid-template-columns:minmax(0,1fr);gap:28px}.community-telegram-hero h1{font-size:49px}.community-telegram-hero .community-hero-inner{width:calc(100% - 36px)}.community-telegram-hero p{max-width:100%}.telegram-preview{width:100%;border-radius:10px;box-shadow:4px 4px 0 rgba(0,0,0,.22),0 12px 30px #0004}.telegram-preview-top{min-height:66px}.telegram-preview-body{padding:14px 12px}.telegram-message{max-width:95%}}
 @media(prefers-reduced-motion:reduce){.telegram-preview{scroll-behavior:auto}}
+
+
+/* Ajustes de revisión #105: logo visible y tarjeta completa como enlace. */
+.telegram-avatar{display:block;object-fit:contain;background:#fff;border-radius:50%;padding:0;flex:none}
+.telegram-preview{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.telegram-preview:hover{transform:translateY(-2px);box-shadow:9px 10px 0 rgba(0,0,0,.24),0 22px 58px #0005}
+.telegram-preview:focus-visible{outline:3px solid #d9232e;outline-offset:4px}
+.telegram-message p .telegram-video-link{display:block;color:#168acb;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;margin-top:3px}
+.telegram-preview .telegram-message{color:#273640}
+@media(prefers-reduced-motion:reduce){.telegram-preview{transition:none}}
