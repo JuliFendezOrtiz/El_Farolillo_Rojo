@@ -14,8 +14,7 @@ const articleUrl = post => sitePath("noticias/" + encodeURIComponent(post.slug) 
 function articleCard(post) {
   return '<article class="article-card"><a href="'+escapeHTML(articleUrl(post))+'">'+
     (post.featured_image?'<img class="article-image" src="'+escapeHTML(sitePath(post.featured_image))+'" alt="" loading="lazy" decoding="async">':'<div class="article-image"></div>')+
-    '<div class="article-copy"><span class="category">'+escapeHTML(categoryOf(post))+'</span><h3>'+escapeHTML(titleOf(post))+'</h3><p>'+
-    escapeHTML(excerptOf(post))+'</p><div class="article-meta small"><span>'+escapeHTML(dateLabel(post.date))+'</span><span>Leer más ↗</span></div></div></a></article>';
+    '<div class="article-copy"><h3>'+escapeHTML(titleOf(post))+'</h3></div></a></article>';
 }
 function renderTicker(posts) {
   const links=posts.slice(0,5).map(post=>'<a class="ticker-item" href="'+escapeHTML(articleUrl(post))+'">'+escapeHTML(titleOf(post))+'</a>').join("");
@@ -23,15 +22,15 @@ function renderTicker(posts) {
 }
 function renderFeatured(post) {
   $("#featured-article").innerHTML='<a class="comic-feature" href="'+escapeHTML(articleUrl(post))+'" aria-label="'+escapeHTML(titleOf(post))+'">'+
-    '<span class="comic-image-wrap">'+(post.featured_image?'<img class="comic-image" src="'+escapeHTML(sitePath(post.featured_image))+'" alt="" fetchpriority="high" decoding="async">':'<span class="comic-image comic-placeholder"></span>')+'<span class="comic-burst">ÚLTIMA<br>HORA</span></span>'+
-    '<span class="comic-caption"><span class="category">'+escapeHTML(categoryOf(post))+' / ARTÍCULO PRINCIPAL</span><span class="comic-title">'+escapeHTML(titleOf(post))+'</span><span class="comic-excerpt">'+escapeHTML(excerptOf(post))+'</span><span class="comic-meta">'+escapeHTML(dateLabel(post.date))+' · LEER ARTÍCULO ↗</span></span></a>';
+    '<span class="comic-image-wrap">'+(post.featured_image?'<img class="comic-image" src="'+escapeHTML(sitePath(post.featured_image))+'" alt="" fetchpriority="high" decoding="async">':'<span class="comic-image comic-placeholder"></span>')+'</span>'+
+    '<span class="comic-caption"><span class="comic-title">'+escapeHTML(titleOf(post))+'</span></span></a>';
 }
 function renderLatestStories(posts) {
   const stories=posts.slice(1);
   $("#articles-grid").innerHTML=stories.map(post=>
     '<a class="lead-story" href="'+escapeHTML(articleUrl(post))+'" aria-label="'+escapeHTML(titleOf(post))+'">'+
     '<span class="lead-story-image-wrap">'+(post.featured_image?'<img class="lead-story-image" src="'+escapeHTML(sitePath(post.featured_image))+'" alt="" loading="lazy" decoding="async">':'<span class="lead-story-image lead-story-placeholder"></span>')+'</span>'+
-    '<span class="lead-story-copy"><span class="category">'+escapeHTML(categoryOf(post))+'</span><span class="lead-story-title">'+escapeHTML(titleOf(post))+'</span></span></a>'
+    '<span class="lead-story-copy"><span class="lead-story-title">'+escapeHTML(titleOf(post))+'</span></span></a>'
   ).join("")||'<p class="empty-message">Todavía no hay más artículos publicados.</p>';
 }
 async function loadArticles() {
