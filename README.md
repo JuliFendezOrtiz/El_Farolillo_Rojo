@@ -1,4 +1,4 @@
-> **Web pública:** [elfarolillorojo.com](https://elfarolillorojo.com/).  
+> **Web pública:** [https://julifendezortiz.github.io/El_Farolillo_Rojo/](https://julifendezortiz.github.io/El_Farolillo_Rojo/).  
 > Este repositorio contiene el código fuente y su documentación. Si entras en `github.com/JuliFendezOrtiz/El_Farolillo_Rojo`, GitHub muestra este README: esa página no es la web publicada.
 
 # El Farolillo Rojo
@@ -7,7 +7,7 @@ Periódico digital de actualidad y contenidos de ciclismo.
 
 ## Organización del repositorio
 
-El código fuente se agrupa en cuatro áreas. La publicación genera una copia estática en `dist/`, que conserva las rutas públicas actuales de la web.
+El código fuente se agrupa en cuatro áreas. La publicación genera una copia estática en `dist/`, que conserva las rutas públicas actuales de la web. `dist/` se despliega como artefacto de GitHub Pages y no se copia ni se versiona en la raíz del repositorio.
 
 - `Pages/`: portada y páginas estáticas (Comunidad, Cicloturismo, Tienda, Contacta, Colabora y Sobre nosotros).
 - `Articles/`: páginas HTML de artículos, generadas a partir de la plantilla editorial compartida.
@@ -62,6 +62,6 @@ El bloque lateral sigue consultando YouTube Data API v3, identifica el canal por
 
 ## GitHub Pages
 
-La publicación se realiza mediante GitHub Actions a partir de `dist/`, no directamente desde la raíz del repositorio. En GitHub, configura **Settings → Pages → Build and deployment → Source → GitHub Actions**. El workflow de publicación construye y valida el sitio antes de desplegarlo.
+La publicación se realiza mediante GitHub Actions a partir de `dist/` usando `actions/upload-pages-artifact` y `actions/deploy-pages`; no se publica desde `main / (root)`. En GitHub, configura **Settings → Pages → Build and deployment → Source → GitHub Actions**. El workflow construye, valida y despliega el sitio, y comprueba la URL pública `https://julifendezortiz.github.io/El_Farolillo_Rojo/`.
 
-La salida de build no se versiona: se genera de forma reproducible en cada ejecución.
+Los archivos HTML, CSS, JavaScript, imágenes y datos generados no se versionan en la raíz: permanecen agrupados en `Pages/`, `Articles/`, `Assets/` y `Functional folders/`. La salida de build se genera de forma reproducible en cada ejecución.
