@@ -15,7 +15,7 @@ on:
       - "Assets/**"
       - "package.json"
       - "Functional folders/scripts/build_site.py"
-      - "Functional folders/scripts/validate_site_build.py"
+      - "Functional folders/scripts/validate_site_build.py" "Functional folders/scripts/smoke_test_published_site.py"
   push:
     branches:
       - "main"
