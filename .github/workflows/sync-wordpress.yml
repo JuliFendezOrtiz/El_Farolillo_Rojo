@@ -9,10 +9,10 @@ on:
       - "feature/5-native-wordpress-articles"
     paths:
       - ".github/workflows/sync-wordpress.yml"
-      - "scripts/import_wordpress.py"
-      - "scripts/validate_native_content.py"
-      - "tests/**"
-      - "templates/**"
+      - "Functional folders/scripts/import_wordpress.py"
+      - "Functional folders/scripts/validate_native_content.py"
+      - "Functional folders/tests/**"
+      - "Functional folders/templates/**"
 
 permissions:
   contents: write
@@ -58,27 +58,27 @@ jobs:
       - name: Validate importer and static-page checks
         if: github.event_name != 'schedule' || steps.schedule.outputs.run == 'true'
         run: |
-          python -m py_compile scripts/import_wordpress.py scripts/validate_native_content.py
-          python -m unittest discover -s tests -v
-          node --test tests/native-content.test.mjs
+          python -m py_compile "Functional folders/scripts/import_wordpress.py" "Functional folders/scripts/validate_native_content.py"
+          python -m unittest discover -s "Functional folders/tests" -v
+          npm test
 
       - name: Import latest WordPress posts and local images
         if: github.event_name != 'schedule' || steps.schedule.outputs.run == 'true'
-        run: python scripts/import_wordpress.py
+        run: python "Functional folders/scripts/import_wordpress.py"
 
       - name: Validate real synchronized content
         if: github.event_name != 'schedule' || steps.schedule.outputs.run == 'true'
-        run: python scripts/validate_native_content.py
+        run: python "Functional folders/scripts/validate_native_content.py"
 
       - name: Commit only when content changed
         if: github.event_name != 'schedule' || steps.schedule.outputs.run == 'true'
         env:
           TARGET_BRANCH: ${{ github.ref_name }}
         run: |
-          if [ -n "$(git status --porcelain content assets/posts noticias)" ]; then
+          if [ -n "$(git status --porcelain "Functional folders/content" Assets/posts Articles)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add content assets/posts noticias
+            git add "Functional folders/content" Assets/posts Articles
             git commit -m "Sync latest WordPress articles"
             git push origin "HEAD:$TARGET_BRANCH"
           else

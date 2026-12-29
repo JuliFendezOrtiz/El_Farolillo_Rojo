@@ -3,7 +3,7 @@ from pathlib import Path
 import importlib.util
 from unittest.mock import patch
 
-SCRIPT = Path(__file__).parents[1] / "scripts" / "import_wordpress.py"
+SCRIPT = Path(__file__).parents[2] / "Functional folders" / "scripts" / "import_wordpress.py"
 spec = importlib.util.spec_from_file_location("import_wordpress", SCRIPT)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
@@ -77,7 +77,7 @@ class ImporterTests(unittest.TestCase):
         self.assertIn('src="https://www.youtube.com/embed/BZPb1fiN3-E?feature=oembed"', result)
 
     def test_render_article_converts_root_absolute_asset_paths(self):
-        template = (Path(__file__).parents[1] / "templates" / "article.html").read_text(encoding="utf-8")
+        template = (Path(__file__).parents[2] / "Functional folders" / "templates" / "article.html").read_text(encoding="utf-8")
         record = {
             "title": "Test", "excerpt": "<p>Excerpt</p>", "categories": [{"name": "Actualidad"}],
             "date": "2026-12-21", "author": "El Farolillo Rojo",
@@ -90,7 +90,7 @@ class ImporterTests(unittest.TestCase):
         self.assertNotIn('src="/assets/', page)
 
     def test_render_article_normalizes_featured_image_absolute_asset_path(self):
-        template = (Path(__file__).parents[1] / "templates" / "article.html").read_text(encoding="utf-8")
+        template = (Path(__file__).parents[2] / "Functional folders" / "templates" / "article.html").read_text(encoding="utf-8")
         record = {
             "title": "Test", "excerpt": "<p>Excerpt</p>", "categories": [{"name": "Actualidad"}],
             "date": "2026-12-21", "author": "El Farolillo Rojo",
@@ -125,7 +125,7 @@ class ImporterTests(unittest.TestCase):
         self.assertNotIn('src="../../../assets/', normalized)
 
     def test_render_article_hides_featured_image_when_body_uses_same_attachment(self):
-        template = (Path(__file__).parents[1] / "templates" / "article.html").read_text(encoding="utf-8")
+        template = (Path(__file__).parents[2] / "Functional folders" / "templates" / "article.html").read_text(encoding="utf-8")
         record = {
             "title": "Test", "excerpt": "<p>Excerpt</p>", "categories": [{"name": "Actualidad"}],
             "date": "2026-12-21", "author": "El Farolillo Rojo",
@@ -137,7 +137,7 @@ class ImporterTests(unittest.TestCase):
         self.assertIn('class="wp-image-16947"', page)
 
     def test_render_article_keeps_featured_image_when_body_uses_another_attachment(self):
-        template = (Path(__file__).parents[1] / "templates" / "article.html").read_text(encoding="utf-8")
+        template = (Path(__file__).parents[2] / "Functional folders" / "templates" / "article.html").read_text(encoding="utf-8")
         record = {
             "title": "Test", "excerpt": "<p>Excerpt</p>", "categories": [{"name": "Actualidad"}],
             "date": "2026-12-21", "author": "El Farolillo Rojo",

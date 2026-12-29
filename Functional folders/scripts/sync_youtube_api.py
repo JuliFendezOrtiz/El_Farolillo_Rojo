@@ -16,7 +16,8 @@ from typing import Any
 
 YOUTUBE_DATA_API_BASE = "https://youtube.googleapis.com/youtube/v3"
 YOUTUBE_CHANNEL_HANDLE = "@el_farolillo_rojo"
-OUTPUT_JSON = Path("content/youtube-videos.json")
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT_JSON = ROOT / "Functional folders" / "content" / "youtube-videos.json"
 MAX_VIDEOS = 15
 # YouTube Data API v3 no expone un indicador fiable para clasificar Shorts.
 # Se excluyen vídeos de hasta 180 segundos como aproximación explícita.
