@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""Remove only the generated public-root files recorded by the legacy publisher.
-
-Source folders, repository documentation and GitHub configuration are never
-removed. The actual website is deployed from dist/ as a Pages artifact.
-"""
+"""Remove only the generated public-root files recorded by the legacy publisher."""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MANIFEST = ROOT / ".pages-build-manifest.json"
 PROTECTED_FILES = {"README.md", "package.json", ".gitignore", ".pages-build-manifest.json"}
 PROTECTED_DIRS = {".git", ".github", "Pages", "Articles", "Assets", "Functional folders", "dist"}
 
@@ -22,6 +17,7 @@ def clean_generated_root(root: Path = ROOT) -> list[str]:
         raise ValueError("Invalid publication manifest; refusing to remove repository files.")
 
     removed = []
+    parents = set()
     for relative in entries:
         path = Path(relative)
         if path.is_absolute() or ".." in path.parts or not path.parts:
@@ -32,11 +28,14 @@ def clean_generated_root(root: Path = ROOT) -> list[str]:
         if target.is_file() or target.is_symlink():
             target.unlink()
             removed.append(relative)
+            parents.update(target.parents)
 
     manifest.unlink()
-    # Remove empty directories left by generated public assets, but never source dirs.
-    for directory in sorted((p for p in root.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
-        if directory == root or any(part in PROTECTED_DIRS for part in directory.relative_to(root).parts):
+    # Prune only now-empty parent directories of files removed from this manifest.
+    for directory in sorted(parents, key=lambda p: len(p.parts), reverse=True):
+        if directory == root or root not in directory.parents:
+            continue
+        if any(part in PROTECTED_DIRS for part in directory.relative_to(root).parts):
             continue
         try:
             directory.rmdir()
