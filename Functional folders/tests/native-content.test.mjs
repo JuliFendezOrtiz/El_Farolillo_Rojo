@@ -6,8 +6,8 @@ const root = new URL("../../", import.meta.url).pathname;
 
 test("home reads the local catalogue and uses local article routes", () => {
   const app = readFileSync(join(root, "Functional folders/frontend/app.js"), "utf8");
-  assert.ok(app.includes('sitePath("Functional folders/content/posts.json")'), "Home must resolve the local catalogue through sitePath");
-  assert.ok(app.includes('fetch(sitePath("Functional folders/content/posts.json")'), "Home must fetch its local catalogue through the base-path helper");
+  assert.ok(app.includes('sitePath("content/posts.json")'), "Home must resolve the local catalogue through sitePath");
+  assert.ok(app.includes('fetch(sitePath("content/posts.json")'), "Home must fetch its local catalogue through the base-path helper");
   assert.match(app, /sitePath\("noticias\//);
   assert.doesNotMatch(app, /wp-json\/wp\/v2/);
 });
