@@ -2,10 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-const root = new URL("../", import.meta.url).pathname;
+const root = new URL("../../", import.meta.url).pathname;
 
 test("home reads the local catalogue and uses local article routes", () => {
-  const app = readFileSync(join(root, "app.js"), "utf8");
+  const app = readFileSync(join(root, "Functional folders/frontend/app.js"), "utf8");
   assert.ok(app.includes('sitePath("content/posts.json")'), "Home must resolve the local catalogue through sitePath");
   assert.ok(app.includes('fetch(sitePath("content/posts.json")'), "Home must fetch its local catalogue through the base-path helper");
   assert.match(app, /sitePath\("noticias\//);
@@ -13,7 +13,7 @@ test("home reads the local catalogue and uses local article routes", () => {
 });
 
 test("home article cards display only the article title while keeping the article link", () => {
-  const app = readFileSync(join(root, "app.js"), "utf8");
+  const app = readFileSync(join(root, "Functional folders/frontend/app.js"), "utf8");
   const card = app.split("function articleCard(post) {")[1]?.split("\n}")[0];
   const featured = app.split("function renderFeatured(post) {")[1]?.split("\n}")[0];
   const latest = app.split("function renderLatestStories() {")[1]?.split("\n}")[0];
@@ -26,7 +26,7 @@ test("home article cards display only the article title while keeping the articl
 });
 
 test("shared article template defines the fixed editorial blocks in order", () => {
-  const template = readFileSync(join(root, "templates/article.html"), "utf8");
+  const template = readFileSync(join(root, "Functional folders/templates/article.html"), "utf8");
   // Scope this contract to the visible article header/body. The document <head>
   // intentionally uses TITLE and EXCERPT earlier for SEO metadata.
   const editorialHeader = template.match(/<header class="article-detail-header">([\s\S]*?)<\/header>/)?.[1];
@@ -52,14 +52,14 @@ test("shared article template defines the fixed editorial blocks in order", () =
 });
 
 test("article stylesheet keeps desktop and responsive editorial rules", () => {
-  const css = readFileSync(join(root, "article.css"), "utf8");
+  const css = readFileSync(join(root, "Functional folders/frontend/article.css"), "utf8");
   assert.match(css, /\.article-page\s*\{/);
   assert.match(css, /\.article-body\s*\{/);
   assert.match(css, /@media\s*\(max-width:\s*640px\)/);
 });
 
 test("importer merges existing catalogue entries and renders every post with the shared template", () => {
-  const importer = readFileSync(join(root, "scripts/import_wordpress.py"), "utf8");
+  const importer = readFileSync(join(root, "Functional folders/scripts/import_wordpress.py"), "utf8");
   assert.match(importer, /per_page=100/);
   assert.match(importer, /catalog_by_slug/);
   assert.match(importer, /for item in catalog/);
@@ -70,17 +70,17 @@ test("importer merges existing catalogue entries and renders every post with the
 });
 
 test("validator, importer and editorial guidance are present", () => {
-  assert.ok(existsSync(join(root, "scripts/import_wordpress.py")));
-  assert.ok(existsSync(join(root, "scripts/validate_native_content.py")));
-  const guidance = readFileSync(join(root, "content/README.md"), "utf8");
+  assert.ok(existsSync(join(root, "Functional folders/scripts/import_wordpress.py")));
+  assert.ok(existsSync(join(root, "Functional folders/scripts/validate_native_content.py")));
+  const guidance = readFileSync(join(root, "Functional folders/content/README.md"), "utf8");
   assert.match(guidance, /plantilla editorial única/i);
   assert.match(guidance, /content\/posts/);
 });
 
 test("all published article pages use the same rendered shell and catalogue entries", () => {
-  const catalogue = JSON.parse(readFileSync(join(root, "content/posts.json"), "utf8"));
+  const catalogue = JSON.parse(readFileSync(join(root, "Functional folders/content/posts.json"), "utf8"));
   for (const post of catalogue) {
-    const page = readFileSync(join(root, "noticias", post.slug, "index.html"), "utf8");
+    const page = readFileSync(join(root, "Articles", post.slug, "index.html"), "utf8");
     assert.match(page, /class="site-header"/);
     assert.match(page, /class="site-footer"/);
     assert.match(page, /class="article-detail-header"/);
@@ -92,7 +92,7 @@ test("all published article pages use the same rendered shell and catalogue entr
 
 
 test("home excludes the featured story and progressively reveals latest stories in batches of nine", () => {
-  const app = readFileSync(join(root, "app.js"), "utf8");
+  const app = readFileSync(join(root, "Functional folders/frontend/app.js"), "utf8");
   assert.match(app, /const NEWS_PAGE_SIZE\s*=\s*9/);
   assert.match(app, /allLatestStories=posts\.slice\(1\)/, "The hero article must be excluded from latest stories");
   assert.match(app, /visibleLatestStories=Math\.min\(NEWS_PAGE_SIZE,allLatestStories\.length\)/, "Only the first ten latest stories should be visible initially");

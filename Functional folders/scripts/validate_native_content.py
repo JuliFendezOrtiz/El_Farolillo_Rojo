@@ -6,10 +6,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
 
-ROOT = Path(__file__).resolve().parents[1]
-CATALOG_PATH = ROOT / "content/posts.json"
-MANIFEST_PATH = ROOT / "content/sync-manifest.json"
-TEMPLATE_PATH = ROOT / "templates/article.html"
+ROOT = Path(__file__).resolve().parents[2]
+CATALOG_PATH = ROOT / "Functional folders/content/posts.json"
+MANIFEST_PATH = ROOT / "Functional folders/content/sync-manifest.json"
+TEMPLATE_PATH = ROOT / "Functional folders/templates/article.html"
 REQUIRED_TEMPLATE_TOKENS = (
     "{{TITLE}}", "{{EXCERPT}}", "{{CATEGORY}}", "{{DATE}}",
     "{{AUTHOR}}", "{{FEATURED_IMAGE}}", "{{CONTENT}}",
@@ -54,11 +54,11 @@ class ResourceParser(HTMLParser):
 
 def validate():
     if not CATALOG_PATH.is_file():
-        fail("Article catalogue is missing: content/posts.json")
+        fail("Article catalogue is missing: Functional folders/content/posts.json")
     if not MANIFEST_PATH.is_file():
-        fail("Sync manifest is missing: content/sync-manifest.json")
+        fail("Sync manifest is missing: Functional folders/content/sync-manifest.json")
     if not TEMPLATE_PATH.is_file():
-        fail("Shared article template is missing: templates/article.html")
+        fail("Shared article template is missing: Functional folders/templates/article.html")
 
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
@@ -102,8 +102,8 @@ def validate():
     checked_resources = 0
     for post in catalog:
         slug = post["slug"]
-        record_path = ROOT / "content/posts" / f"{slug}.json"
-        page_path = ROOT / "noticias" / slug / "index.html"
+        record_path = ROOT / "Functional folders/content/posts" / f"{slug}.json"
+        page_path = ROOT / "Articles" / slug / "index.html"
         if not record_path.is_file():
             fail(f"Missing JSON article record: {record_path.relative_to(ROOT)}")
         if not page_path.is_file():
@@ -144,7 +144,7 @@ def validate():
             if url.startswith("data:") or url.startswith("#") or not url:
                 continue
             if url.startswith("../../assets/"):
-                resolved = (page_path.parent / url.split("?", 1)[0].split("#", 1)[0]).resolve()
+                resolved = (ROOT / "Assets" / url[len("../../assets/"):].split("?", 1)[0].split("#", 1)[0]).resolve()
                 if ROOT.resolve() not in resolved.parents:
                     fail(f"Asset path escapes repository in {slug}: {url}")
                 if not resolved.is_file():

@@ -5,21 +5,33 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - ".github/workflows/**"
-      - "scripts/import_wordpress.py"
-      - "scripts/validate_native_content.py"
-      - "tests/**"
-      - "templates/**"
-      - "content/**"
-      - "noticias/**"
+      - "Functional folders/scripts/import_wordpress.py"
+      - "Functional folders/scripts/validate_native_content.py"
+      - "Functional folders/tests/**"
+      - "Functional folders/templates/**"
+      - "Functional folders/content/**"
+      - "Articles/**"
+      - "Pages/**"
+      - "Assets/**"
+      - "package.json"
+      - "Functional folders/scripts/build_site.py"
+      - "Functional folders/scripts/validate_site_build.py"
   push:
     branches:
       - "main"
     paths:
       - ".github/workflows/**"
-      - "scripts/import_wordpress.py"
-      - "scripts/validate_native_content.py"
-      - "tests/**"
-      - "templates/**"
+      - "Functional folders/scripts/import_wordpress.py"
+      - "Functional folders/scripts/validate_native_content.py"
+      - "Functional folders/tests/**"
+      - "Functional folders/templates/**"
+      - "Functional folders/content/**"
+      - "Pages/**"
+      - "Articles/**"
+      - "Assets/**"
+      - "package.json"
+      - "Functional folders/scripts/build_site.py"
+      - "Functional folders/scripts/validate_site_build.py"
 
 permissions:
   contents: read
@@ -46,13 +58,18 @@ jobs:
           node-version: "22"
 
       - name: Compile Python scripts
-        run: python -m py_compile scripts/import_wordpress.py scripts/validate_native_content.py
+        run: python -m py_compile "Functional folders/scripts/import_wordpress.py" "Functional folders/scripts/validate_native_content.py" "Functional folders/scripts/build_site.py" "Functional folders/scripts/validate_site_build.py"
 
       - name: Run Python tests
-        run: python -m unittest discover -s tests -v
+        run: python -m unittest discover -s "Functional folders/tests" -v
 
       - name: Run Node tests
-        run: node --test tests/*.test.js tests/*.test.mjs
+        run: npm test
 
       - name: Validate committed native content
-        run: python scripts/validate_native_content.py
+        run: python "Functional folders/scripts/validate_native_content.py"
+
+      - name: Build and validate the public site
+        run: |
+          python "Functional folders/scripts/build_site.py"
+          python "Functional folders/scripts/validate_site_build.py"

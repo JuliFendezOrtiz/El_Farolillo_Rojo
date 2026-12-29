@@ -12,11 +12,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 WP = "https://elfarolillorojo.com"
-ROOT = Path(__file__).resolve().parents[1]
-CONTENT = ROOT / "content" / "posts"
-ASSETS = ROOT / "assets" / "posts"
-CATALOG = ROOT / "content" / "posts.json"
-TEMPLATE = ROOT / "templates" / "article.html"
+ROOT = Path(__file__).resolve().parents[2]
+CONTENT = ROOT / "Functional folders" / "content" / "posts"
+ASSETS = ROOT / "Assets" / "posts"
+CATALOG = ROOT / "Functional folders" / "content" / "posts.json"
+TEMPLATE = ROOT / "Functional folders" / "templates" / "article.html"
 MAX_IMAGE_BYTES = 12 * 1024 * 1024
 ALLOWED_HOSTS = {"elfarolillorojo.com", "www.elfarolillorojo.com"}
 
@@ -299,7 +299,7 @@ def main():
             filename = safe_image_name(trusted_remote)
             target = ASSETS / str(post_id) / filename
             download_image(trusted_remote, target)
-            mapping[remote] = "/" + target.relative_to(ROOT).as_posix()
+            mapping[remote] = "/assets/" + target.relative_to(ASSETS.parent).as_posix()
             image_count += 1
         content = normalize_local_asset_paths(replace_media_urls(raw_content, mapping))
         content = localize_internal_links(content, permalink_to_slug)
@@ -314,7 +314,7 @@ def main():
             "featured_media_id": featured_media_id, "source_id": post_id
         }
         write_atomic(CONTENT / f"{slug}.json", json.dumps(record, ensure_ascii=False, indent=2) + "\n")
-        write_atomic(ROOT / "noticias" / slug / "index.html", render_article(TEMPLATE.read_text(encoding="utf-8"), record))
+        write_atomic(ROOT / "Articles" / slug / "index.html", render_article(TEMPLATE.read_text(encoding="utf-8"), record))
         catalog_by_slug[slug] = {key: record[key] for key in ("id", "slug", "title", "excerpt", "date", "modified", "author", "categories", "featured_image")}
         imported_ids.append(post_id)
 
@@ -322,16 +322,16 @@ def main():
     write_atomic(CATALOG, json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
     all_pages = []
     for item in catalog:
-        page_path = ROOT / "noticias" / item["slug"] / "index.html"
+        page_path = ROOT / "Articles" / item["slug"] / "index.html"
         record_path = CONTENT / f"{item['slug']}.json"
         if not record_path.is_file():
             raise RuntimeError(f"Article record missing for catalogue entry: {item['slug']}")
         record = json.loads(record_path.read_text(encoding="utf-8"))
         write_atomic(page_path, render_article(TEMPLATE.read_text(encoding="utf-8"), record))
-        all_pages.append(page_path.relative_to(ROOT).as_posix())
+        all_pages.append(f"noticias/{item['slug']}/index.html")
     manifest = {"posts_seen": len(catalog), "post_ids": [p["id"] for p in catalog], "slugs": [p["slug"] for p in catalog],
                 "generated_pages": all_pages, "imported_ids": imported_ids, "images_downloaded": image_count}
-    write_atomic(ROOT / "content" / "sync-manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    write_atomic(ROOT / "Functional folders" / "content" / "sync-manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(manifest, ensure_ascii=False))
     return 0
 

@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const root = new URL("../", import.meta.url).pathname;
-const catalogue = JSON.parse(readFileSync(join(root, "tienda/productos.json"), "utf8"));
-const page = readFileSync(join(root, "tienda/index.html"), "utf8");
-const script = readFileSync(join(root, "tienda/tienda.js"), "utf8");
-const css = readFileSync(join(root, "tienda/tienda.css"), "utf8");
+const root = new URL("../../", import.meta.url).pathname;
+const catalogue = JSON.parse(readFileSync(join(root, "Pages/tienda/productos.json"), "utf8"));
+const page = readFileSync(join(root, "Pages/tienda/index.html"), "utf8");
+const script = readFileSync(join(root, "Pages/tienda/tienda.js"), "utf8");
+const css = readFileSync(join(root, "Pages/tienda/tienda.css"), "utf8");
 
 test("store page includes required persistent code notice", () => {
   assert.ok(page.includes("Para poder aprovecharte de nuestros descuentos, tienes que añadir el código"));

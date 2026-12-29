@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const root = new URL("../", import.meta.url).pathname;
-const catalogue = JSON.parse(readFileSync(join(root, "data/cicloturismo-espana.json"), "utf8"));
-const source = readFileSync(join(root, "data/cicloturismo-espana.md"), "utf8");
-const renderer = readFileSync(join(root, "cicloturismo/cicloturismo.js"), "utf8");
+const root = new URL("../../", import.meta.url).pathname;
+const catalogue = JSON.parse(readFileSync(join(root, "Functional folders/data/cicloturismo-espana.json"), "utf8"));
+const source = readFileSync(join(root, "Functional folders/data/cicloturismo-espana.md"), "utf8");
+const renderer = readFileSync(join(root, "Pages/cicloturismo/cicloturismo.js"), "utf8");
 
 test("cicloturismo source is a typed event catalogue", () => {
   assert.equal(catalogue.schema_version, 2);
