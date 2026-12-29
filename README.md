@@ -1,3 +1,6 @@
+> **Web pública:** [elfarolillorojo.com](https://elfarolillorojo.com/).  
+> Este repositorio contiene el código fuente y su documentación. Si entras en `github.com/JuliFendezOrtiz/El_Farolillo_Rojo`, GitHub muestra este README: esa página no es la web publicada.
+
 # El Farolillo Rojo
 
 Periódico digital de actualidad y contenidos de ciclismo.
