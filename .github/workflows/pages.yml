@@ -1,4 +1,4 @@
-name: Deploy static site to GitHub Pages
+name: Build and publish GitHub Pages from repository root
 
 on:
   push:
@@ -14,23 +14,20 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: github-pages
+  group: github-pages-root-publish
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build-and-publish:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -57,17 +54,25 @@ jobs:
       - name: Build static site
         run: python "Functional folders/scripts/build_site.py"
 
-      - name: Validate public output
+      - name: Validate built site and local links
         run: python "Functional folders/scripts/validate_site_build.py"
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+      - name: Publish generated files into the Pages branch root
+        run: python "Functional folders/scripts/publish_pages_root.py"
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
+      - name: Commit generated website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Published files are already up to date."
+          else
+            git commit -m "Build GitHub Pages website"
+            git push origin main
+          fi
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Verify the exact GitHub Pages project URL
+        env:
+          PUBLISHED_URL: https://julifendezortiz.github.io/El_Farolillo_Rojo/
+        run: python "Functional folders/scripts/smoke_test_published_site.py"

@@ -16,6 +16,7 @@ on:
       - "package.json"
       - "Functional folders/scripts/build_site.py"
       - "Functional folders/scripts/validate_site_build.py"
+      - "Functional folders/scripts/smoke_test_published_site.py"
   push:
     branches:
       - "main"
@@ -58,7 +59,7 @@ jobs:
           node-version: "22"
 
       - name: Compile Python scripts
-        run: python -m py_compile "Functional folders/scripts/import_wordpress.py" "Functional folders/scripts/validate_native_content.py" "Functional folders/scripts/build_site.py" "Functional folders/scripts/validate_site_build.py"
+        run: python -m py_compile "Functional folders/scripts/import_wordpress.py" "Functional folders/scripts/validate_native_content.py" "Functional folders/scripts/build_site.py" "Functional folders/scripts/validate_site_build.py" "Functional folders/scripts/smoke_test_published_site.py" "Functional folders/scripts/publish_pages_root.py"
 
       - name: Run Python tests
         run: python -m unittest discover -s "Functional folders/tests" -v
