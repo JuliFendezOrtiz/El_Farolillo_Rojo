@@ -1,4 +1,4 @@
-name: Build and publish GitHub Pages from repository root
+name: Build and deploy GitHub Pages artifact
 
 on:
   push:
@@ -10,18 +10,21 @@ on:
       - "Assets/**"
       - "Functional folders/**"
       - "package.json"
+      - "README.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: github-pages-root-publish
+  group: github-pages
   cancel-in-progress: false
 
 jobs:
-  build-and-publish:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -57,22 +60,48 @@ jobs:
       - name: Validate built site and local links
         run: python "Functional folders/scripts/validate_site_build.py"
 
-      - name: Publish generated files into the Pages branch root
-        run: python "Functional folders/scripts/publish_pages_root.py"
+      - name: Remove legacy generated files from repository root
+        run: python "Functional folders/scripts/clean_published_root.py"
 
-      - name: Commit generated website
+      - name: Commit removal of duplicated public files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
-            echo "Published files are already up to date."
+            echo "Repository root is already clean."
           else
-            git commit -m "Build GitHub Pages website"
+            git commit -m "Remove generated website copies from repository root"
             git push origin main
           fi
 
+      - name: Upload built website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Set up Python for published-site smoke test
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check out source for smoke test
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
       - name: Verify the exact GitHub Pages project URL
         env:
-          PUBLISHED_URL: https://julifendezortiz.github.io/El_Farolillo_Rojo/
+          PUBLISHED_URL: ${{ steps.deployment.outputs.page_url }}
         run: python "Functional folders/scripts/smoke_test_published_site.py"
