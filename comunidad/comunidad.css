@@ -1,0 +1,190 @@
+/* Comunidad: estilos aislados para no alterar la portada ni otras páginas. */
+.community-hero{position:relative;overflow:hidden;background:#171717;color:#fff;padding:82px 0 86px}
+.community-hero:after{content:"";position:absolute;inset:0 auto 0 72%;width:1px;background:#ffffff16;transform:skew(-18deg);box-shadow:80px 0 #ffffff0b,160px 0 #ffffff0b,240px 0 #ffffff0b}
+.community-hero-inner{position:relative;z-index:1}
+.community-hero .eyebrow{color:#ff737a}
+.community-hero h1{font:600 clamp(48px,7vw,82px)/.98 var(--display);letter-spacing:-.7px;margin:17px 0 19px;max-width:850px}
+.community-hero h1 em,.community-newsletter h2 em{font-style:normal;color:#ef343e}
+.community-hero p{max-width:610px;color:#c4c4c0;font-size:14px;line-height:1.75;margin:0 0 27px}
+.community-hero .button{max-width:100%;white-space:normal;text-align:left}
+.community-hero-stamp{position:absolute;right:max(6vw,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%) rotate(9deg);border:1px solid #ffffff36;color:#ffffff70;padding:19px 24px;text-align:center;font:600 16px/1.35 var(--display);letter-spacing:2px}
+.community-hero-stamp b{color:#ed343d;font-size:28px}
+.social-section{padding-top:64px;padding-bottom:72px}
+.social-section .section-heading{margin-bottom:28px}
+.social-section .section-heading h2{font-size:38px}
+.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.social-column{min-width:0;background:#fff;border:1px solid var(--line);padding:21px}
+.social-heading{display:flex;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid #eeede8}
+.social-icon{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:#171717;color:#fff;font-size:22px;font-weight:700}
+.instagram-icon{background:linear-gradient(135deg,#7954c8,#d62976 58%,#f6a33a);font-size:30px}
+.social-heading h3{margin:0 0 4px;font:600 23px/1 var(--display)}
+.social-heading a{font-size:11px;color:#777;font-weight:600}
+.social-feed{position:relative;min-height:510px;padding-top:16px}
+.social-feed iframe{width:100%;min-height:480px;border:0;background:#fff}
+.feed-loading{padding:18px 14px;background:#f5f4f0;color:#777;font-size:12px;text-align:center}.feed-loading.feed-error{margin-top:12px;border-left:3px solid var(--red);text-align:left;line-height:1.55}.feed-fallback[hidden]{display:none}.feed-embed-failed{display:none!important}
+.feed-fallback{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:13px 15px;background:#f5f4f0;font-size:11px;font-weight:800}
+.feed-fallback span{color:var(--red)}
+.social-note{font-size:10px;color:#85847e;line-height:1.6;margin:17px 0 0}
+.community-newsletter{background:#e8e5de;border-top:1px solid #d8d5cd;border-bottom:1px solid #d8d5cd}
+.community-newsletter-inner{min-height:300px;padding:55px 0;display:grid;grid-template-columns:1.5fr 1fr;gap:45px;align-items:center}
+.community-newsletter .eyebrow{color:var(--red)}
+.community-newsletter h2{font:600 clamp(38px,5vw,58px)/1.02 var(--display);margin:12px 0}
+.community-newsletter p{max-width:590px;margin:0;color:#66655f;font-size:13px;line-height:1.75}
+.newsletter-action{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.newsletter-action .button{max-width:100%;white-space:normal}
+.newsletter-seal{width:76px;height:76px;border:1px solid #c9c5bb;border-radius:50%;display:grid;place-content:center;text-align:center;font:600 9px/1.25 var(--display);letter-spacing:1px;color:#777}
+.newsletter-seal b{font-size:19px;color:var(--red)}
+.newsletter-caption{font-size:10px;color:#85847e}
+@media(max-width:900px){.community-hero-stamp{right:7%;opacity:.55}.community-newsletter-inner{gap:25px}.social-column{padding:16px}.social-feed{min-height:460px}}
+@media(max-width:640px){.community-hero{padding:58px 0 61px}.community-hero h1{font-size:51px}.community-hero p{font-size:12px;max-width:94%}.community-hero-stamp{right:18px;top:25px;transform:rotate(9deg) scale(.7);transform-origin:top right;opacity:.32}.community-hero .button{font-size:10px;gap:10px}.social-section{padding-top:42px;padding-bottom:45px}.social-section .section-heading h2{font-size:31px}.social-section .section-mark{display:none}.social-grid{grid-template-columns:1fr;gap:18px}.social-column{padding:15px}.social-heading h3{font-size:21px}.social-feed{min-height:0}.social-feed iframe{min-height:470px}.social-note{font-size:9px}.community-newsletter-inner{grid-template-columns:1fr;gap:25px;padding:40px 0}.community-newsletter h2{font-size:44px}.newsletter-action{gap:11px}}
+
+
+/* Rebranding global: comic ligero coherente con la portada */
+.community-hero,.cycling-hero{border-bottom:3px solid #171717;box-shadow:0 4px 0 rgba(23,23,23,.12)}
+.social-column,.filter-panel,.event-card,.event-empty{border:1px solid #242424;box-shadow:3px 3px 0 rgba(21,21,21,.12);border-radius:2px}
+.social-column,.event-card{transition:transform .18s ease,box-shadow .18s ease}
+.social-column:hover,.event-card:hover{box-shadow:5px 5px 0 rgba(217,35,46,.18);transform:translateY(-2px)}
+.social-icon{border:1px solid #171717;box-shadow:2px 2px 0 rgba(0,0,0,.18)}
+.social-heading{border-bottom:1px solid #242424}
+.feed-loading,.feed-fallback,.route-item,.date-status{border:1px solid rgba(36,36,36,.12);border-radius:2px}
+.community-newsletter{border-block:2px solid #171717}
+.newsletter-seal{box-shadow:2px 2px 0 rgba(21,21,21,.12)}
+.filter-control select,.reset-button{border:1px solid #171717;border-radius:2px;box-shadow:2px 2px 0 rgba(21,21,21,.1)}
+.reset-button:hover{box-shadow:3px 3px 0 rgba(217,35,46,.2);transform:translate(-1px,-1px)}
+.event-card h3{ text-wrap:pretty }
+.event-divider{background:#242424;opacity:.16}
+.event-links{border-top:1px solid #242424}
+.event-links a:focus-visible,.reset-button:focus-visible,.filter-control select:focus-visible,.community-hero a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:640px){.social-column,.event-card,.filter-panel{box-shadow:2px 2px 0 rgba(21,21,21,.1)}}
+@media(prefers-reduced-motion:reduce){.social-column,.event-card{transition:none}}
+
+
+/* Hero de comunidad: vista editorial inspirada en Telegram (composición, no captura). */
+.community-telegram-hero{padding:64px 0 70px;background:#171c24}
+.community-hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,.94fr);align-items:center;gap:clamp(34px,6vw,82px);position:relative;z-index:1}
+.community-hero-inner{min-width:0}
+.community-telegram-hero .community-hero-inner{width:auto;margin:0}
+.community-telegram-hero h1{font-size:clamp(45px,5.4vw,70px)}
+.community-telegram-hero .community-hero-stamp{display:none}
+.telegram-preview{min-width:0;overflow:hidden;border:1px solid #607080;border-radius:13px;background:#e8eef2;color:#18232c;box-shadow:8px 8px 0 rgba(0,0,0,.24),0 18px 55px #0005;font-family:var(--body)}
+.telegram-preview-top{min-height:76px;padding:13px 17px;display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid #d6e0e7}
+.telegram-back{font-size:30px;color:#3395d4;line-height:1}
+.telegram-avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;flex:none;background:#d9232e;color:#fff;font:700 14px var(--display);letter-spacing:.5px}
+.telegram-heading{display:flex;flex-direction:column;gap:4px;min-width:0}
+.telegram-heading strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.telegram-heading small{font-size:10px;color:#7a8a96}
+.telegram-menu{margin-left:auto;color:#8295a3;letter-spacing:2px}
+.telegram-preview-body{padding:20px 17px 15px;background:linear-gradient(145deg,#dce8e7,#e9eff2 55%,#dce8e7)}
+.telegram-date{width:max-content;margin:0 auto 17px;padding:6px 12px;border-radius:12px;background:#c5d5db;color:#4f626d;font-size:9px;font-weight:800;letter-spacing:1px}
+.telegram-message{max-width:92%;padding:13px 14px 10px;margin-bottom:12px;border-radius:11px;background:#fff;box-shadow:0 1px 2px #17232c18}
+.telegram-message-main{border-top-left-radius:3px}
+.telegram-message-main>strong{font-size:9px;letter-spacing:.8px;color:#d9232e}
+.telegram-message-main>strong span{margin-left:5px;padding:2px 5px;border-radius:4px;background:#e9edf0;color:#6b7b84;font-size:8px}
+.telegram-message p{margin:8px 0;color:#273640;font-size:12px;line-height:1.55}
+.telegram-message small{display:block;color:#8a989f;font-size:9px;text-align:right}
+.telegram-message small span{color:#39a4d5}
+.telegram-message-reply{margin-left:auto;background:#e1f4df;border-top-right-radius:3px}
+.telegram-composer{height:42px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-radius:22px;background:#fff;color:#9aa7ad;font-size:11px}
+.telegram-send{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#3395d4;color:#fff}
+.telegram-preview-foot{padding:10px 12px;background:#fff;color:#87939a;text-align:center;font-size:8px;font-weight:800;letter-spacing:1px}
+@media(max-width:900px){.community-telegram-hero{padding:55px 0}.community-hero-layout{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:25px}.community-telegram-hero h1{font-size:clamp(42px,5.3vw,58px)}.telegram-preview-top{padding:11px 13px}.telegram-preview-body{padding:15px 13px}}
+@media(max-width:640px){.community-telegram-hero{padding:43px 0 48px}.community-hero-layout{grid-template-columns:minmax(0,1fr);gap:28px}.community-telegram-hero h1{font-size:49px}.community-telegram-hero .community-hero-inner{width:calc(100% - 36px)}.community-telegram-hero p{max-width:100%}.telegram-preview{width:100%;border-radius:10px;box-shadow:4px 4px 0 rgba(0,0,0,.22),0 12px 30px #0004}.telegram-preview-top{min-height:66px}.telegram-preview-body{padding:14px 12px}.telegram-message{max-width:95%}}
+@media(prefers-reduced-motion:reduce){.telegram-preview{scroll-behavior:auto}}
+
+
+/* Ajustes de revisión #105: logo visible y tarjeta completa como enlace. */
+.telegram-avatar{display:block;object-fit:contain;background:#fff;border-radius:50%;padding:0;flex:none}
+.telegram-preview{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.telegram-preview:hover{transform:translateY(-2px);box-shadow:9px 10px 0 rgba(0,0,0,.24),0 22px 58px #0005}
+.telegram-preview:focus-visible{outline:3px solid #d9232e;outline-offset:4px}
+.telegram-message p .telegram-video-link{display:block;color:#168acb;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;margin-top:3px}
+.telegram-preview .telegram-message{color:#273640}
+@media(prefers-reduced-motion:reduce){.telegram-preview{transition:none}}
+
+
+
+
+/* Issue #105: hero blanco con ilustración y acabado de cómic. */
+.community-telegram-hero{background:#fff;color:#171717;padding:58px 0 64px;border-bottom:3px solid #171717;box-shadow:0 4px 0 rgba(23,23,23,.1)}
+.community-telegram-hero:after{display:none}
+.community-telegram-hero .community-hero-layout{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(28px,5vw,68px)}
+.community-telegram-hero .community-hero-inner{background:#fff;position:relative;padding:clamp(20px,3vw,34px);border:2px solid #171717;box-shadow:6px 6px 0 #171717;border-radius:4px}
+.community-telegram-hero .community-hero-inner:before{content:"¡ÚNETE!";position:absolute;right:18px;top:-18px;padding:5px 12px;background:#ffe45c;border:2px solid #171717;box-shadow:2px 2px 0 #171717;transform:rotate(5deg);font:800 11px/1 var(--display);letter-spacing:1px}
+.community-telegram-hero .eyebrow{color:#d9232e}
+.community-telegram-hero h1{color:#171717;font-size:clamp(43px,5vw,68px);text-shadow:2px 2px 0 #ffe45c}
+.community-telegram-hero p{color:#454545}
+.community-telegram-hero .button{background:#171717;color:#fff;border:2px solid #171717;box-shadow:3px 3px 0 #d9232e}
+.telegram-hero-art{position:relative;display:block;min-width:0;background:#fff;border:3px solid #171717;border-radius:5px;overflow:hidden;box-shadow:8px 8px 0 #171717,12px 12px 0 #ffe45c;transform:rotate(1deg);text-decoration:none}
+.telegram-hero-art:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#171717 .75px,transparent .75px);background-size:9px 9px;opacity:.06;mix-blend-mode:multiply;z-index:1}
+.telegram-hero-art img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.telegram-art-caption{position:absolute;right:14px;bottom:14px;z-index:2;padding:10px 14px;background:#ffe45c;color:#171717;border:2px solid #171717;box-shadow:3px 3px 0 #171717;transform:rotate(-2deg);font:800 12px/1.2 var(--display);letter-spacing:.7px}
+.telegram-art-caption b{margin-left:8px;font-size:17px}
+.telegram-hero-art:hover{transform:rotate(0) translateY(-2px);box-shadow:9px 10px 0 #171717,13px 14px 0 #ffe45c}
+@media(max-width:900px){.community-telegram-hero .community-hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.community-telegram-hero .community-hero-inner{padding:22px}.community-telegram-hero h1{font-size:clamp(40px,5vw,55px)}}
+@media(max-width:640px){.community-telegram-hero{padding:38px 0 45px}.community-telegram-hero .community-hero-layout{grid-template-columns:1fr;gap:26px}.community-telegram-hero .community-hero-inner{padding:21px 18px}.community-telegram-hero h1{font-size:48px}.telegram-hero-art{width:calc(100% - 10px);margin:0 5px;transform:rotate(.5deg);box-shadow:5px 5px 0 #171717,8px 8px 0 #ffe45c}.telegram-art-caption{right:9px;bottom:9px;font-size:10px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.telegram-hero-art{transition:none}}
+
+
+/* Issue #120: Instagram compacto con acabado de viñeta. */
+.instagram-column{
+  position:relative;
+  border:2px solid #171717;
+  border-radius:3px;
+  background-color:#fffdf3;
+  background-image:radial-gradient(#171717 0.65px,transparent 0.65px);
+  background-size:9px 9px;
+  box-shadow:6px 6px 0 #171717,9px 9px 0 #ffe45c;
+}
+.instagram-column .social-heading{
+  position:relative;
+  border-bottom:2px solid #171717;
+  padding-bottom:15px;
+}
+.instagram-column .social-heading:after{
+  content:"¡EN INSTAGRAM!";
+  margin-left:auto;
+  align-self:center;
+  padding:7px 9px;
+  border:2px solid #171717;
+  background:#ffe45c;
+  color:#171717;
+  box-shadow:2px 2px 0 #171717;
+  transform:rotate(3deg);
+  font:800 9px/1 var(--display);
+  letter-spacing:.5px;
+  white-space:nowrap;
+}
+.instagram-column .social-feed{
+  min-height:0;
+  padding:12px 0 0;
+}
+.instagram-column .social-feed iframe{
+  display:block;
+  height:460px!important;
+  min-height:0;
+  background:#fff;
+  border:2px solid #171717;
+  box-shadow:3px 3px 0 rgba(23,23,23,.18);
+}
+.instagram-column .feed-loading{
+  border:1px solid #171717;
+  background:#fff;
+  color:#333;
+  box-shadow:2px 2px 0 #ffe45c;
+}
+.instagram-column .feed-fallback{
+  margin-top:10px;
+  padding:13px 15px;
+  border:2px solid #171717;
+  background:#d9232e;
+  color:#fff;
+  box-shadow:3px 3px 0 #171717;
+  font:800 11px/1.35 var(--display);
+  letter-spacing:.3px;
+}
+.instagram-column .feed-fallback span{color:#ffe45c;font-size:16px}
+@media(max-width:640px){
+  .instagram-column{box-shadow:4px 4px 0 #171717,6px 6px 0 #ffe45c}
+  .instagram-column .social-heading:after{font-size:8px;padding:6px}
+  .instagram-column .social-feed iframe{height:420px!important}
+}

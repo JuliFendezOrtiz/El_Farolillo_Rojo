@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "currency": "EUR",
+  "discount_code": "ELFAROLILLOROJO",
+  "instructions": "Cada precio y descuento se carga del catálogo. No asumir stock o disponibilidad.",
+  "products": [
+    {
+      "id": "siroko-m2-gravel",
+      "brand": "Siroko",
+      "category": "Maillot",
+      "name": "Maillot de ciclismo de manga larga M2 Gravel",
+      "description": "Maillot de manga larga para hombre.",
+      "original_price": 59.95,
+      "discounted_price": 44.99,
+      "discount_percent": 25,
+      "price_with_code": 44.99,
+      "code_required": true,
+      "image": "https://cdn.siroko.com/products/68231f9d8e55e/1200x/crop_center.webp?v=1747298357",
+      "image_alt": "Maillot de ciclismo de manga larga Siroko M2 Gravel",
+      "url": "https://www.siroko.com/es/p/maillot-ciclismo-manga-larga-hombre-m2-gravel?type=elfarolillorojo",
+      "program": "Siroko"
+    },
+    {
+      "id": "siroko-core-speed",
+      "brand": "Siroko",
+      "category": "Culotte",
+      "name": "Pantalón largo de ciclismo de invierno Core Speed",
+      "description": "Pantalón largo térmico de ciclismo con badana para hombre.",
+      "original_price": 49.95,
+      "discounted_price": 26.96,
+      "discount_percent": 46,
+      "price_with_code": 26.96,
+      "code_required": true,
+      "image": "https://cdn.siroko.com/products/65cb4dcd74ae8/1200x/crop_center.webp?v=1707822686",
+      "image_alt": "Pantalón largo de ciclismo de invierno Siroko Core Speed",
+      "url": "https://www.siroko.com/es/p/pantalon-largo-ciclismo-invierno-iniciacion-hombre-core-speed-negro?type=elfarolillorojo",
+      "program": "Siroko"
+    },
+    {
+      "id": "siroko-j1-khangai",
+      "brand": "Siroko",
+      "category": "Chaqueta",
+      "name": "Chaqueta de ciclismo de invierno J1 Khangai caqui",
+      "description": "Chaqueta de ciclismo de invierno para hombre.",
+      "original_price": 69.95,
+      "discounted_price": 50.36,
+      "discount_percent": 28,
+      "price_with_code": 50.36,
+      "code_required": true,
+      "image": "https://cdn.siroko.com/products/6945171b7edd1/1200x/crop_center.webp?v=1766135580",
+      "image_alt": "Chaqueta de ciclismo de invierno Siroko J1 Khangai caqui",
+      "url": "https://www.siroko.com/es/p/chaqueta-ciclismo-invierno-j1-khangai-caqui?type=elfarolillorojo",
+      "program": "Siroko"
+    }
+  ]
+}
